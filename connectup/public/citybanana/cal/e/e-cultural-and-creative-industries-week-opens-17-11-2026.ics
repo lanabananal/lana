@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//City Banana//Asuncion//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cultural and Creative Industries Week (opens)
+X-WR-TIMEZONE:America/Asuncion
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:e-cultural-and-creative-industries-week-opens-17-11-2026@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261117T150000Z
+DTEND:20261117T170000Z
+SUMMARY:Cultural and Creative Industries Week (opens)
+LOCATION:Asunción (venues TBC)
+DESCRIPTION:Runs 17-22 Nov. International markets\, business rounds\, training\, forums\, Ibero-American Country Brands Meeting (15 delegations). Up to 10\,000 participants expected.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cultural and Creative Industries Week (opens)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

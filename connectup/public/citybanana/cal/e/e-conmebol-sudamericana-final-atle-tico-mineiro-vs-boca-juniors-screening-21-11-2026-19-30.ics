@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//City Banana//Asuncion//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:CONMEBOL Sudamericana Final: Atlético Mineiro vs Boca Juniors (screening)
+X-WR-TIMEZONE:America/Asuncion
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:e-conmebol-sudamericana-final-atle-tico-mineiro-vs-boca-juniors-screening-21-11-2026-19-30@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261121T223000Z
+DTEND:20261122T003000Z
+SUMMARY:CONMEBOL Sudamericana Final: Atlético Mineiro vs Boca Juniors (screening)
+LOCATION:Soles WTC / Go Tower
+DESCRIPTION:Giant screen\, live DJ and promotions. Cover not stated.\ntheconnectup.com/citybanana
+URL:https://www.cultura.gov.py
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CONMEBOL Sudamericana Final: Atlético Mineiro vs Boca Juniors (screening)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

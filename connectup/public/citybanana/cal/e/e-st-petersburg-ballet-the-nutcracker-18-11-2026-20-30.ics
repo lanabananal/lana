@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//City Banana//Asuncion//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:St. Petersburg Ballet - The Nutcracker
+X-WR-TIMEZONE:America/Asuncion
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:e-st-petersburg-ballet-the-nutcracker-18-11-2026-20-30@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261118T233000Z
+DTEND:20261119T013000Z
+SUMMARY:St. Petersburg Ballet - The Nutcracker
+LOCATION:Gran Teatro José Asunción Flores
+DESCRIPTION:Single performance only. Ticket price not in the caption.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:St. Petersburg Ballet - The Nutcracker
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//City Banana//Asuncion//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:El Príncipe de Nanawa (Cine de Barrio)
+X-WR-TIMEZONE:America/Asuncion
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:e-el-pri-ncipe-de-nanawa-cine-de-barrio-26-11-2026-19-00@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261126T220000Z
+DTEND:20261127T000000Z
+SUMMARY:El Príncipe de Nanawa (Cine de Barrio)
+LOCATION:Cine de Barrio (Defensa Nacional 737)
+DESCRIPTION:Single screening. Address taken from Cine de Barrio's other post (Los Buscadores\, 14/11). Added date after 12/11.\ntheconnectup.com/citybanana
+URL:https://ticketea.com.py
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:El Príncipe de Nanawa (Cine de Barrio)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

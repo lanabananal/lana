@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//City Banana//Asuncion//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Domingüero Coffee Party (Arsenal Cué x Café Consulado)
+X-WR-TIMEZONE:America/Asuncion
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:e-domingu-ero-coffee-party-arsenal-cue-x-cafe-consulado-22-11-2026-16-00@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261122T190000Z
+DTEND:20261122T210000Z
+SUMMARY:Domingüero Coffee Party (Arsenal Cué x Café Consulado)
+LOCATION:Arsenal Cue
+DESCRIPTION:Doors 16:00\, free entry\, coffee\, drinks\, food and market stalls. Ran Sun 8/11 and Sun 15/11\; weekly assumed. NOT confirmed for 22/11.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Domingüero Coffee Party (Arsenal Cué x Café Consulado)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

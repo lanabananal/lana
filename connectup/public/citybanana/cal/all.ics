@@ -8,349 +8,8 @@ X-WR-TIMEZONE:America/Asuncion
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:e-ai-paraguay-conference-2026-day-1-11-11-2026-09-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261111T120000Z
-DTEND:20261111T140000Z
-SUMMARY:AI Paraguay Conference 2026 - Day 1
-LOCATION:Paseo La Galería
-DESCRIPTION:300+ attendees. Panels on AI in business\, government\, education.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:AI Paraguay Conference 2026 - Day 1
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-feria-mira-arte-contempora-neo-11-11-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261111T130000Z
-DTEND:20261111T150000Z
-SUMMARY:Feria MIRA - Arte Contemporáneo
-LOCATION:Casa Ardissone (25 de Mayo 871)
-DESCRIPTION:Contemporary art fair. Runs Nov 10-22. Multiple galleries and artists. Open daily.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Feria MIRA - Arte Contemporáneo
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-ai-paraguay-conference-c-level-networking-dinner-12-11-2026-20-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261112T230000Z
-DTEND:20261113T010000Z
-SUMMARY:AI Paraguay Conference - C-Level Networking Dinner
-LOCATION:TBC
-DESCRIPTION:C-Level executives only. 50 people. Invitation through AI Paraguay.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:AI Paraguay Conference - C-Level Networking Dinner
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-feria-mira-arte-contempora-neo-12-11-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261112T130000Z
-DTEND:20261112T150000Z
-SUMMARY:Feria MIRA - Arte Contemporáneo
-LOCATION:Casa Ardissone (25 de Mayo 871)
-DESCRIPTION:Contemporary art fair. Runs Nov 10-22.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Feria MIRA - Arte Contemporáneo
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-dia-mundial-de-la-cancion-de-autor-homenaje-a-vicente-feliu-12-11-2026-20-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261112T230000Z
-DTEND:20261113T010000Z
-SUMMARY:Dia Mundial de la Cancion de Autor (homenaje a Vicente Feliu)
-LOCATION:VERSO Casa de Arte (Herrera 875 e/ Tacuary y EE.UU.)
-DESCRIPTION:Caption in post.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Dia Mundial de la Cancion de Autor (homenaje a Vicente Feliu)
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-so-nasty-edicion-2019-retroton-hits-12-11-2026@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261112T150000Z
-DTEND:20261112T170000Z
-SUMMARY:So Nasty: Edicion 2019 (Retroton Hits)
-LOCATION:Arsenal Cue (Primer Piso)
-DESCRIPTION:\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:So Nasty: Edicion 2019 (Retroton Hits)
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-jueves-de-pagode-en-vivo-12-11-2026@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261112T150000Z
-DTEND:20261112T170000Z
-SUMMARY:Jueves de Pagode en vivo
-LOCATION:Buho (El Nido)
-DESCRIPTION:Promo After 2x1 chopp/fernet/gin until 20:00\; Pilsen 3x65k\, Michelob 6x90k. Also Portuguese.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Jueves de Pagode en vivo
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-zeta-ex-ma-go-de-oz-ilussia-fest-13-11-2026-21-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261114T000000Z
-DTEND:20261114T020000Z
-SUMMARY:Zeta (ex-Mägo de Oz) - Ilussia Fest
-LOCATION:Teatro Hotel Excelsior
-DESCRIPTION:Solo project of Txus di Fellatio. VIP meet & greet available.\ntheconnectup.com/citybanana
-URL:https://ticketea.com.py
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Zeta (ex-Mägo de Oz) - Ilussia Fest
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-muestra-de-cine-mercosur-ue-closing-13-11-2026-19-30@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261113T223000Z
-DTEND:20261114T003000Z
-SUMMARY:Muestra de Cine Mercosur-UE (closing)
-LOCATION:Centro Cultural de España Juan de Salazar
-DESCRIPTION:EU-Mercosur film showcase. Runs Nov 3-13\, this is closing night.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Muestra de Cine Mercosur-UE (closing)
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-feria-mira-arte-contempora-neo-13-11-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261113T130000Z
-DTEND:20261113T150000Z
-SUMMARY:Feria MIRA - Arte Contemporáneo
-LOCATION:Casa Ardissone (25 de Mayo 871)
-DESCRIPTION:Contemporary art fair. Runs Nov 10-22.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Feria MIRA - Arte Contemporáneo
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-only-girls-tragos-corridos-13-11-2026-18-00-21-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261113T210000Z
-DTEND:20261113T230000Z
-SUMMARY:Only Girls: tragos corridos
-LOCATION:Mamba Carmelitas (Senador Long c/ Av. Espana)
-DESCRIPTION:Dates after the first assume it continues.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Only Girls: tragos corridos
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-pacheko-music-13-11-2026-23-30@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261114T023000Z
-DTEND:20261114T043000Z
-SUMMARY:Pacheko Music
-LOCATION:Titanium Arena
-DESCRIPTION:\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pacheko Music
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-zeze-di-camargo-luciano-14-11-2026-21-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261115T000000Z
-DTEND:20261115T020000Z
-SUMMARY:Zezé Di Camargo & Luciano
-LOCATION:Yacht y Golf Club Paraguayo
-DESCRIPTION:Brazilian sertanejo legends. Huge draw for Brazil-connected community.\ntheconnectup.com/citybanana
-URL:https://ticketea.com.py
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Zezé Di Camargo & Luciano
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-feria-mira-arte-contempora-neo-14-11-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261114T130000Z
-DTEND:20261114T150000Z
-SUMMARY:Feria MIRA - Arte Contemporáneo
-LOCATION:Casa Ardissone (25 de Mayo 871)
-DESCRIPTION:Contemporary art fair. Runs Nov 10-22.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Feria MIRA - Arte Contemporáneo
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-snc-agenda-cultural-weekend-activities-14-11-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261114T150000Z
-DTEND:20261114T170000Z
-SUMMARY:SNC Agenda Cultural - Weekend Activities
-LOCATION:Various (Centro Histórico)
-DESCRIPTION:Government cultural programming. Check SNC social media for specific events each weekend.\ntheconnectup.com/citybanana
-URL:https://www.cultura.gov.py
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:SNC Agenda Cultural - Weekend Activities
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-bfc-bachiforce-14-11-2026-00-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261114T030000Z
-DTEND:20261114T050000Z
-SUMMARY:BFC Bachiforce
-LOCATION:Titanium Arena
-DESCRIPTION:May mean late Friday night\; check.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:BFC Bachiforce
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-necroblasphemy-edicion-19-14-11-2026-21-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261115T000000Z
-DTEND:20261115T020000Z
-SUMMARY:Necroblasphemy\, Edicion 19
-LOCATION:Absoluto Rock Bar (Herrera 163 c/ Yegros)
-DESCRIPTION:Caption in post.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Necroblasphemy\, Edicion 19
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-noche-de-puro-rock-14-11-2026-22-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261115T010000Z
-DTEND:20261115T030000Z
-SUMMARY:Noche de puro Rock
-LOCATION:VERSO Casa de Arte (Herrera 875)
-DESCRIPTION:Caption: 'Acceso libre'. Pizzas and drinks on sale.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Noche de puro Rock
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-saoko-live-with-mc2k-14-11-2026@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261114T150000Z
-DTEND:20261114T170000Z
-SUMMARY:Saoko live with MC2K
-LOCATION:Saoko (O'Higgins y Tte. Vera)
-DESCRIPTION:Only date shown.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Saoko live with MC2K
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-erreway-juntos-otra-vez-15-11-2026-21-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261116T000000Z
-DTEND:20261116T020000Z
-SUMMARY:Erreway - Juntos Otra Vez
-LOCATION:Yacht y Golf Club Paraguayo
-DESCRIPTION:Argentine pop group reunion tour. VIP Premium sold out. Prices Gs. 320\,000 - 960\,000.\ntheconnectup.com/citybanana
-URL:https://ticketea.com.py
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Erreway - Juntos Otra Vez
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-feria-mira-arte-contempora-neo-15-11-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261115T130000Z
-DTEND:20261115T150000Z
-SUMMARY:Feria MIRA - Arte Contemporáneo
-LOCATION:Casa Ardissone (25 de Mayo 871)
-DESCRIPTION:Contemporary art fair. Runs Nov 10-22.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Feria MIRA - Arte Contemporáneo
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-snc-agenda-cultural-weekend-activities-15-11-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261115T150000Z
-DTEND:20261115T170000Z
-SUMMARY:SNC Agenda Cultural - Weekend Activities
-LOCATION:Various (Centro Histórico)
-DESCRIPTION:Government cultural programming. Check SNC social media for specific events each weekend.\ntheconnectup.com/citybanana
-URL:https://www.cultura.gov.py
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:SNC Agenda Cultural - Weekend Activities
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-dominguero-coffee-party-arsenal-cue-x-cafe-consulado-15-11-2026-16-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261115T190000Z
-DTEND:20261115T210000Z
-SUMMARY:Dominguero Coffee Party (Arsenal Cue x Cafe Consulado)
-LOCATION:Arsenal Cue
-DESCRIPTION:Doors 16:00. Free entry. Collab with @consuladocafe.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Dominguero Coffee Party (Arsenal Cue x Cafe Consulado)
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e-domingo-de-pagode-y-copa-paraguay-15-11-2026-18-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261115T210000Z
-DTEND:20261115T230000Z
-SUMMARY:Domingo de Pagode y Copa Paraguay
-LOCATION:Lobo
-DESCRIPTION:18:00 Cerro Porteno vs Sol de America on screens\; 22:00 Asunsamba live. Entry. Also Portuguese.\ntheconnectup.com/citybanana
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Domingo de Pagode y Copa Paraguay
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:e-iberamia-2026-workshops-16-11-2026-09-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261116T120000Z
 DTEND:20261116T140000Z
 SUMMARY:IBERAMIA 2026 - Workshops
@@ -365,7 +24,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-feria-mira-arte-contempora-neo-16-11-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261116T130000Z
 DTEND:20261116T150000Z
 SUMMARY:Feria MIRA - Arte Contemporáneo
@@ -378,8 +37,22 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:e-homenaje-a-remigio-pereira-65-an-os-de-legado-musical-16-11-2026-20-00@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261116T230000Z
+DTEND:20261117T010000Z
+SUMMARY:Homenaje a Remigio Pereira: 65 años de legado musical
+LOCATION:Teatro de las Américas (CCPA)
+DESCRIPTION:in post.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Homenaje a Remigio Pereira: 65 años de legado musical
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:e-iberamia-2026-workshops-17-11-2026-09-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261117T120000Z
 DTEND:20261117T140000Z
 SUMMARY:IBERAMIA 2026 - Workshops
@@ -394,7 +67,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-feria-mira-arte-contempora-neo-17-11-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261117T130000Z
 DTEND:20261117T150000Z
 SUMMARY:Feria MIRA - Arte Contemporáneo
@@ -407,8 +80,65 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:e-the-asuncio-n-times-trivia-night-17-11-2026-19-00-quiz-20-00@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261117T220000Z
+DTEND:20261118T000000Z
+SUMMARY:The Asunción Times Trivia Night
+LOCATION:Corner Sports Bar
+DESCRIPTION:Teams of 4\, 4 rounds of 10 questions in English\; one round from recent Asunción Times stories. Gs. 50\,000 includes a free drink\, VIP members 50% off. Winning team gets a bottle of wine each (@wineislove_py). Singles are placed on a team. Doors 19:00\, quiz 20:00 sharp. Space limited.\nBy The Asunción Times\ntheconnectup.com/citybanana
+URL:https://asunciontimes.com/events/the-asuncion-times-trivia-night-4/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The Asunción Times Trivia Night
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-osca-concert-naturaleza-y-mu-sica-3rd-17-11-2026-20-00@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261117T230000Z
+DTEND:20261118T010000Z
+SUMMARY:OSCA concert "Naturaleza y Música" (3rd)
+LOCATION:Ex Seminario Metropolitano (Av. Kubitschek y Azara)
+DESCRIPTION:Free ("acceso libre"). With Coro de Niños Coreanos del Paraguay and soprano Sabi Lee\, cond. José Miguel Echeverría. Part of Radio Cáritas 90th anniversary.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:OSCA concert "Naturaleza y Música" (3rd)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-clarifest-international-clarinet-festival-11th-ed-day-1-17-11-2026@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261117T150000Z
+DTEND:20261117T170000Z
+SUMMARY:Clarifest - International Clarinet Festival (11th ed.) - Day 1
+LOCATION:Tom Jobim Theatre (Brazilian Embassy) and National Symphony Orchestra Auditorium
+DESCRIPTION:Two days of concerts and masterclasses\, all free and open to the public. Times and which venue on which day not in the post\; full details on asunciontimes.com.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clarifest - International Clarinet Festival (11th ed.) - Day 1
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-cultural-and-creative-industries-week-opens-17-11-2026@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261117T150000Z
+DTEND:20261117T170000Z
+SUMMARY:Cultural and Creative Industries Week (opens)
+LOCATION:Asunción (venues TBC)
+DESCRIPTION:Runs 17-22 Nov. International markets\, business rounds\, training\, forums\, Ibero-American Country Brands Meeting (15 delegations). Up to 10\,000 participants expected.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cultural and Creative Industries Week (opens)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:e-iberamia-2026-main-conference-day-1-18-11-2026-09-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261118T120000Z
 DTEND:20261118T140000Z
 SUMMARY:IBERAMIA 2026 - Main Conference Day 1
@@ -423,7 +153,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-feria-mira-arte-contempora-neo-18-11-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261118T130000Z
 DTEND:20261118T150000Z
 SUMMARY:Feria MIRA - Arte Contemporáneo
@@ -437,7 +167,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-late-night-with-icy-b-2x1-fernet-branca-until-23-00-18-11-2026@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261118T150000Z
 DTEND:20261118T170000Z
 SUMMARY:Late Night with Icy B (2x1 Fernet Branca until 23:00)
@@ -450,8 +180,50 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:e-clarifest-international-clarinet-festival-11th-ed-day-2-18-11-2026@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261118T150000Z
+DTEND:20261118T170000Z
+SUMMARY:Clarifest - International Clarinet Festival (11th ed.) - Day 2
+LOCATION:Tom Jobim Theatre (Brazilian Embassy) and National Symphony Orchestra Auditorium
+DESCRIPTION:Day 2 of 2. Free and open to the public.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clarifest - International Clarinet Festival (11th ed.) - Day 2
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-la-voz-de-mi-pueblo-mo-nika-nu-n-ez-expresio-n-corporal-18-11-2026-20-00@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261118T230000Z
+DTEND:20261119T010000Z
+SUMMARY:La Voz de Mi Pueblo (Mónika Núñez Expresión Corporal)
+LOCATION:Teatro Municipal de Asunción Ignacio A. Pane
+DESCRIPTION:Two stories on identity\, memory and hope. Part of Teatro Municipal week 18-22 Nov.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:La Voz de Mi Pueblo (Mónika Núñez Expresión Corporal)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-st-petersburg-ballet-the-nutcracker-18-11-2026-20-30@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261118T233000Z
+DTEND:20261119T013000Z
+SUMMARY:St. Petersburg Ballet - The Nutcracker
+LOCATION:Gran Teatro José Asunción Flores
+DESCRIPTION:Single performance only. Ticket price not in the caption.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:St. Petersburg Ballet - The Nutcracker
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:e-iberamia-2026-main-conference-day-2-19-11-2026-09-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261119T120000Z
 DTEND:20261119T140000Z
 SUMMARY:IBERAMIA 2026 - Main Conference Day 2
@@ -466,7 +238,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-micsur-paraguay-2026-day-1-19-11-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261119T150000Z
 DTEND:20261119T170000Z
 SUMMARY:MICSUR Paraguay 2026 - Day 1
@@ -480,7 +252,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-feria-mira-arte-contempora-neo-19-11-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261119T130000Z
 DTEND:20261119T150000Z
 SUMMARY:Feria MIRA - Arte Contemporáneo
@@ -493,13 +265,28 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:e-duelo-de-malandras-3-malbec-catena-zapata-grill-menu-19-11-2026-20-30@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261119T233000Z
+DTEND:20261120T013000Z
+SUMMARY:Duelo de Malandras (3 Malbec Catena Zapata + grill menu)
+LOCATION:Malandras Grill
+DESCRIPTION:3-step grill menu paired with 3 Malbec labels. Per person. (Posted by @foodies_py.)\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Duelo de Malandras (3 Malbec Catena Zapata + grill menu)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:e-hdp-tributo-al-rock-19-11-2026-23-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261120T020000Z
 DTEND:20261120T040000Z
 SUMMARY:HDP: tributo al rock
 LOCATION:Titanium Arena
 DESCRIPTION:\ntheconnectup.com/citybanana
+URL:https://www.cultura.gov.py
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:HDP: tributo al rock
@@ -508,7 +295,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-iberamia-2026-main-conference-day-3-20-11-2026-09-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261120T120000Z
 DTEND:20261120T140000Z
 SUMMARY:IBERAMIA 2026 - Main Conference Day 3
@@ -523,7 +310,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-micsur-paraguay-2026-day-2-20-11-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261120T150000Z
 DTEND:20261120T170000Z
 SUMMARY:MICSUR Paraguay 2026 - Day 2
@@ -537,12 +324,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-feria-mira-arte-contempora-neo-20-11-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261120T130000Z
 DTEND:20261120T150000Z
 SUMMARY:Feria MIRA - Arte Contemporáneo
 LOCATION:Casa Ardissone (25 de Mayo 871)
 DESCRIPTION:Contemporary art fair. Runs Nov 10-22.\ntheconnectup.com/citybanana
+URL:https://reduts.com.py
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Feria MIRA - Arte Contemporáneo
@@ -550,13 +338,29 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:e-club-de-bordado-embroidery-workshop-muci-20-11-2026-17-00-18-30@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261120T200000Z
+DTEND:20261120T220000Z
+SUMMARY:Club de Bordado (embroidery workshop) - MuCi
+LOCATION:MuCi (Museo de la Ciencia)
+DESCRIPTION:Ages 16+. Limited to 15 people. Price per date per person. Second date 26/11.\ntheconnectup.com/citybanana
+URL:https://muci.org/entradas
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Club de Bordado (embroidery workshop) - MuCi
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:e-only-girls-tragos-corridos-20-11-2026-18-00-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261120T210000Z
 DTEND:20261120T230000Z
 SUMMARY:Only Girls: tragos corridos
 LOCATION:Mamba Carmelitas (Senador Long c/ Av. Espana)
 DESCRIPTION:Weekly per caption\; dates after the first assume it continues.\ntheconnectup.com/citybanana
+URL:https://www.cultura.gov.py
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Only Girls: tragos corridos
@@ -565,7 +369,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-ondarapai-20-11-2026-23-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261121T023000Z
 DTEND:20261121T043000Z
 SUMMARY:Ondarapai
@@ -578,8 +382,23 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:e-soles-wtc-rock-nacional-night-20-11-2026@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261120T150000Z
+DTEND:20261120T170000Z
+SUMMARY:Soles WTC - Rock Nacional night
+LOCATION:Soles WTC / Go Tower
+DESCRIPTION:Free access. Posted as the Friday of the 16-21 Nov week\; weekly pattern assumed. 2x1 drinks Mon-Sat.\ntheconnectup.com/citybanana
+URL:https://ticketea.com.py
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Soles WTC - Rock Nacional night
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:e-micsur-paraguay-2026-day-3-21-11-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261121T150000Z
 DTEND:20261121T170000Z
 SUMMARY:MICSUR Paraguay 2026 - Day 3
@@ -593,7 +412,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-feria-mira-arte-contempora-neo-21-11-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261121T130000Z
 DTEND:20261121T150000Z
 SUMMARY:Feria MIRA - Arte Contemporáneo
@@ -607,7 +426,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-snc-agenda-cultural-weekend-activities-21-11-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261121T150000Z
 DTEND:20261121T170000Z
 SUMMARY:SNC Agenda Cultural - Weekend Activities
@@ -622,7 +441,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-noche-de-cumbia-21-11-2026-00-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261121T030000Z
 DTEND:20261121T050000Z
 SUMMARY:Noche de Cumbia
@@ -635,13 +454,102 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:e-noche-de-los-museos-2026-10th-edition-21-11-2026@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261121T150000Z
+DTEND:20261121T170000Z
+SUMMARY:Noche de los Museos 2026 (10th edition)
+LOCATION:Archivo Nacional\, Biblioteca Nacional\, Museo Nac. Casa de la Independencia\, Museo Nac. de Bellas Artes\, Museo Histórico Nac. Gral. Bernardino Caballero
+DESCRIPTION:Also participating outside Asunción: Yaguarón\, Pirayú\, Caapucú museums. Hours and price not in the caption (check @muvi.py and @cultura_py). Biblioteca Nacional shows the Ysyry magazine collection.\ntheconnectup.com/citybanana
+URL:https://www.cultura.gov.py
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Noche de los Museos 2026 (10th edition)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-breathe-brunch-sunset-edition-21-11-2026-17-30@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261121T203000Z
+DTEND:20261121T223000Z
+SUMMARY:Breathe & Brunch - Sunset Edition
+LOCATION:Rooftop Soles\, Go Tower
+DESCRIPTION:Second to last Breathe & Brunch of the year. Movement\, breathing and brunch.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Breathe & Brunch - Sunset Edition
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-visita-guiada-tra-nsitos-y-revelaciones-colectivo-sinergia-21-11-2026-18-00@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261121T210000Z
+DTEND:20261121T230000Z
+SUMMARY:Visita guiada: "Tránsitos y Revelaciones" (Colectivo Sinergia)
+LOCATION:Manzana de la Rivera
+DESCRIPTION:Guided tour of the group exhibition.\ntheconnectup.com/citybanana
+URL:https://allaccess.com.py
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Visita guiada: "Tránsitos y Revelaciones" (Colectivo Sinergia)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-conmebol-sudamericana-final-atle-tico-mineiro-vs-boca-juniors-screening-21-11-2026-19-30@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261121T223000Z
+DTEND:20261122T003000Z
+SUMMARY:CONMEBOL Sudamericana Final: Atlético Mineiro vs Boca Juniors (screening)
+LOCATION:Soles WTC / Go Tower
+DESCRIPTION:Giant screen\, live DJ and promotions. Cover not stated.\ntheconnectup.com/citybanana
+URL:https://www.cultura.gov.py
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CONMEBOL Sudamericana Final: Atlético Mineiro vs Boca Juniors (screening)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-soles-night-dj-walt-21-11-2026@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261121T150000Z
+DTEND:20261121T170000Z
+SUMMARY:Soles Night (DJ Walt)
+LOCATION:Soles WTC / Go Tower
+DESCRIPTION:Free access. Same post as the Rock Nacional Friday. Weekly pattern assumed. 2x1 drinks Mon-Sat.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Soles Night (DJ Walt)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-la-tabernita-sa-bado-de-concierto-21-11-2026@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261121T150000Z
+DTEND:20261121T170000Z
+SUMMARY:La Tabernita: "Sábado de concierto"
+LOCATION:La Tabernita (Chile 1179)
+DESCRIPTION:DATE INFERRED: post of 16/11 only says "Sábado de concierto" (no date\, band or price). Earlier post says entry includes a courtesy chopp until 22:00.\ntheconnectup.com/citybanana
+URL:https://ticketea.com.py
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:La Tabernita: "Sábado de concierto"
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:e-micsur-paraguay-2026-day-4-closing-22-11-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261122T150000Z
 DTEND:20261122T170000Z
 SUMMARY:MICSUR Paraguay 2026 - Day 4 (closing)
 LOCATION:Centro Cultural del Puerto
 DESCRIPTION:Closing day of MICSUR 2026.\ntheconnectup.com/citybanana
+URL:https://ticketea.com.py
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:MICSUR Paraguay 2026 - Day 4 (closing)
@@ -649,8 +557,37 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:e-domingu-ero-coffee-party-arsenal-cue-x-cafe-consulado-22-11-2026-16-00@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261122T190000Z
+DTEND:20261122T210000Z
+SUMMARY:Domingüero Coffee Party (Arsenal Cué x Café Consulado)
+LOCATION:Arsenal Cue
+DESCRIPTION:Doors 16:00\, free entry\, coffee\, drinks\, food and market stalls. Ran Sun 8/11 and Sun 15/11\; weekly assumed. NOT confirmed for 22/11.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Domingüero Coffee Party (Arsenal Cué x Café Consulado)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-ana-cristina-academia-de-danzas-end-of-year-show-22-11-2026-19-30@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261122T223000Z
+DTEND:20261123T003000Z
+SUMMARY:Ana Cristina Academia de Danzas: end-of-year show
+LOCATION:Teatro Municipal de Asunción Ignacio A. Pane
+DESCRIPTION:. Part of Teatro Municipal week 18-22 Nov.\ntheconnectup.com/citybanana
+URL:https://ticketea.com.py
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ana Cristina Academia de Danzas: end-of-year show
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:e-obituary-death-metal-22-11-2026-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261123T000000Z
 DTEND:20261123T020000Z
 SUMMARY:Obituary (death metal)
@@ -665,12 +602,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-feria-mira-arte-contempora-neo-closing-22-11-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261122T130000Z
 DTEND:20261122T150000Z
 SUMMARY:Feria MIRA - Arte Contemporáneo (closing)
 LOCATION:Casa Ardissone (25 de Mayo 871)
 DESCRIPTION:Contemporary art fair. Closing day.\ntheconnectup.com/citybanana
+URL:https://www.cultura.gov.py
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Feria MIRA - Arte Contemporáneo (closing)
@@ -679,7 +617,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-snc-agenda-cultural-weekend-activities-22-11-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261122T150000Z
 DTEND:20261122T170000Z
 SUMMARY:SNC Agenda Cultural - Weekend Activities
@@ -694,12 +632,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-late-night-with-icy-b-2x1-fernet-branca-until-23-00-25-11-2026@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261125T150000Z
 DTEND:20261125T170000Z
 SUMMARY:Late Night with Icy B (2x1 Fernet Branca until 23:00)
 LOCATION:Arsenal Cue (Primer Piso)
 DESCRIPTION:\ntheconnectup.com/citybanana
+URL:https://ticketea.com.py
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Late Night with Icy B (2x1 Fernet Branca until 23:00)
@@ -707,8 +646,52 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:e-cena-maridaje-garzo-n-soles-x-el-club-del-somm-25-11-2026@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261125T150000Z
+DTEND:20261125T170000Z
+SUMMARY:Cena Maridaje Garzón (Soles x El Club del Somm)
+LOCATION:Soles Go Tower
+DESCRIPTION:5-course tasting menu with Garzón wines\, per person. Limited seats. Start time not stated.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cena Maridaje Garzón (Soles x El Club del Somm)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-club-de-bordado-embroidery-workshop-muci-2nd-date-26-11-2026-17-00-18-30@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261126T200000Z
+DTEND:20261126T220000Z
+SUMMARY:Club de Bordado (embroidery workshop) - MuCi (2nd date)
+LOCATION:MuCi (Museo de la Ciencia)
+DESCRIPTION:Ages 16+. Limited to 15 people.\ntheconnectup.com/citybanana
+URL:https://muci.org/entradas
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Club de Bordado (embroidery workshop) - MuCi (2nd date)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-el-pri-ncipe-de-nanawa-cine-de-barrio-26-11-2026-19-00@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261126T220000Z
+DTEND:20261127T000000Z
+SUMMARY:El Príncipe de Nanawa (Cine de Barrio)
+LOCATION:Cine de Barrio (Defensa Nacional 737)
+DESCRIPTION:Single screening. Address taken from Cine de Barrio's other post (Los Buscadores\, 14/11). Added date after 12/11.\ntheconnectup.com/citybanana
+URL:https://ticketea.com.py
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:El Príncipe de Nanawa (Cine de Barrio)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:e-ed-sheeran-finneas-mathematics-tour-26-11-2026-20-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261126T230000Z
 DTEND:20261127T010000Z
 SUMMARY:Ed Sheeran + FINNEAS - Mathematics Tour
@@ -723,12 +706,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-only-girls-tragos-corridos-27-11-2026-18-00-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261127T210000Z
 DTEND:20261127T230000Z
 SUMMARY:Only Girls: tragos corridos
 LOCATION:Mamba Carmelitas (Senador Long c/ Av. Espana)
 DESCRIPTION:Weekly per caption\; dates after the first assume it continues.\ntheconnectup.com/citybanana
+URL:https://ticketea.com.py
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Only Girls: tragos corridos
@@ -737,7 +721,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-penneando-27-11-2026-23-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261128T023000Z
 DTEND:20261128T043000Z
 SUMMARY:Penneando
@@ -751,7 +735,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-shakira-las-mujeres-ya-no-lloran-night-1-28-11-2026-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261129T000000Z
 DTEND:20261129T020000Z
 SUMMARY:Shakira - Las Mujeres Ya No Lloran (Night 1)
@@ -766,12 +750,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-caacupe-novena-begins-28-11-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261128T150000Z
 DTEND:20261128T170000Z
 SUMMARY:Caacupé Novena begins
 LOCATION:Basílica de Caacupé
 DESCRIPTION:Start of 9-day novena. Pilgrims walk from Asunción. ~4 million visitors total. Peak Dec 7-8.\ntheconnectup.com/citybanana
+URL:https://www.cultura.gov.py
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Caacupé Novena begins
@@ -780,7 +765,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-snc-agenda-cultural-weekend-activities-28-11-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261128T150000Z
 DTEND:20261128T170000Z
 SUMMARY:SNC Agenda Cultural - Weekend Activities
@@ -795,7 +780,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-fer-perez-en-vivo-28-11-2026-00-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261128T030000Z
 DTEND:20261128T050000Z
 SUMMARY:Fer Perez en vivo
@@ -808,8 +793,22 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:e-domingu-ero-coffee-party-arsenal-cue-x-cafe-consulado-29-11-2026-16-00@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261129T190000Z
+DTEND:20261129T210000Z
+SUMMARY:Domingüero Coffee Party (Arsenal Cué x Café Consulado)
+LOCATION:Arsenal Cue
+DESCRIPTION:Weekly pattern assumed\, NOT confirmed for 29/11.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Domingüero Coffee Party (Arsenal Cué x Café Consulado)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:e-shakira-las-mujeres-ya-no-lloran-night-2-29-11-2026-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261130T000000Z
 DTEND:20261130T020000Z
 SUMMARY:Shakira - Las Mujeres Ya No Lloran (Night 2)
@@ -824,7 +823,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-snc-agenda-cultural-weekend-activities-29-11-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261129T150000Z
 DTEND:20261129T170000Z
 SUMMARY:SNC Agenda Cultural - Weekend Activities
@@ -839,7 +838,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-carcass-in-paraguay-first-time-30-11-2026@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261130T150000Z
 DTEND:20261130T170000Z
 SUMMARY:Carcass in Paraguay (first time)
@@ -853,7 +852,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-gorillaz-the-mountain-tour-01-12-2026-20-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261201T230000Z
 DTEND:20261202T010000Z
 SUMMARY:Gorillaz - The Mountain Tour
@@ -868,7 +867,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-flor-bertotti-floricienta-live-02-12-2026-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261203T000000Z
 DTEND:20261203T020000Z
 SUMMARY:Flor Bertotti (Floricienta) Live
@@ -883,12 +882,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-late-night-with-icy-b-2x1-fernet-branca-until-23-00-02-12-2026@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261202T150000Z
 DTEND:20261202T170000Z
 SUMMARY:Late Night with Icy B (2x1 Fernet Branca until 23:00)
 LOCATION:Arsenal Cue (Primer Piso)
 DESCRIPTION:\ntheconnectup.com/citybanana
+URL:https://www.cultura.gov.py
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Late Night with Icy B (2x1 Fernet Branca until 23:00)
@@ -897,7 +897,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-luciano-pereyra-live-03-12-2026-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261204T000000Z
 DTEND:20261204T020000Z
 SUMMARY:Luciano Pereyra Live
@@ -912,7 +912,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-only-girls-tragos-corridos-04-12-2026-18-00-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261204T210000Z
 DTEND:20261204T230000Z
 SUMMARY:Only Girls: tragos corridos
@@ -925,8 +925,22 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:e-unipersonal-stand-up-latribu-stream-04-12-2026@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261204T150000Z
+DTEND:20261204T170000Z
+SUMMARY:Unipersonal (stand-up) - @latribu.stream
+LOCATION:El Paredón Club
+DESCRIPTION:Posted as "04/12 y 05/12 - Unipersonal ASUNCIÓN @elparedonclub". Times and price not given. Other upcoming dates are outside Asunción (21/11 Piribebuy\, 28/11 Encarnación).\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Unipersonal (stand-up) - @latribu.stream
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:e-snc-agenda-cultural-weekend-activities-05-12-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261205T150000Z
 DTEND:20261205T170000Z
 SUMMARY:SNC Agenda Cultural - Weekend Activities
@@ -940,8 +954,22 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:e-unipersonal-stand-up-latribu-stream-05-12-2026@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261205T150000Z
+DTEND:20261205T170000Z
+SUMMARY:Unipersonal (stand-up) - @latribu.stream
+LOCATION:El Paredón Club
+DESCRIPTION:Second night. Times and price not given.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Unipersonal (stand-up) - @latribu.stream
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:e-snc-agenda-cultural-weekend-activities-06-12-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261206T150000Z
 DTEND:20261206T170000Z
 SUMMARY:SNC Agenda Cultural - Weekend Activities
@@ -956,7 +984,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-benjami-n-amadeo-pyrock-fest-07-12-2026-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261208T000000Z
 DTEND:20261208T020000Z
 SUMMARY:Benjamín Amadeo (PyRock Fest)
@@ -971,7 +999,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-caacupe-pilgrimage-peak-eve-07-12-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261207T150000Z
 DTEND:20261207T170000Z
 SUMMARY:Caacupé Pilgrimage - Peak Eve
@@ -985,7 +1013,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-virgen-de-caacupe-national-holiday-08-12-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261208T150000Z
 DTEND:20261208T170000Z
 SUMMARY:Virgen de Caacupé - National Holiday
@@ -999,7 +1027,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-paiko-rock-08-12-2026-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261209T000000Z
 DTEND:20261209T020000Z
 SUMMARY:Paiko (rock)
@@ -1014,7 +1042,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-late-night-with-icy-b-2x1-fernet-branca-until-23-00-09-12-2026@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261209T150000Z
 DTEND:20261209T170000Z
 SUMMARY:Late Night with Icy B (2x1 Fernet Branca until 23:00)
@@ -1028,7 +1056,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-tini-stoessel-quiero-volver-tour-10-12-2026-21-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261211T003000Z
 DTEND:20261211T023000Z
 SUMMARY:Tini Stoessel - Quiero Volver Tour
@@ -1043,7 +1071,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-only-girls-tragos-corridos-11-12-2026-18-00-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261211T210000Z
 DTEND:20261211T230000Z
 SUMMARY:Only Girls: tragos corridos
@@ -1057,7 +1085,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-snc-agenda-cultural-weekend-activities-12-12-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261212T150000Z
 DTEND:20261212T170000Z
 SUMMARY:SNC Agenda Cultural - Weekend Activities
@@ -1072,7 +1100,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-snc-agenda-cultural-weekend-activities-13-12-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261213T150000Z
 DTEND:20261213T170000Z
 SUMMARY:SNC Agenda Cultural - Weekend Activities
@@ -1087,7 +1115,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-marc-anthony-viviendo-tour-16-12-2026-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261217T000000Z
 DTEND:20261217T020000Z
 SUMMARY:Marc Anthony - Viviendo Tour
@@ -1102,7 +1130,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-late-night-with-icy-b-2x1-fernet-branca-until-23-00-16-12-2026@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261216T150000Z
 DTEND:20261216T170000Z
 SUMMARY:Late Night with Icy B (2x1 Fernet Branca until 23:00)
@@ -1116,7 +1144,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-only-girls-tragos-corridos-18-12-2026-18-00-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261218T210000Z
 DTEND:20261218T230000Z
 SUMMARY:Only Girls: tragos corridos
@@ -1130,7 +1158,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-snc-agenda-cultural-weekend-activities-19-12-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261219T150000Z
 DTEND:20261219T170000Z
 SUMMARY:SNC Agenda Cultural - Weekend Activities
@@ -1145,7 +1173,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-snc-agenda-cultural-weekend-activities-20-12-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261220T150000Z
 DTEND:20261220T170000Z
 SUMMARY:SNC Agenda Cultural - Weekend Activities
@@ -1160,7 +1188,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-late-night-with-icy-b-2x1-fernet-branca-until-23-00-23-12-2026@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261223T150000Z
 DTEND:20261223T170000Z
 SUMMARY:Late Night with Icy B (2x1 Fernet Branca until 23:00)
@@ -1174,7 +1202,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-christmas-day-25-12-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261225T150000Z
 DTEND:20261225T170000Z
 SUMMARY:Christmas Day
@@ -1188,7 +1216,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-only-girls-tragos-corridos-25-12-2026-18-00-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261225T210000Z
 DTEND:20261225T230000Z
 SUMMARY:Only Girls: tragos corridos
@@ -1202,7 +1230,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-snc-agenda-cultural-weekend-activities-26-12-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261226T150000Z
 DTEND:20261226T170000Z
 SUMMARY:SNC Agenda Cultural - Weekend Activities
@@ -1217,7 +1245,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-snc-agenda-cultural-weekend-activities-27-12-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261227T150000Z
 DTEND:20261227T170000Z
 SUMMARY:SNC Agenda Cultural - Weekend Activities
@@ -1232,7 +1260,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-late-night-with-icy-b-2x1-fernet-branca-until-23-00-30-12-2026@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261230T150000Z
 DTEND:20261230T170000Z
 SUMMARY:Late Night with Icy B (2x1 Fernet Branca until 23:00)
@@ -1246,7 +1274,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-new-year-s-eve-31-12-2026-all-day@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261231T150000Z
 DTEND:20261231T170000Z
 SUMMARY:New Year's Eve
@@ -1260,7 +1288,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-only-girls-tragos-corridos-01-01-2027-18-00-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20270101T210000Z
 DTEND:20270101T230000Z
 SUMMARY:Only Girls: tragos corridos
@@ -1274,7 +1302,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-late-night-with-icy-b-2x1-fernet-branca-until-23-00-06-01-2027@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20270106T150000Z
 DTEND:20270106T170000Z
 SUMMARY:Late Night with Icy B (2x1 Fernet Branca until 23:00)
@@ -1288,7 +1316,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-digital-nomads-expats-social-124-12-11-2026-19-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261112T223000Z
 DTEND:20261113T003000Z
 SUMMARY:Digital Nomads & Expats Social #124
@@ -1303,7 +1331,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-echai-asuncio-n-startup-mixer-12-11-2026-18-00-20-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261112T210000Z
 DTEND:20261112T230000Z
 SUMMARY:eChai Asunción Startup Mixer
@@ -1318,12 +1346,12 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-sunday-run-club-15-11-2026-10-00-12-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261115T130000Z
 DTEND:20261115T150000Z
 SUMMARY:Sunday Run Club
 LOCATION:Parque de la Salud
-DESCRIPTION:A Sunday morning group run around Parque de la Salud for runners of all paces. Free. Organised by Asunci&oacute\;n Run Club\; there is more about them in our article.\ntheconnectup.com/citybanana
+DESCRIPTION:\ntheconnectup.com/citybanana
 URL:https://asunciontimes.com/events/asuncion-run-club-15-nov-2026/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1333,7 +1361,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-try-gaelic-football-sunday-training-15-11-2026-10-30-12-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261115T133000Z
 DTEND:20261115T153000Z
 SUMMARY:Try Gaelic Football: Sunday Training
@@ -1348,7 +1376,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-gran-asado-pulse-event-123-150-15-11-2026-16-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261115T190000Z
 DTEND:20261115T210000Z
 SUMMARY:Gran Asado (Pulse Event 123/150)
@@ -1363,7 +1391,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-tuesday-coworking-west-coffee-17-11-2026-13-00-18-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261117T160000Z
 DTEND:20261117T180000Z
 SUMMARY:Tuesday Coworking @ West Coffee
@@ -1377,23 +1405,8 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:e-the-asuncio-n-times-trivia-night-17-11-2026-19-00-quiz-20-00-22-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261117T220000Z
-DTEND:20261118T000000Z
-SUMMARY:The Asunción Times Trivia Night
-LOCATION:Corner Sports Bar
-DESCRIPTION:Gs. 50\,000 includes one drink. VIP members 50% off. Teams of 4\, singles get placed on a team.\nBy The Asunción Times\ntheconnectup.com/citybanana
-URL:https://asunciontimes.com/events/the-asuncion-times-trivia-night-4/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:The Asunción Times Trivia Night
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:e-digital-nomads-expats-social-125-19-11-2026-19-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261119T223000Z
 DTEND:20261120T003000Z
 SUMMARY:Digital Nomads & Expats Social #125
@@ -1408,7 +1421,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-spanglish-social-spanish-english-exchange-21-11-2026-tbc@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261121T150000Z
 DTEND:20261121T170000Z
 SUMMARY:Spanglish Social (Spanish/English exchange)
@@ -1423,7 +1436,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-sunday-run-club-22-11-2026-10-00-12-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261122T130000Z
 DTEND:20261122T150000Z
 SUMMARY:Sunday Run Club
@@ -1438,7 +1451,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-try-gaelic-football-sunday-training-22-11-2026-10-30-12-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261122T133000Z
 DTEND:20261122T153000Z
 SUMMARY:Try Gaelic Football: Sunday Training
@@ -1453,7 +1466,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-tuesday-coworking-west-coffee-24-11-2026-13-00-18-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261124T160000Z
 DTEND:20261124T180000Z
 SUMMARY:Tuesday Coworking @ West Coffee
@@ -1468,7 +1481,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-afterwork-english-networking-75-24-11-2026-18-00-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261124T210000Z
 DTEND:20261124T230000Z
 SUMMARY:Afterwork English Networking #75
@@ -1483,7 +1496,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-entrepreneurs-networking-evening-25-11-2026-19-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261125T223000Z
 DTEND:20261126T003000Z
 SUMMARY:Entrepreneurs Networking Evening
@@ -1498,7 +1511,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-digital-nomads-expats-social-126-26-11-2026-19-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261126T223000Z
 DTEND:20261127T003000Z
 SUMMARY:Digital Nomads & Expats Social #126
@@ -1513,7 +1526,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-sunday-run-club-29-11-2026-10-00-12-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261129T130000Z
 DTEND:20261129T150000Z
 SUMMARY:Sunday Run Club
@@ -1528,7 +1541,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-try-gaelic-football-sunday-training-29-11-2026-10-30-12-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261129T133000Z
 DTEND:20261129T153000Z
 SUMMARY:Try Gaelic Football: Sunday Training
@@ -1543,7 +1556,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-tuesday-coworking-west-coffee-01-12-2026-13-00-18-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261201T160000Z
 DTEND:20261201T180000Z
 SUMMARY:Tuesday Coworking @ West Coffee
@@ -1558,7 +1571,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-culture-night-save-the-date-01-12-2026-19-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261201T220000Z
 DTEND:20261202T000000Z
 SUMMARY:Culture Night (save the date)
@@ -1573,7 +1586,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-digital-nomads-expats-social-127-03-12-2026-19-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261203T223000Z
 DTEND:20261204T003000Z
 SUMMARY:Digital Nomads & Expats Social #127
@@ -1588,7 +1601,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-sunday-run-club-06-12-2026-10-00-12-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261206T130000Z
 DTEND:20261206T150000Z
 SUMMARY:Sunday Run Club
@@ -1603,7 +1616,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-try-gaelic-football-sunday-training-06-12-2026-10-30-12-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261206T133000Z
 DTEND:20261206T153000Z
 SUMMARY:Try Gaelic Football: Sunday Training
@@ -1618,7 +1631,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-tuesday-coworking-west-coffee-08-12-2026-13-00-18-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261208T160000Z
 DTEND:20261208T180000Z
 SUMMARY:Tuesday Coworking @ West Coffee
@@ -1633,7 +1646,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-afterwork-english-networking-76-08-12-2026-18-00-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261208T210000Z
 DTEND:20261208T230000Z
 SUMMARY:Afterwork English Networking #76
@@ -1648,7 +1661,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-digital-nomads-expats-social-128-10-12-2026-19-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261210T223000Z
 DTEND:20261211T003000Z
 SUMMARY:Digital Nomads & Expats Social #128
@@ -1663,7 +1676,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-echai-asuncio-n-startup-mixer-10-12-2026-18-00-20-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261210T210000Z
 DTEND:20261210T230000Z
 SUMMARY:eChai Asunción Startup Mixer
@@ -1678,7 +1691,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-sunday-run-club-13-12-2026-10-00-12-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261213T130000Z
 DTEND:20261213T150000Z
 SUMMARY:Sunday Run Club
@@ -1693,7 +1706,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-try-gaelic-football-sunday-training-13-12-2026-10-30-12-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261213T133000Z
 DTEND:20261213T153000Z
 SUMMARY:Try Gaelic Football: Sunday Training
@@ -1708,7 +1721,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-tuesday-coworking-west-coffee-15-12-2026-13-00-18-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261215T160000Z
 DTEND:20261215T180000Z
 SUMMARY:Tuesday Coworking @ West Coffee
@@ -1723,7 +1736,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-the-asuncio-n-times-trivia-night-15-12-2026-19-00-quiz-20-00-22-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261215T220000Z
 DTEND:20261216T000000Z
 SUMMARY:The Asunción Times Trivia Night
@@ -1738,7 +1751,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-digital-nomads-expats-social-129-17-12-2026-19-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261217T223000Z
 DTEND:20261218T003000Z
 SUMMARY:Digital Nomads & Expats Social #129
@@ -1753,7 +1766,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-spanglish-social-spanish-english-exchange-19-12-2026-tbc@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261219T150000Z
 DTEND:20261219T170000Z
 SUMMARY:Spanglish Social (Spanish/English exchange)
@@ -1768,7 +1781,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-sunday-run-club-20-12-2026-10-00-12-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261220T130000Z
 DTEND:20261220T150000Z
 SUMMARY:Sunday Run Club
@@ -1783,7 +1796,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-try-gaelic-football-sunday-training-20-12-2026-10-30-12-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261220T133000Z
 DTEND:20261220T153000Z
 SUMMARY:Try Gaelic Football: Sunday Training
@@ -1798,7 +1811,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-tuesday-coworking-west-coffee-22-12-2026-13-00-18-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261222T160000Z
 DTEND:20261222T180000Z
 SUMMARY:Tuesday Coworking @ West Coffee
@@ -1813,7 +1826,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-afterwork-english-networking-77-22-12-2026-18-00-21-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261222T210000Z
 DTEND:20261222T230000Z
 SUMMARY:Afterwork English Networking #77
@@ -1828,7 +1841,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-digital-nomads-expats-social-christmas-eve-24-12-2026-19-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261224T223000Z
 DTEND:20261225T003000Z
 SUMMARY:Digital Nomads & Expats Social (Christmas Eve)
@@ -1842,7 +1855,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-tuesday-coworking-west-coffee-29-12-2026-13-00-18-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261229T160000Z
 DTEND:20261229T180000Z
 SUMMARY:Tuesday Coworking @ West Coffee
@@ -1857,7 +1870,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-entrepreneurs-networking-evening-30-12-2026-19-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261230T223000Z
 DTEND:20261231T003000Z
 SUMMARY:Entrepreneurs Networking Evening
@@ -1872,7 +1885,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-digital-nomads-expats-social-new-year-s-eve-31-12-2026-19-30@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261231T223000Z
 DTEND:20270101T003000Z
 SUMMARY:Digital Nomads & Expats Social (New Year's Eve)
@@ -1885,53 +1898,8 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tat-bitcoin-walk-14-11-2026-08-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261114T110000Z
-DTEND:20261114T130000Z
-SUMMARY:BITCOIN WALK
-LOCATION:Ñu Guazú Park – Gate 2
-DESCRIPTION:A Saturday morning walk for people interested in Bitcoin\, part of a worldwide Bitcoin Walk movement. Meet at Ñu Guazú Park\, gate 2\, at 08:00 and talk shop for a couple of hours in the fresh air. Free. Organised by the Bitcoin Paraguay community.\ntheconnectup.com/citybanana
-URL:https://asunciontimes.com/events/bitcoin-walk-14-nov-2026/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:BITCOIN WALK
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tat-changing-of-the-guard-at-the-panteo-n-de-los-he-roes-14-11-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261114T130000Z
-DTEND:20261114T150000Z
-SUMMARY:Changing of the Guard at the Panteón de los Héroes
-LOCATION:Panteón Nacional de los Héroes
-DESCRIPTION:Every Saturday morning the honour guard at the Panteón Nacional de los Héroes is relieved in a formal ceremony on the steps\, in full dress uniform\, right in the middle of the historic centre. This is a genuine piece of national ritual rather than something staged for visitors\, and there is not a word of Spanish to follow\, so it works for everyone. It costs nothing and there is nothing to book. The\ntheconnectup.com/citybanana
-URL:https://asunciontimes.com/events/changing-of-the-guard-at-the-panteon-de-los-heroes-7/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Changing of the Guard at the Panteón de los Héroes
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tat-feria-palmear-14-11-2026-11-00@citybanana
-DTSTAMP:20261112T041514Z
-DTSTART:20261114T140000Z
-DTEND:20261114T160000Z
-SUMMARY:Feria Palmear
-LOCATION:Venue to be announced
-DESCRIPTION:Every Saturday in season\, Asunción’s grandest old street shuts to traffic and turns into a party. Feria Palmear fills Calle Palma between Independencia Nacional and 14 de Mayo from late morning until eleven at night\, and it is free to walk straight into. There are makers and artisans selling along the pavements\, street food in every direction\, live music and dancing\, and a different theme each wee\ntheconnectup.com/citybanana
-URL:https://asunciontimes.com/events/feria-palmear-7/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Feria Palmear
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:tat-bitcoin-walk-21-11-2026-08-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261121T110000Z
 DTEND:20261121T130000Z
 SUMMARY:BITCOIN WALK
@@ -1946,7 +1914,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tat-changing-of-the-guard-at-the-panteo-n-de-los-he-roes-21-11-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261121T130000Z
 DTEND:20261121T150000Z
 SUMMARY:Changing of the Guard at the Panteón de los Héroes
@@ -1961,7 +1929,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tat-feria-palmear-21-11-2026-11-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261121T140000Z
 DTEND:20261121T160000Z
 SUMMARY:Feria Palmear
@@ -1976,7 +1944,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tat-bitcoin-walk-28-11-2026-08-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261128T110000Z
 DTEND:20261128T130000Z
 SUMMARY:BITCOIN WALK
@@ -1991,7 +1959,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tat-changing-of-the-guard-at-the-panteo-n-de-los-he-roes-28-11-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261128T130000Z
 DTEND:20261128T150000Z
 SUMMARY:Changing of the Guard at the Panteón de los Héroes
@@ -2006,7 +1974,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tat-feria-palmear-28-11-2026-11-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261128T140000Z
 DTEND:20261128T160000Z
 SUMMARY:Feria Palmear
@@ -2021,7 +1989,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tat-bitcoin-walk-05-12-2026-08-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261205T110000Z
 DTEND:20261205T130000Z
 SUMMARY:BITCOIN WALK
@@ -2036,7 +2004,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tat-changing-of-the-guard-at-the-panteo-n-de-los-he-roes-05-12-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261205T130000Z
 DTEND:20261205T150000Z
 SUMMARY:Changing of the Guard at the Panteón de los Héroes
@@ -2051,7 +2019,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tat-feria-palmear-05-12-2026-11-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261205T140000Z
 DTEND:20261205T160000Z
 SUMMARY:Feria Palmear
@@ -2066,7 +2034,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tat-bitcoin-walk-12-12-2026-08-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261212T110000Z
 DTEND:20261212T130000Z
 SUMMARY:BITCOIN WALK
@@ -2081,7 +2049,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tat-changing-of-the-guard-at-the-panteo-n-de-los-he-roes-12-12-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261212T130000Z
 DTEND:20261212T150000Z
 SUMMARY:Changing of the Guard at the Panteón de los Héroes
@@ -2096,7 +2064,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tat-feria-palmear-12-12-2026-11-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261212T140000Z
 DTEND:20261212T160000Z
 SUMMARY:Feria Palmear
@@ -2111,7 +2079,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tat-bitcoin-walk-19-12-2026-08-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261219T110000Z
 DTEND:20261219T130000Z
 SUMMARY:BITCOIN WALK
@@ -2126,7 +2094,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tat-changing-of-the-guard-at-the-panteo-n-de-los-he-roes-19-12-2026-10-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261219T130000Z
 DTEND:20261219T150000Z
 SUMMARY:Changing of the Guard at the Panteón de los Héroes
@@ -2141,7 +2109,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tat-feria-palmear-19-12-2026-11-00@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261219T140000Z
 DTEND:20261219T160000Z
 SUMMARY:Feria Palmear
@@ -2156,7 +2124,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sch-social-meetup-05-11-2026@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261105T223000Z
 DTEND:20261106T003000Z
 SUMMARY:Digital Nomads & Expats Social
@@ -2170,7 +2138,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sch-afterwork-networking-10-11-2026@citybanana
-DTSTAMP:20261112T041514Z
+DTSTAMP:20261116T220115Z
 DTSTART:20261110T210000Z
 DTEND:20261110T230000Z
 SUMMARY:Afterwork Networking

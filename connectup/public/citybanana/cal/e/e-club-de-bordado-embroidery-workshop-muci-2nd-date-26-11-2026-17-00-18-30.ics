@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//City Banana//Asuncion//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Club de Bordado (embroidery workshop) - MuCi (2nd date)
+X-WR-TIMEZONE:America/Asuncion
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:e-club-de-bordado-embroidery-workshop-muci-2nd-date-26-11-2026-17-00-18-30@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261126T200000Z
+DTEND:20261126T220000Z
+SUMMARY:Club de Bordado (embroidery workshop) - MuCi (2nd date)
+LOCATION:MuCi (Museo de la Ciencia)
+DESCRIPTION:Ages 16+. Limited to 15 people.\ntheconnectup.com/citybanana
+URL:https://muci.org/entradas
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Club de Bordado (embroidery workshop) - MuCi (2nd date)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

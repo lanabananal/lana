@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//City Banana//Asuncion//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:OSCA concert "Naturaleza y Música" (3rd)
+X-WR-TIMEZONE:America/Asuncion
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:e-osca-concert-naturaleza-y-mu-sica-3rd-17-11-2026-20-00@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261117T230000Z
+DTEND:20261118T010000Z
+SUMMARY:OSCA concert "Naturaleza y Música" (3rd)
+LOCATION:Ex Seminario Metropolitano (Av. Kubitschek y Azara)
+DESCRIPTION:Free ("acceso libre"). With Coro de Niños Coreanos del Paraguay and soprano Sabi Lee\, cond. José Miguel Echeverría. Part of Radio Cáritas 90th anniversary.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:OSCA concert "Naturaleza y Música" (3rd)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -8,13 +8,13 @@ X-WR-TIMEZONE:America/Asuncion
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:e-the-asuncio-n-times-trivia-night-17-11-2026-19-00-quiz-20-00-22-00@citybanana
-DTSTAMP:20261112T041514Z
+UID:e-the-asuncio-n-times-trivia-night-17-11-2026-19-00-quiz-20-00@citybanana
+DTSTAMP:20261116T220115Z
 DTSTART:20261117T220000Z
 DTEND:20261118T000000Z
 SUMMARY:The Asunción Times Trivia Night
 LOCATION:Corner Sports Bar
-DESCRIPTION:Gs. 50\,000 includes one drink. VIP members 50% off. Teams of 4\, singles get placed on a team.\nBy The Asunción Times\ntheconnectup.com/citybanana
+DESCRIPTION:Teams of 4\, 4 rounds of 10 questions in English\; one round from recent Asunción Times stories. Gs. 50\,000 includes a free drink\, VIP members 50% off. Winning team gets a bottle of wine each (@wineislove_py). Singles are placed on a team. Doors 19:00\, quiz 20:00 sharp. Space limited.\nBy The Asunción Times\ntheconnectup.com/citybanana
 URL:https://asunciontimes.com/events/the-asuncion-times-trivia-night-4/
 BEGIN:VALARM
 ACTION:DISPLAY

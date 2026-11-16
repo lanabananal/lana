@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//City Banana//Asuncion//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Clarifest - International Clarinet Festival (11th ed.) - Day 1
+X-WR-TIMEZONE:America/Asuncion
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:e-clarifest-international-clarinet-festival-11th-ed-day-1-17-11-2026@citybanana
+DTSTAMP:20261116T220115Z
+DTSTART:20261117T150000Z
+DTEND:20261117T170000Z
+SUMMARY:Clarifest - International Clarinet Festival (11th ed.) - Day 1
+LOCATION:Tom Jobim Theatre (Brazilian Embassy) and National Symphony Orchestra Auditorium
+DESCRIPTION:Two days of concerts and masterclasses\, all free and open to the public. Times and which venue on which day not in the post\; full details on asunciontimes.com.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clarifest - International Clarinet Festival (11th ed.) - Day 1
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

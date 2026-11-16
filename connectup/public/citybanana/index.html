@@ -482,10 +482,20 @@ svg.fig .h{stroke-width:1.1;opacity:.75}
 .verif{margin:18px 0 0;font:italic 14px 'Lora',Georgia,serif;color:var(--tx2);text-align:center}
 .pcats{margin-bottom:10px}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+/* newsletter */
+.news{max-width:520px;margin:0 auto}.news .hint{margin:0 0 14px}
+.nrow{display:flex;gap:10px;flex-wrap:wrap}
+.nrow input{flex:1 1 200px;min-width:0;height:46px;border-radius:0;border:3px double var(--rule);background:var(--card);color:var(--tx);padding:0 14px;font-size:16px}
+.nrow .btn{flex:1 1 120px;min-height:46px}
+.nmsg{min-height:1.4em;margin:8px 0 0;text-align:center;font-style:italic;color:var(--tx2)}
+.newsok{margin-top:24px;color:var(--gold)}
+.newsh{margin:28px 0 8px;text-align:center;font:600 15px var(--ttl);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.news.sm .hint{font-size:14px}
 </style>
 </head>
 <body>
 <div id="splash"><img src="logo.png" alt="City Banana"><p id="tagline">Your city, just ripe.</p></div>
+<form name="newsletter" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="email"><input name="lang"><input name="source"></form>
 <form name="add-place" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="name"><input name="category"><input name="type"><input name="neighborhood"><input name="address"><input name="price"><input name="wifi"><input name="food"><input name="music"><input name="cocktails"><input name="wine"><input name="beer"><input name="free"><input name="genre"><input name="deals"><input name="instagram"><input name="submitted_by"><input name="email"><input name="kind"><input name="place_id"></form>
 <div id="app"></div>
 <nav class="nav" id="nav"></nav>
@@ -501,7 +511,7 @@ const store = (k, v) => { try { v === undefined ? (v = localStorage[k]) : (local
 
 /* ---------- copy ---------- */
 const T = {
- en:{feedTitle:'This week in Asunción',tagline:'Your city, just ripe.',nav:['Home','Events','Places','Map','Saved'],places:'Places',night:'Nightlife',savedSub:'Everything you gave the Golden Banana, in date order',tonight:'Tonight',todayDeals:'Today’s deals',seeWeek:'See the whole week',nothingTonight:'Nothing confirmed for tonight yet.',unconf:n=>`Unconfirmed (${n})`,unconfHint:'Date or venue not confirmed yet. Check with the organiser before you go.',unconfP:'Unconfirmed',openNow:'Open now',closedNow:'Closed now',until:d=>`until ${d}`,from:'from',verified:'Last verified',listUpd:'Listing updated',report:'Report outdated info',royalT:'The Queen Banana Report of the Day',royalBtn:'Dismiss, Your Majesty',royalOpen:'Open today’s royal report',royalBy:'By order of Queen Banana',hearYe:'Hear ye!',moreDecrees:n=>`Tap to read ${n} more decree${n === 1 ? '' : 's'}`,feed:'Events',rest:'Restaurants',bars:'Bars',cafes:'Cafés',map:'Map',events:'Events',deals:'Food & drink deals',
+ en:{feedTitle:'This week in Asunción',tagline:'Your city, just ripe.',nav:['Home','Events','Places','Map','Saved'],places:'Places',night:'Nightlife',savedSub:'Everything you gave the Golden Banana, in date order',tonight:'Tonight',todayDeals:'Today’s deals',seeWeek:'See the whole week',nothingTonight:'Nothing confirmed for tonight yet.',unconf:n=>`Unconfirmed (${n})`,unconfHint:'Date or venue not confirmed yet. Check with the organiser before you go.',unconfP:'Unconfirmed',openNow:'Open now',closedNow:'Closed now',until:d=>`until ${d}`,from:'from',verified:'Last verified',listUpd:'Listing updated',report:'Report outdated info',royalT:'The Queen Banana Report of the Day',royalBtn:'Dismiss, Your Majesty',royalOpen:'Open today’s royal report',royalBy:'By order of Queen Banana',newsT:'The Weekly Banana',newsSub:'Every week’s events and deals in Asunción, in your inbox. One email a week, no spam.',newsBtn:'Subscribe',newsOk:'You’re in!',newsDone:'Subscribed to The Weekly Banana',newsPh:'your@email.com',hearYe:'Hear ye!',moreDecrees:n=>`Tap to read ${n} more decree${n === 1 ? '' : 's'}`,feed:'Events',rest:'Restaurants',bars:'Bars',cafes:'Cafés',map:'Map',events:'Events',deals:'Food & drink deals',
   empty:'Nothing on tonight. Try tomorrow?',none:'No matches. Loosen a filter?',free:'Free',live:'Live now',tix:'Tickets',new:'New',search:'Search places and events',
   filters:'Filters',wifi:'WiFi',food:'Food',music:'Live music',cocktails:'Cocktails',wine:'Wine',beer:'Beer',hood:'Neighborhood',price:'Price',genre:'Music / genre',
   cat:'Category',langF:'Language',any:'Any',showClosed:'Show permanently closed places',clear:'Clear',done:'Done',details:'Details',getTicket:'Get ticket',
@@ -517,7 +527,7 @@ const T = {
   signedIn:n=>`Signed in as ${n}`,acct:'Your saves follow your account on every device.',local:'Saved on this device',localHint:'Open City Banana from its link to keep your list on every device.',
   bell:n=>n?`For you, ${n} new`:'For you',
   joke:{feed:'That’s the whole bunch for today.',rest:'Hungry? Let’s split. Banana optional.',bars:'Go bananas. Responsibly.',cafes:'Don’t slip on the way to coffee.',map:'Peel the city, one pin at a time.',places:'Go bananas. Responsibly.',night:'Dance like nobody’s peeling.'}},
- es:{feedTitle:'Esta semana en Asunción',tagline:'Tu ciudad, en su punto.',nav:['Inicio','Eventos','Lugares','Mapa','Guardados'],places:'Lugares',night:'Vida nocturna',savedSub:'Todo lo que marcaste con la Banana de Oro, por fecha',tonight:'Esta noche',todayDeals:'Promos de hoy',seeWeek:'Ver toda la semana',nothingTonight:'Todavía nada confirmado para esta noche.',unconf:n=>`Sin confirmar (${n})`,unconfHint:'Fecha o lugar todavía sin confirmar. Consultá con quien organiza antes de ir.',unconfP:'Sin confirmar',openNow:'Abierto ahora',closedNow:'Cerrado ahora',until:d=>`hasta el ${d}`,from:'desde',verified:'Última verificación',listUpd:'Ficha actualizada',report:'Avisar que está desactualizado',royalT:'El Informe del Día de la Reina Banana',royalBtn:'Como ordene, Su Majestad',royalOpen:'Abrir el informe real de hoy',royalBy:'Por orden de la Reina Banana',hearYe:'¡Oíd, oíd!',moreDecrees:n=>`Tocá para leer ${n} decreto${n === 1 ? '' : 's'} más`,feed:'Eventos',rest:'Restaurantes',bars:'Bares',cafes:'Cafés',map:'Mapa',events:'Eventos',deals:'Promos de comida y tragos',
+ es:{feedTitle:'Esta semana en Asunción',tagline:'Tu ciudad, en su punto.',nav:['Inicio','Eventos','Lugares','Mapa','Guardados'],places:'Lugares',night:'Vida nocturna',savedSub:'Todo lo que marcaste con la Banana de Oro, por fecha',tonight:'Esta noche',todayDeals:'Promos de hoy',seeWeek:'Ver toda la semana',nothingTonight:'Todavía nada confirmado para esta noche.',unconf:n=>`Sin confirmar (${n})`,unconfHint:'Fecha o lugar todavía sin confirmar. Consultá con quien organiza antes de ir.',unconfP:'Sin confirmar',openNow:'Abierto ahora',closedNow:'Cerrado ahora',until:d=>`hasta el ${d}`,from:'desde',verified:'Última verificación',listUpd:'Ficha actualizada',report:'Avisar que está desactualizado',royalT:'El Informe del Día de la Reina Banana',royalBtn:'Como ordene, Su Majestad',royalOpen:'Abrir el informe real de hoy',royalBy:'Por orden de la Reina Banana',newsT:'La Banana Semanal',newsSub:'Los eventos y promos de la semana en Asunción, en tu email. Un email por semana, sin spam.',newsBtn:'Suscribirme',newsOk:'¡Listo!',newsDone:'Suscripto a La Banana Semanal',newsPh:'tu@email.com',hearYe:'¡Oíd, oíd!',moreDecrees:n=>`Tocá para leer ${n} decreto${n === 1 ? '' : 's'} más`,feed:'Eventos',rest:'Restaurantes',bars:'Bares',cafes:'Cafés',map:'Mapa',events:'Eventos',deals:'Promos de comida y tragos',
   empty:'Nada esta noche. ¿Probamos mañana?',none:'Sin resultados. ¿Aflojamos un filtro?',free:'Gratis',live:'En vivo',tix:'Entradas',new:'Nuevo',search:'Buscá lugares y eventos',
   filters:'Filtros',wifi:'WiFi',food:'Comida',music:'Música en vivo',cocktails:'Cócteles',wine:'Vino',beer:'Cerveza',hood:'Barrio',price:'Precio',genre:'Música / género',
   cat:'Categoría',langF:'Idioma',any:'Todos',showClosed:'Mostrar lugares cerrados definitivamente',clear:'Limpiar',done:'Listo',details:'Detalles',getTicket:'Comprar entrada',
@@ -1026,6 +1036,7 @@ function home() {
    + (ripePl.length ? sec('', t('ripeVenues')) + `<div class="grid">${ripePl.map(pick).join('')}</div>` : '')
    + (busy.length && !ME.bananas.length && !ripePl.length ? sec('', t('startHere')) + `<div class="grid">${busy.map(pick).join('')}</div>` : '')
    + sec('', t('allCal')) + `<div class="stack narrow">${calLinks('all')}</div>`
+   + newsBox()
    + sec('', t('addPlace')) + `<p class="hint center">${t('addSub')}</p><div class="addrow"><button class="btn gold" onclick="addPlace()">${t('addPlace')}</button></div>`;
 }
 
@@ -1036,7 +1047,7 @@ function saved() {
   const bananas = ME.bananas.map(id => BY.get(id)).filter(x => x && x._title === undefined);
   const html = head(t('mySaved'), t('weekly'), t('savedSub'))
    + (ME.bananas.length ? sec('', t('newAt')) + (al.length ? `<div class="grid">${al.map(a => tagNew(a.deal ? dealCard(a.x) : eventCard(a.x), isNew(a))).join('')}</div>` : `<p class="hint center">${t('noNews')}</p>`)
-     : `<p class="hint center">${t('noBananas')}</p>`)
+     : `<p class="hint center">${t('noBananas')}</p>` + newsBox(true))
    + (bananas.length ? sec('', t('myBananas')) + `<p class="hint center">${t('alertsHint')}</p><div class="grid">${bananas.map(p => `<div class="stack">${placeCard(p)}${calLinks(p._id)}</div>`).join('')}</div>` : '');
   const ids = al.map(a => a.id).filter(id => !ME.seen.includes(id));
   if (ids.length) { ME.seen.push(...ids); persist(); setTimeout(() => { const b = $('.nav .badge'); b && b.remove(); }, 0); }
@@ -1087,6 +1098,23 @@ const calLinks = id => `<div class="cal"><a class="act" href="https://calendar.g
 
 /* ---------- add a place: Netlify Form on theconnectup.com, emailed to Queen Banana for approval ---------- */
 const HOSTED = /theconnectup\.com|netlify\.app/.test(location.host);
+/* ---------- The Weekly Banana: newsletter signup (Netlify form "newsletter", same pattern as add-place) ---------- */
+const newsBox = small => store('cb.news') ? `<p class="hint center newsok">✓ ${t('newsDone')}</p>`
+  : `${small ? `<h3 class="newsh">${t('newsT')}</h3>` : sec('', t('newsT'))}<form class="news${small ? ' sm' : ''}" onsubmit="news(event)">
+    <p class="hint center">${t('newsSub')}</p>
+    <input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="lang" value="${lang}"><input type="hidden" name="source" value="${small ? 'saved' : 'home'}">
+    <p hidden><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="nrow"><input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="${t('newsPh')}" aria-label="Email"><button class="btn sm gold">${t('newsBtn')}</button></div>
+    <p class="nmsg" role="status" aria-live="polite"></p></form>`;
+async function news(e) {
+  e.preventDefault(); const f = e.target, b = f.querySelector('button'), m = f.querySelector('.nmsg');
+  if (f.elements['bot-field'].value) return;                       // honeypot filled: a bot
+  b.disabled = true; m.textContent = '…';
+  try { const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() });
+    if (!r.ok) throw 0;
+    store('cb.news', '1'); f.outerHTML = `<p class="hint center newsok" role="status">✓ ${t('newsOk')}</p>`;   // next visit shows "Subscribed"
+  } catch (err) { m.textContent = t('sendFail'); b.disabled = false; }
+}
 function addPlace(fixId) {
   if (!HOSTED) return open('https://theconnectup.com/citybanana/#' + (fixId ? 'fix=' + fixId : 'add'), '_blank');
   const P0 = fixId && BY.get(fixId), A0 = P0 ? attrs(P0) : {};
