@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Connect Banana · Campaign Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#211b31;--panel:#2C2440;--panel2:#3a3054;--gold:#C9A54C;--gold2:#E2C77A;--cream:#F5EBD6;--muted:#b3a8c6;--green:#7cc08a;--red:#d07068;--line:rgba(201,165,76,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--cream);font-family:Inter,system-ui,sans-serif;font-size:14px}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;font-weight:600}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--gold);color:#211b31;border:none;padding:9px 16px;border-radius:999px;font-weight:600}
+.btn.ghost{background:none;color:var(--gold);border:1px solid var(--gold)}
+.btn.off{background:none;color:var(--muted);border:1px dashed var(--muted)}
+.btn.sm{padding:5px 12px;font-size:12px}
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center}
+#login .box{width:360px;background:var(--panel);border:1.5px solid var(--gold);border-radius:18px;padding:30px;text-align:center}
+#login h1{color:var(--gold);font-size:30px}
+#login input{width:100%;margin-top:12px;background:var(--panel2);border:1px solid var(--line);color:var(--cream);padding:12px 14px;border-radius:10px;font:inherit}
+#login .err{color:var(--red);font-size:12px;margin-top:10px;min-height:16px}
+/* app */
+#app{display:none}
+header{display:flex;align-items:center;gap:14px;padding:14px 24px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-family:'Playfair Display',serif;font-weight:800;font-size:22px;color:var(--gold)}
+.brand small{font-family:Inter;font-weight:600;font-size:12px;color:var(--cream);letter-spacing:1px;margin-left:8px;text-transform:uppercase}
+nav{display:flex;gap:6px;margin-left:10px}
+nav button{background:none;border:1px solid transparent;color:var(--muted);padding:7px 14px;border-radius:999px}
+nav button.on{border-color:var(--gold);color:var(--gold)}
+.pill{display:inline-block;border:1px solid var(--line);color:var(--gold2);padding:3px 10px;border-radius:999px;font-size:12px}
+.pill.sim{color:var(--muted);font-size:10px;letter-spacing:.5px}
+.pill.real{color:#211b31;background:var(--green);border-color:var(--green);font-size:10px;font-weight:700;letter-spacing:.5px}
+.right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 62px)}
+aside{border-right:1px solid var(--line);padding:18px 14px;background:#251f37;overflow:auto;max-height:calc(100vh - 62px);position:sticky;top:62px}
+aside h4{color:var(--muted);font-family:Inter;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin:16px 6px 8px}
+aside button{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--cream);padding:9px 10px;border-radius:10px;margin-bottom:2px}
+aside button:hover{background:var(--panel)}
+aside button.on{border-color:var(--gold);background:var(--panel)}
+aside button small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+main{padding:22px 26px;max-width:1150px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px;position:relative}
+.card h3{color:var(--gold);font-size:17px;margin-bottom:10px}
+.card .tag{position:absolute;top:14px;right:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hero h2{font-size:30px}
+.hero ul{margin:10px 0 0 18px;line-height:1.6;color:var(--cream)}
+.muted{color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(201,165,76,.12)}
+.row b{color:var(--gold2)}
+.up{color:var(--green)}.down{color:var(--red)}
+.days{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:6px}
+.days div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--muted)}
+.days i{display:block;width:100%;background:var(--gold);border-radius:6px 6px 2px 2px;margin-bottom:4px}
+.days div.top i{background:var(--gold2);box-shadow:0 0 12px rgba(226,199,122,.5)}
+.camp{border:1px solid var(--gold)}
+.camp .head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.camp .head .e{font-size:34px}
+.camp .head h3{margin:0;font-size:22px}
+.status{margin-left:auto}
+.why{background:var(--panel2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;margin-bottom:12px;line-height:1.55}
+.why b{color:var(--gold2)}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;color:var(--muted)}
+.meta b{color:var(--cream)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{background:none;border:1px solid var(--line);color:var(--muted);padding:6px 12px;border-radius:999px;font-size:12px}
+.tabs button.on{border-color:var(--gold);color:var(--gold)}
+.body{display:grid;grid-template-columns:1fr 250px;gap:18px}
+.txt{white-space:pre-line;line-height:1.6;background:#251f37;border-radius:12px;padding:14px;min-height:180px}
+.txt ul{padding-left:18px}
+.phone{border:8px solid #111;border-radius:30px;background:#fff;color:#111;overflow:hidden;align-self:start}
+.phone .top{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:11px;font-weight:600}
+.phone .av{width:22px;height:22px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px}
+.phone .img{height:210px;background:linear-gradient(160deg,#2C2440,#4a3a6a);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--cream);padding:14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.phone .img .e{font-size:50px}
+.phone .img h4{color:var(--gold2);font-size:20px;margin:6px 0 2px}
+.phone .cap{font-size:10.5px;padding:8px 10px;line-height:1.4;white-space:pre-line;max-height:120px;overflow:hidden}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.genbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px 20px;border:1px dashed var(--gold);border-radius:16px;margin-bottom:16px}
+.genbar p{flex:1;min-width:220px;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:9px 6px;border-bottom:1px solid rgba(201,165,76,.12);text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.flow div{border:1px solid var(--gold);border-radius:12px;padding:10px 14px;color:var(--gold2);background:var(--panel2)}
+.flow div.todo{border-style:dashed;color:var(--muted);background:none}
+code,pre{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+pre{background:#191427;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;color:var(--gold2)}
+.modal{position:fixed;inset:0;background:rgba(10,6,20,.75);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+.modal.on{display:flex}
+.modal .box{background:var(--panel);border:1px solid var(--gold);border-radius:18px;max-width:620px;padding:26px;line-height:1.6}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--gold);color:#211b31;padding:10px 18px;border-radius:999px;font-weight:600;z-index:30}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <div class="box">
+    <div style="font-size:44px">🍌</div>
+    <h1>Connect Banana</h1>
+    <p class="muted" style="margin:4px 0 8px">Campaign Studio · admin only</p>
+    <input id="em" type="email" placeholder="Email" autocomplete="username">
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="btn" style="width:100%;margin-top:16px" onclick="login()">Log in</button>
+    <div class="err" id="err"></div>
+  </div>
+</section>
+
+<section id="app">
+<header>
+  <div class="brand">Connect Banana 🍌<small>Campaign Studio</small></div>
+  <nav><button class="on" data-t="studio">Studio</button><button data-t="queue">Queue & Automation</button></nav>
+  <div class="right">
+    <span class="pill sim" title="Search and vote numbers are simulated for the demo">DEMO DATA · SIMULATED</span>
+    <span class="pill" id="agentPill" title="Automation agent">🤖 OpenClaw: not connected</span>
+    <button class="btn ghost sm" onclick="logout()">Log out</button>
+  </div>
+</header>
+<div class="layout">
+  <aside id="side"></aside>
+  <main>
+    <div id="studio"></div>
+    <div id="queue" style="display:none"></div>
+  </main>
+</div>
+</section>
+
+<div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('on')"><div class="box" id="mbox"></div></div>
+
+<script>
+const SB_URL="https://eyjpjkpeyrlfhxsabckk.supabase.co", SB_KEY="sb_publishable_oFQUZJmHCA5VdV2WI6CLLw_tyv_Psc9", ADMIN="lana@theconnectup.com";
+const VENUES=[{"name": "Corner Sports Bar", "type": "sports", "tags": ["football", "beer", "chopp", "burgers", "wings", "2x1", "groups"], "hood": "", "rating": 5.0, "reviews": 10, "category": "Bar", "highlight": "Staff described as very friendly and attentive in most reviews", "promo": "Match-day deals, all tied to specific dates: Libertadores final Sat Nov 28 (3 whiskolas ₲69,900; 3 Pilsen chopps 500 ml ₲49,900…", "menu": "Tabla titular (mini burgers, wings, BBQ ribs, fries or fried mandioca, onion rings); alitas; boneless; Tabla México 86…", "deep": true}, {"name": "Pira Sushi", "type": "sushi", "tags": ["sushi", "sushi libre", "all you can eat", "date night", "patio", "ceviche", "omakase"], "hood": "", "rating": 4.5, "reviews": 604, "category": "Japanese restaurant", "highlight": "All-you-can-eat sushi is the big draw and people say they leave stuffed", "promo": "Tuesday sushi libre (all-you-can-eat): Standard ₲120,000 / Premium ₲160,000; Menú Ejecutivo lunch, delivery only, Mon-Fri 10:30-14:00…", "menu": "Rolls, all-you-can-eat sushi, executive lunch combos, omakase tasting menu. Google Maps highlights: ramen…", "deep": true}, {"name": "D´Alepo Cocina", "type": "restaurant", "tags": ["arab food", "steak", "patio", "empanadas", "lunch"], "hood": "", "rating": 4.6, "reviews": 306, "category": "Restaurant / bar (Arab + Paraguayan)", "highlight": "Ribeye cooked perfectly, fresh ingredients", "promo": "", "menu": "Kibbeh, hummus, ribeye, cocido, empanadas", "deep": true}, {"name": "Arsenal Cué", "type": "bar", "tags": ["fernet", "2x1", "dj", "beer", "groups", "downtown", "coffee party"], "hood": "Centro", "rating": 4.2, "reviews": 3675, "category": "Bar", "highlight": "Popular downtown spot that works best with a group", "promo": "Wed: Late Night with Icy B, 2x1 Fernet Branca until 23:00. Sun: Domingüero Coffee Party with Café Consulado, free entry (from your events list)", "menu": "Fernet, beer buckets", "deep": false}, {"name": "Malandras Grill", "type": "restaurant", "tags": ["steak", "parrilla", "wine", "date night", "bar"], "hood": "", "rating": 4.4, "reviews": 147, "category": "Steak house", "highlight": "Steaks (picanha, ribeye) praised as top quality", "promo": "Duelo de Malandras: 3 Catena Zapata Malbecs + grill menu, ₲350,000 (Nov 19, from your events list)", "menu": "Picanha, ribeye, chorizo, empanadas, surubí", "deep": false}, {"name": "Mamba Carmelitas", "type": "bar", "tags": ["cocktails", "ladies night", "open bar", "chill"], "hood": "Carmelitas / Villa Morra", "rating": 4.1, "reviews": 130, "category": "Bar", "highlight": "Relaxed place for drinks and conversation at night", "promo": "Fri: Only Girls tragos corridos 18-21 (from your events list)", "menu": "", "deep": false}, {"name": "Soles Go Tower", "type": "rooftop", "tags": ["rooftop", "2x1", "dj", "football", "wine", "brunch", "free parking"], "hood": "", "rating": 4.6, "reviews": 40, "category": "Rooftop bar / restaurant", "highlight": "Terrace and music are the big draw", "promo": "2x1 drinks Mon-Sat; Fri Rock Nacional night (free); Sat Soles Night DJ (free); football screenings; wine pairing dinners ₲350,000…", "menu": "", "deep": false}, {"name": "La Tabernita", "type": "live", "tags": ["live music", "pizza", "chopp", "concerts"], "hood": "", "rating": 4.4, "reviews": 190, "category": "Restaurant / bar / pizza", "highlight": "Good atmosphere and music", "promo": "Saturday concerts, entry includes a courtesy chopp until 22:00 (from your events list)", "menu": "Pizza, chopp", "deep": false}, {"name": "Absoluto Rock Bar", "type": "live", "tags": ["rock", "metal", "live music", "beer", "cheap"], "hood": "Centro", "rating": 4.4, "reviews": 771, "category": "Bar / live music venue", "highlight": "Rock and metal bar with frequent live local bands", "promo": "Carcass concert Nov 30 (from your events list)", "menu": "Beer", "deep": false}, {"name": "El Paredón Club de Comedia", "type": "comedy", "tags": ["comedy", "stand-up", "shows"], "hood": "", "rating": 4.6, "reviews": 48, "category": "Comedy club", "highlight": "Welcoming crowd that feels like friends", "promo": "@latribu.stream Unipersonal Dec 4-5 (from your events list)", "menu": "", "deep": false}, {"name": "Titanium Arena", "type": "live", "tags": ["live music", "cumbia", "rock", "football", "groups"], "hood": "Lambaré", "rating": 4.7, "reviews": 288, "category": "Sports bar / live music", "highlight": "Good place to go with friends", "promo": "Live nights: HDP rock tribute, Noche de Cumbia, Ondarapai, Fer Perez (from your events list)", "menu": "", "deep": false}, {"name": "Sacramento Brewing Co.", "type": "brewery", "tags": ["craft beer", "pool", "pizza", "live music"], "hood": "Villa Morra", "rating": 4.4, "reviews": 3375, "category": "Brewpub", "highlight": "House craft beers praised, porter and Moquetero mentioned", "promo": "Paiko rock show Dec 8, presale ₲70,000 (from your events list)", "menu": "Craft beer, pizza, meat platter, gin & tonic", "deep": false}, {"name": "Café Consulado", "type": "cafe", "tags": ["coffee", "breakfast", "vegan", "work-friendly", "brunch"], "hood": "", "rating": 4.5, "reviews": 1900, "category": "Café", "highlight": "Coffee and cappuccino at European standard", "promo": "Domingüero Coffee Party with Arsenal Cué, Sundays from 16:00 (from your events list)", "menu": "Coffee, muffins, bagels, vegan sandwiches", "deep": false}, {"name": "Koggi Bar", "type": "bar", "tags": ["korean food", "fernet", "2x1", "cocktails", "cheap", "street food"], "hood": "Las Mercedes", "rating": 4.6, "reviews": 1180, "category": "Bar / Korean-style street food", "highlight": "Koggi wrap and bowl are the favorites", "promo": "2x1 cocktails (mentioned in reviews, check IG)", "menu": "Koggi wrap, Koggi bowl, bibimbap, burgers, cocktails, fernet", "deep": false}, {"name": "La Vermutería", "type": "bar", "tags": ["vermouth", "cocktails", "live music", "vintage", "date night", "paraguayan food"], "hood": "", "rating": 4.5, "reviews": 671, "category": "Bar", "highlight": "Often called the best atmosphere and decor in Asunción", "promo": "One review says a promo on the board wasn't honored", "menu": "Vermouth, cocktails, Paraguayan food", "deep": false}, {"name": "Dorsia Cocktail Bar", "type": "cocktail", "tags": ["cocktails", "speakeasy", "date night", "patio"], "hood": "", "rating": 4.7, "reviews": 202, "category": "Cocktail bar (hidden)", "highlight": "Hidden entrance through a store, no sign", "promo": "", "menu": "Signature cocktails, croquetas, empanadas, tacos", "deep": false}, {"name": "Negroni Downtown Skybar", "type": "rooftop", "tags": ["rooftop", "sunset", "cocktails", "sushi", "view"], "hood": "", "rating": 4.4, "reviews": 3940, "category": "Rooftop cocktail bar / restaurant", "highlight": "View from the 15th floor, great at sunset", "promo": "", "menu": "Negroni, sushi, burgers, pizza", "deep": false}, {"name": "La Tarantella Lounge Bar", "type": "live", "tags": ["live music", "jam session", "pizza", "rooftop"], "hood": "Villa Morra", "rating": 4.5, "reviews": 434, "category": "Bar / pizza / live music", "highlight": "A place that takes music seriously", "promo": "Monday jam session", "menu": "Pizza, drinks", "deep": false}, {"name": "TAJ Bar", "type": "club", "tags": ["sushi", "50% off sushi", "cocktails", "dance", "club"], "hood": "", "rating": 4.6, "reviews": 1173, "category": "Cocktail bar / sushi / club", "highlight": "Frequent 50% off sushi, Monday mentioned", "promo": "50% off sushi (Mondays per reviews, check IG)", "menu": "Sushi, cocktails", "deep": false}, {"name": "Mosconi Pool Bar", "type": "sports", "tags": ["pool", "chopp", "lomito", "groups", "late night"], "hood": "", "rating": 4.5, "reviews": 1157, "category": "Sports / pool bar", "highlight": "Best pool hall in Paraguay per reviewers", "promo": "", "menu": "Chopp, lomito árabe", "deep": false}, {"name": "La Cabra Sport Bar", "type": "sports", "tags": ["football", "beer", "big screens", "groups"], "hood": "", "rating": 3.5, "reviews": 296, "category": "Sports bar", "highlight": "Great atmosphere for big matches", "promo": "", "menu": "Beer, burgers", "deep": false}, {"name": "The Chopería Port", "type": "bar", "tags": ["karaoke", "pool", "chopp", "big portions", "downtown"], "hood": "", "rating": 4.1, "reviews": 406, "category": "Bar (karaoke + pool)", "highlight": "The classic karaoke bar of Asunción", "promo": "", "menu": "Chopp, karaoke, pool", "deep": false}, {"name": "Tierra Colorada Gastro", "type": "fine", "tags": ["fine dining", "paraguayan food", "date night", "asado"], "hood": "", "rating": 4.7, "reviews": 2326, "category": "Fine dining (Paraguayan)", "highlight": "Signature asado a la olla is the must-order", "promo": "", "menu": "Asado a la olla, lomito, trout, profiteroles", "deep": false}, {"name": "Josephine De Talleyrand", "type": "fine", "tags": ["fine dining", "date night", "special occasion", "seafood"], "hood": "", "rating": 4.8, "reviews": 527, "category": "Fine dining", "highlight": "One of the best fine dining spots in the city", "promo": "", "menu": "Seared tuna, salmon, pork tomahawk", "deep": false}, {"name": "ÓGA", "type": "fine", "tags": ["paraguayan food", "mate cocktail", "date night", "cats", "cozy"], "hood": "", "rating": 4.8, "reviews": 312, "category": "Restaurant (modern Paraguayan)", "highlight": "Paraguayan classics with a modern twist", "promo": "", "menu": "Mate cocktail, surubí, bondiola, arroz kesu, churros with yerba caramel", "deep": false}, {"name": "Zulu Rooftop", "type": "rooftop", "tags": ["rooftop", "view", "cocktails", "steak"], "hood": "", "rating": 4.3, "reviews": 1603, "category": "Rooftop restaurant / bar", "highlight": "Great city views", "promo": "", "menu": "Cocktails, steaks", "deep": false}, {"name": "Fabric Sushi", "type": "sushi", "tags": ["sushi", "cocktails", "date night"], "hood": "", "rating": 4.9, "reviews": 2232, "category": "Sushi", "highlight": "Often called the best sushi in town", "promo": "", "menu": "Sushi, salmon-mango rolls, ceviche", "deep": false}, {"name": "Unaghi Sushi Bar", "type": "sushi", "tags": ["sushi", "sushi libre", "all you can eat", "date night", "vegan"], "hood": "", "rating": 4.4, "reviews": 152, "category": "Sushi", "highlight": "Unlimited sushi option", "promo": "", "menu": "Sushi libre, Toshi roll, wine", "deep": false}, {"name": "Casa Luma", "type": "sushi", "tags": ["sushi", "steak", "date night", "reservation"], "hood": "", "rating": 4.8, "reviews": 245, "category": "Sushi + international", "highlight": "Sushi ranked top 3 in the city by reviewers", "promo": "", "menu": "Sushi, sashimi, steak", "deep": false}, {"name": "El Café de Acá - Villa Morra", "type": "cafe", "tags": ["coffee", "breakfast", "terere", "brunch", "patio"], "hood": "Villa Morra", "rating": 4.5, "reviews": 6826, "category": "Café / breakfast", "highlight": "Rustic, cozy space and patio", "promo": "", "menu": "Coffee, tereré, mbeju, croissant benedict", "deep": false}, {"name": "La Galette Jara", "type": "cafe", "tags": ["coffee", "crepes", "brunch", "work-friendly", "gluten free"], "hood": "Jara", "rating": 4.7, "reviews": 1225, "category": "Café (French)", "highlight": "Feels like a corner of France", "promo": "", "menu": "Galettes, crepes, salads, sandwiches", "deep": false}, {"name": "BLISS Café", "type": "cafe", "tags": ["healthy", "gluten free", "vegan", "coffee", "brunch"], "hood": "", "rating": 4.8, "reviews": 189, "category": "Healthy café", "highlight": "Healthy menu, everything recommended", "promo": "", "menu": "Cassava wrap, hummus bowl, chai latte, cheesecake", "deep": false}, {"name": "Morgan Warehouse", "type": "club", "tags": ["dance", "latin urban", "club", "late night"], "hood": "", "rating": 4.4, "reviews": 674, "category": "Nightclub", "highlight": "Latin urban music, great atmosphere", "promo": "", "menu": "", "deep": false}, {"name": "Club Condesa", "type": "club", "tags": ["dance", "electronic", "club", "cheap drinks", "late night"], "hood": "", "rating": 4.6, "reviews": 222, "category": "Nightclub / bar", "highlight": "Diverse, cool crowd", "promo": "", "menu": "", "deep": false}, {"name": "Palo Santo Brewing Company", "type": "brewery", "tags": ["craft beer", "burgers", "rock music", "pitchers"], "hood": "", "rating": 4.5, "reviews": 2517, "category": "Brewpub", "highlight": "Tasty craft beers, decent variety", "promo": "", "menu": "Craft beer pitchers, burgers, pizza", "deep": false}];
+const EVENTS=[{"name": "Gorillaz - The Mountain Tour", "date": "2026-12-01", "day": "Tue", "time": "20:00", "venue": "Jockey Club del Paraguay", "hood": "Ñu Guazú", "cat": "Concert", "genre": "Alternative / Electronic", "price": "360000", "recurring": "One-time"}, {"name": "Flor Bertotti (Floricienta) Live", "date": "2026-12-02", "day": "Wed", "time": "21:00", "venue": "Arena SND", "hood": "Luque", "cat": "Concert", "genre": "Latin Pop / Kids nostalgia", "price": "200000", "recurring": "One-time"}, {"name": "Late Night with Icy B (2x1 Fernet Branca until 23:00)", "date": "2026-12-02", "day": "Wed", "time": "", "venue": "Arsenal Cue (Primer Piso)", "hood": "Centro (from address)", "cat": "Party", "genre": "DJ night", "price": "", "recurring": "Weekly"}, {"name": "Luciano Pereyra Live", "date": "2026-12-03", "day": "Thu", "time": "21:00", "venue": "Arena SND", "hood": "Luque", "cat": "Concert", "genre": "Latin Pop / Ballads", "price": "225000", "recurring": "One-time"}, {"name": "Only Girls: tragos corridos", "date": "2026-12-04", "day": "Fri", "time": "18:00-21:00", "venue": "Mamba Carmelitas (Senador Long c/ Av. Espana)", "hood": "Carmelitas / Villa Morra", "cat": "Party", "genre": "Ladies open-bar hour", "price": "", "recurring": "Weekly"}, {"name": "Unipersonal (stand-up) - @latribu.stream", "date": "2026-12-04", "day": "Fri", "time": "", "venue": "El Paredón Club", "hood": "", "cat": "Theater", "genre": "Stand-up / Comedy", "price": "", "recurring": "One-time"}, {"name": "Benjamín Amadeo (PyRock Fest)", "date": "2026-12-07", "day": "Mon", "time": "21:00", "venue": "Teatro Hotel Guaraní", "hood": "Centro Histórico", "cat": "Concert", "genre": "Rock / Pop", "price": "367500", "recurring": "One-time"}, {"name": "Paiko (rock)", "date": "2026-12-08", "day": "Tue", "time": "21:00", "venue": "Sacramento Brewing Co.", "hood": "Villa Morra", "cat": "Concert", "genre": "Rock", "price": "70000", "recurring": "One-time"}, {"name": "Tini Stoessel - Quiero Volver Tour", "date": "2026-12-10", "day": "Thu", "time": "21:30", "venue": "Arena SND", "hood": "Luque", "cat": "Concert", "genre": "Latin Pop", "price": "180000", "recurring": "One-time"}, {"name": "Marc Anthony - Viviendo Tour", "date": "2026-12-16", "day": "Wed", "time": "21:00", "venue": "Jockey Club del Paraguay", "hood": "Ñu Guazú", "cat": "Concert", "genre": "Salsa / Latin Pop", "price": "175000", "recurring": "One-time"}];
+// Pre-written, data-based campaigns for the 3 featured venues.
+// "real" = facts collected from Google Maps / Instagram on Nov 30. Numbers in the "why" box are computed from the (simulated) search data.
+const FEATURED = {
+"Corner Sports Bar": {
+  short:"Corner",
+  real:[
+    "Google popular times: Sunday is the busiest day, peak around 11 PM (100%), then Thursday and Saturday",
+    "Instagram best post: Copa Sudamericana watch-party reel, free chopp per goal (75 likes, 2x their average of 33)",
+    "Known promos: free 330 ml chopp per goal wearing your club's jersey; 3 Pilsen chopps 500 ml for ₲49,900",
+    "Reviews: friendly staff, good music you can talk over, burgers and boneless wings, great for birthdays and matches",
+    "Only 10 Google reviews: great venue, hard to find"
+  ],
+  led:["football","beer"],
+  could:[["trivia","Corner already hosts the Asunción Times Trivia Night, but no listing mentions it"],["steak","Grilled cuts (parrilla) are on the menu but nobody finds Corner for food"]],
+  campaigns:[
+   {key:"gol-chopp",emoji:"⚽",title:"Gol = Chopp",kw:["football","beer"],best:"Sunday 21:00 - 00:00 (match nights)",
+    offer:"Free 330 ml chopp for every goal your club scores (wear the jersey) + 3 Pilsen chopps 500 ml for ₲49,900 during the match",
+    ig_es:"⚽ Tu equipo hace gol, vos tomás gratis.\n\nEn Corner, cada gol de tu club = un chopp 330 ml GRATIS si venís con la camiseta 👕\n🍺 3 chopps Pilsen 500 ml por ₲49.900 durante el partido\n\n📍 Eusebio Lillo 1319, Villa Morra\nLos domingos se llena, reservá tu mesa por DM 🔥\n\n#CornerSportsBar #FútbolEnAsunción #ChoppHelado #VillaMorra #CityBanana",
+    ig_en:"⚽ Your team scores, you drink free.\n\nWear your club's jersey at Corner and every goal = a FREE 330 ml chopp 🍺\n3 Pilsen chopps (500 ml) for ₲49,900 during the match.\n\n📍 Eusebio Lillo 1319, Villa Morra. Sundays fill up, DM to book.\n\n#AsuncionExpats #WatchFootball #CornerSportsBar",
+    stories:["Poll: \"¿Quién gana el domingo?\" with both teams' logos","Countdown sticker to kickoff + \"Vení con la camiseta\"","Live goal counter during the match: \"Gol #2 = 2 chopps gratis 🍺\""],
+    tiktok:{hook:"POV: tu equipo metió 3 goles y tomaste 3 chopps gratis",scenes:["Walking into Corner wearing the jersey, packed bar, big screen","Goal! The table jumps, the waiter brings a chopp right away","Table full of chopps + tabla titular, text: \"Domingo, Corner, vení con tu camiseta\""]},
+    fb:{event:"Domingo de Fútbol en Corner: every goal from your club = a free chopp if you wear the jersey. 3 Pilsen chopps 500 ml for ₲49,900. Eusebio Lillo 1319, Villa Morra.",ad:"Watch the match where every goal pays. Free chopp per goal with your jersey, Sundays at Corner Sports Bar."},
+    event:{name:"Jersey Sunday",concept:"Every Sunday match night: best-dressed fan (jersey, face paint, flags) wins a Tabla Titular. Photo booth with team flags for UGC.",when:"Every Sunday, kickoff time",format:"Ongoing weekly"}},
+   {key:"jueves-tabla",emoji:"🍔",title:"Jueves de Tabla",kw:["beer","steak"],best:"Thursday 19:00 - 23:00",
+    offer:"Tabla Titular (mini burgers, wings, BBQ ribs, fries or mandioca, onion rings) + 3 chopps, combo price to confirm with the venue",
+    ig_es:"Jueves = día de juntarse 🍻\n\nTabla Titular para compartir: mini burgers, alitas, costillas BBQ, papas o mandioca y aros de cebolla + 3 chopps bien helados.\n\nIdeal para after office, cumpleaños o porque sí.\n📍 Corner Sports Bar, Villa Morra\nReservá tu mesa por DM 👇\n\n#JuevesDeTabla #CornerSportsBar #AfterOfficeAsunción #CityBanana",
+    ig_en:"Thursday = squad night 🍻\n\nTabla Titular to share (mini burgers, wings, BBQ ribs, fries or mandioca, onion rings) + 3 ice-cold chopps.\nPerfect for after work or birthdays.\n📍 Corner Sports Bar, Villa Morra. DM to book.\n\n#AsuncionExpats #AfterWork #CornerSportsBar",
+    stories:["Close-up video of the Tabla Titular arriving at the table","Quiz sticker: \"¿Cuántas alitas trae la tabla?\"","\"Etiquetá a tu grupo del jueves\" + booking link"],
+    tiktok:{hook:"Esta tabla alcanza para 4... o para 2 con hambre",scenes:["Overhead shot of the full Tabla Titular landing on the table","Friends grabbing wings and burgers, chopps clinking","End card: \"Jueves de Tabla, Corner, Villa Morra\""]},
+    fb:{event:"Jueves de Tabla at Corner Sports Bar: Tabla Titular + 3 chopps to share. Every Thursday from 19:00.",ad:"Your Thursday plan is sorted: a full Tabla Titular + 3 chopps at Corner, Villa Morra."},
+    event:{name:"Corner Birthday Club",concept:"Groups of 6+ celebrating a birthday on Thursday get the birthday person's chopps free all night. Reviews already mention birthdays: make it official.",when:"Thursdays",format:"Ongoing, booking by DM"}},
+   {key:"trivia",emoji:"🧠",title:"Corner Trivia Night",kw:["trivia"],best:"Tuesday 20:00",
+    offer:"Teams of 4, 4 rounds in English, prizes for the winners, drink included in the ticket",
+    ig_es:"🧠 ¿Tu grupo es el más inteligente de Asunción?\n\nTrivia Night en Corner: equipos de 4, 4 rondas en inglés, premios para el equipo ganador y un trago incluido.\nSi venís solo, te armamos equipo 🙌\n\n📅 Martes 20:00\n📍 Corner Sports Bar, Villa Morra\n\n#TriviaNight #PubQuiz #AsunciónTimes #CityBanana",
+    ig_en:"🧠 Think your crew is the smartest in Asunción?\n\nTrivia Night at Corner: teams of 4, 4 rounds in English, prizes for the winners, a drink included. Coming solo? We'll place you on a team.\n\n📅 Tuesday 20:00 · 📍 Corner Sports Bar\n\n#PubQuiz #AsuncionExpats #TriviaNight",
+    stories:["Sample question with quiz sticker (answer revealed next story)","Last month's winning team photo + \"¿Quién los destrona?\"","Countdown + \"Equipos de 4, solos bienvenidos\""],
+    tiktok:{hook:"Nobody in Asunción could answer this question... can you?",scenes:["Host reads a tricky question, teams whispering","Answer reveal, one table celebrates","Winners with prize + \"Next Trivia Night: Tuesday, Corner\""]},
+    fb:{event:"Trivia Night at Corner Sports Bar: teams of 4, 4 rounds in English, prizes and a drink included. Singles welcome.",ad:"The only English pub quiz in town. Tuesday at Corner, Villa Morra. Bring your smartest friends."},
+    event:{name:"Trivia League (monthly to bi-weekly)",concept:"Turn the monthly Asunción Times trivia into a league: points per night, season champion at the end of the month gets a prize from Corner.",when:"Every other Tuesday",format:"Recurring league"}}
+  ]},
+"Pira Sushi": {
+  short:"Pira",
+  real:[
+    "Google popular times: Saturday is the busiest (peak 9 PM), Tuesday is 3rd busiest (69%) because of sushi libre",
+    "Best Instagram post: Omakase night announcement (127 likes, 2.6x their average of 49)",
+    "Known promos: Tuesday sushi libre, Standard ₲120,000 / Premium ₲160,000; Omakase 4 courses ₲160,000",
+    "Reviews: all-you-can-eat is the big draw, charming patio often called a good date spot, many call it the best sushi in Asunción",
+    "4.5★ from 604 Google reviews, 54.2K Instagram followers"
+  ],
+  led:["sushilibre","sushi","date"],
+  could:[["vegan","Vegan sushi shows up in Google review topics, but Pira isn't found for vegan searches"],["work","Executive lunch (delivery, Mon-Fri) isn't reaching people searching for weekday lunch"]],
+  campaigns:[
+   {key:"martes-sushi-libre",emoji:"🍣",title:"Martes de Sushi Libre",kw:["sushilibre","sushi"],best:"Tuesday 19:30 - 22:00",
+    offer:"Sushi libre Tuesday: Standard ₲120,000 / Premium ₲160,000 per person. Suggested add-on for groups of 4+: welcome drink (to confirm)",
+    ig_es:"🍣 Los martes no se come poco.\n\nSUSHI LIBRE en Pira:\n• Standard ₲120.000\n• Premium ₲160.000\n\nComé todo lo que quieras en el patio más lindo de Senador Long 🌿\nVení con tu grupo y reservá por DM, los martes se llena.\n\n📍 Senador Long 543\n#SushiLibre #PiraSushi #SushiAsunción #CityBanana",
+    ig_en:"🍣 Tuesdays are for eating a lot.\n\nAll-you-can-eat sushi at Pira:\n• Standard ₲120,000\n• Premium ₲160,000\n\nOn the prettiest patio on Senador Long 🌿 DM to book, Tuesdays fill up.\n\n#AllYouCanEatSushi #AsuncionExpats #PiraSushi",
+    stories:["Poll: \"¿Cuántas piezas comés en un sushi libre?\" 20 / 40+","Video of the chef plating rolls nonstop","\"Etiquetá a tu partner de sushi libre\" + booking link"],
+    tiktok:{hook:"Fui al sushi libre de Pira y conté cuántas piezas comí",scenes:["Counter on screen starting at 0, first platter arrives","Fast cuts of more platters, counter climbing to 40+","Patio shot, full and happy: \"Martes, Pira Sushi, Senador Long 543\""]},
+    fb:{event:"Martes de Sushi Libre at Pira Sushi: Standard ₲120,000 / Premium ₲160,000. Every Tuesday from 19:30, Senador Long 543.",ad:"All-you-can-eat sushi every Tuesday on Pira's patio. Book your table before it fills up."},
+    event:{name:"Sushi Libre Challenge",concept:"Once a month: tables log how many pieces they eat, the top table of the night wins a free Premium sushi libre for next Tuesday. Built for TikTok.",when:"First Tuesday of the month",format:"Monthly"}},
+   {key:"date-night-patio",emoji:"💘",title:"Date Night en el Patio",kw:["date","sushi"],best:"Friday & Saturday 20:30 - 22:30",
+    offer:"Combo for 2: 2 drinks + a roll platter to share, price to confirm with the venue. Patio tables reserved for couples",
+    ig_es:"💘 La cita perfecta ya tiene lugar.\n\nNuestro patio, luces cálidas, sushi para compartir y dos tragos.\nViernes y sábados, mesas para dos reservadas 🌿\n\n📍 Pira Sushi · Senador Long 543\nReservá por DM y decí \"Date Night\".\n\n#DateNightAsunción #PiraSushi #CitaPerfecta #CityBanana",
+    ig_en:"💘 Your next date already has a place.\n\nWarm lights on the patio, sushi to share and two drinks. Tables for two on Fridays and Saturdays 🌿\n\n📍 Pira Sushi · Senador Long 543. DM \"Date Night\" to book.\n\n#DateNightAsuncion #AsuncionExpats #PiraSushi",
+    stories:["Slow pan across the patio at night with soft music","\"This or that\": sushi or pasta for a first date?","\"Mandale esto a quien querés invitar 👀\" + booking link"],
+    tiktok:{hook:"Si te invitan acá en la primera cita, es amor",scenes:["Couple arriving, patio lights at golden hour","Sharing a roll platter, clinking drinks","Text: \"Date Night, viernes y sábado, Pira Sushi\""]},
+    fb:{event:"Date Night on the patio at Pira Sushi: tables for two, sushi to share and drinks. Fridays and Saturdays.",ad:"Looking for a date spot in Asunción? Pira's patio, sushi for two, Fridays and Saturdays."},
+    event:{name:"Valentine's Countdown (Feb)",concept:"Run Date Night every weekend in January, then a fixed Valentine's menu with limited seats, pre-sold by DM.",when:"Jan weekends + Feb 14",format:"Seasonal"}},
+   {key:"omakase-night",emoji:"🎌",title:"Omakase Night",kw:["sushi","cocktails"],best:"First Thursday of the month, 20:00",
+    offer:"4-course omakase tasting, ₲160,000 per person, limited seats",
+    ig_es:"🎌 Omakase Night vuelve.\n\n4 pasos elegidos por el chef, ₲160.000 por persona.\nCupos muy limitados: el último se llenó.\n\n📅 Primer jueves de cada mes, 20:00\n📍 Pira Sushi · Senador Long 543\nReservas por DM.\n\n#Omakase #PiraSushi #ExperienciaGastronómica #CityBanana",
+    ig_en:"🎌 Omakase Night is back.\n\n4 courses chosen by the chef, ₲160,000 per person. Very limited seats, last time sold out.\n\n📅 First Thursday of every month, 20:00 · 📍 Pira Sushi. DM to book.\n\n#Omakase #AsuncionFoodies #PiraSushi",
+    stories:["Chef close-up preparing course 1, text: \"4 pasos, cupos limitados\"","Countdown sticker to Omakase Night","\"Quedan X lugares\" update the day before"],
+    tiktok:{hook:"₲160.000 por 4 pasos de sushi de autor: ¿vale la pena?",scenes:["Course 1 and 2 close-ups with reactions","Chef explaining the special piece","Verdict: \"Vale cada guaraní. Primer jueves, Pira\""]},
+    fb:{event:"Omakase Night at Pira Sushi: 4-course chef's tasting, ₲160,000 per person, very limited seats. First Thursday of every month.",ad:"A 4-course omakase in Asunción, once a month, limited seats. Pira Sushi, Senador Long 543."},
+    event:{name:"Omakase Night (monthly)",concept:"Their best-performing post ever was the omakase announcement: turn it into a fixed monthly event with a waitlist and a new course each month.",when:"First Thursday of every month",format:"Monthly, limited seats"}}
+  ]},
+"D´Alepo Cocina": {
+  short:"D´Alepo",
+  real:[
+    "Opening hours: Tue-Fri 15:00-23:00, Sat 11:00-23:00, Sun 11:00-15:00 (the only one of the 3 open for Sunday lunch)",
+    "Reviews: ribeye cooked perfectly, fresh ingredients, lovely patio and decor; Arab dishes (kibbeh, hummus) plus Paraguayan (cocido, empanadas) and salads",
+    "Complaint to fix: hummus seen as small and pricey (₲100,000), so value perception needs work",
+    "4.6★ from 306 Google reviews",
+    "Instagram and popular times not collected yet"
+  ],
+  led:["steak"],
+  could:[["brunch","Open Saturday and Sunday from 11:00, but invisible for brunch/Sunday lunch searches"],["vegan","Salads, hummus and veggie mezze fit vegan/healthy searches"],["work","Open from 15:00 on weekdays with a patio: perfect for after office"],["date","Patio and decor praised, but nobody finds it for date night"]],
+  campaigns:[
+   {key:"domingo-arabe",emoji:"🫓",title:"Domingo Árabe",kw:["brunch","steak"],best:"Sunday 11:30 - 14:30",
+    offer:"Sunday lunch mezze platter to share (hummus, kibbeh, empanadas árabes, salad, bread) for 2 or 4, price to confirm. Generous portions to fix the value complaint",
+    ig_es:"🫓 Domingo de mesa larga.\n\nMezze para compartir: hummus, kibbeh, empanadas árabes, ensalada fresca y pan caliente.\nPara 2 o para 4, en nuestro patio 🌿\n\n📅 Domingos de 11:00 a 15:00\n📍 D´Alepo Cocina · Senador Long 1255\n\n#DomingoÁrabe #DAlepoCocina #AlmuerzoDeDomingo #CityBanana",
+    ig_en:"🫓 Sunday long-table lunch.\n\nMezze to share: hummus, kibbeh, Arab empanadas, fresh salad and warm bread. For 2 or 4, on our patio 🌿\n\n📅 Sundays 11:00-15:00 · 📍 Senador Long 1255\n\n#SundayLunch #AsuncionExpats #DAlepoCocina",
+    stories:["Overhead video of the mezze platter being placed","Poll: \"¿Hummus o kibbeh?\"","\"Domingo con la familia o con resaca 😅\" + booking link"],
+    tiktok:{hook:"El almuerzo de domingo que nadie en Asunción conoce todavía",scenes:["Patio in the sun, table being set","Mezze platter close-ups, tearing warm bread into hummus","Group toasting: \"Domingos 11 a 15, D´Alepo, Senador Long\""]},
+    fb:{event:"Domingo Árabe at D´Alepo Cocina: mezze platters to share on the patio, Sundays 11:00-15:00. Senador Long 1255.",ad:"New Sunday lunch plan: Arab mezze to share on a beautiful patio. D´Alepo Cocina, Senador Long."},
+    event:{name:"Mesa Larga Árabe",concept:"Once a month, one long communal table on the patio: fixed mezze menu, perfect for expats meeting people. Co-host it as an Asunción Times community lunch.",when:"Last Sunday of the month, 12:00",format:"Monthly community lunch"}},
+   {key:"after-office-patio",emoji:"🌇",title:"After Office en el Patio",kw:["work","cocktails"],best:"Tuesday - Friday 17:30 - 20:30",
+    offer:"Picada árabe + 2 drinks after office, price to confirm with the venue",
+    ig_es:"🌇 Salís de la oficina, entrás al patio.\n\nPicada árabe para compartir + 2 tragos, de martes a viernes desde las 17:30.\nEl plan perfecto para cortar la semana 🍹\n\n📍 D´Alepo Cocina · Senador Long 1255\n\n#AfterOfficeAsunción #DAlepoCocina #Patio #CityBanana",
+    ig_en:"🌇 Leave the office, step into the patio.\n\nArab picada to share + 2 drinks, Tuesday to Friday from 17:30.\n\n📍 D´Alepo Cocina · Senador Long 1255\n\n#AfterWork #AsuncionExpats #DAlepoCocina",
+    stories:["Clock sticker at 17:30 + \"¿Ya es hora?\"","Picada árabe boomerang","\"Etiquetá a tu compañero de after\""],
+    tiktok:{hook:"El after office más lindo de Senador Long",scenes:["Laptop closing, walking to the patio","Picada árabe and drinks arriving at golden hour","Friends laughing: \"Mar a vie desde 17:30\""]},
+    fb:{event:"After Office at D´Alepo Cocina: Arab picada + 2 drinks on the patio, Tuesday to Friday from 17:30.",ad:"Your after-work spot on Senador Long: patio, Arab picada and drinks from 17:30."},
+    event:{name:"Networking After Office",concept:"Monthly expat + local professionals mixer on the patio (fits M&E Networking): name tags, one welcome drink, picada árabe.",when:"First Wednesday of the month, 18:30",format:"Monthly"}},
+   {key:"noche-de-mezze",emoji:"🥩",title:"Noche de Mezze & Ribeye",kw:["steak","date","vegan"],best:"Saturday 20:00 - 23:00",
+    offer:"Mezze for 2 + ribeye to share, or a full veggie mezze, price to confirm",
+    ig_es:"🥩 Sábado de Mezze & Ribeye.\n\nArrancá con mezze para compartir y seguí con nuestro ribeye, que según nuestros clientes sale perfecto.\n¿Veggie? Tenemos mezze completo sin carne 🥗\n\n📅 Sábados desde las 20:00\n📍 D´Alepo Cocina · Senador Long 1255\n\n#NocheDeMezze #Ribeye #DAlepoCocina #CityBanana",
+    ig_en:"🥩 Saturday Mezze & Ribeye night.\n\nStart with mezze to share, then our ribeye, which guests say comes out perfect. Veggie? There's a full meat-free mezze too 🥗\n\n📅 Saturdays from 20:00 · 📍 Senador Long 1255\n\n#AsuncionFoodies #DateNight #DAlepoCocina",
+    stories:["Ribeye on the grill, sizzling sound on","Poll: \"¿Ribeye o veggie mezze?\"","Patio at night + \"Mesas para 2 disponibles\""],
+    tiktok:{hook:"Árabe + parrilla en el mismo plato: ¿funciona?",scenes:["Mezze spread hits the table","Ribeye cut open, perfect cook","Couple on the patio: \"Sábados, D´Alepo\""]},
+    fb:{event:"Noche de Mezze & Ribeye at D´Alepo Cocina: mezze to share + ribeye, or a full veggie mezze. Saturdays from 20:00.",ad:"Arab mezze meets Paraguayan ribeye. Saturday nights at D´Alepo Cocina, Senador Long 1255."},
+    event:{name:"Noche Árabe",concept:"Quarterly themed night: live oud or Arabic music, mezze tasting menu, cardamom coffee at the end. Very Instagrammable, gives the brand a signature night.",when:"One Saturday per quarter",format:"Quarterly"}}
+  ]}
+};
+
+const LABEL={sports:"Sports bar",sushi:"Sushi",restaurant:"Restaurant",bar:"Bar",cocktail:"Cocktail bar",rooftop:"Rooftop",live:"Live music",comedy:"Comedy club",brewery:"Brewery",cafe:"Café",club:"Nightclub",fine:"Fine dining"};
+const ICON={sports:"⚽",sushi:"🍣",restaurant:"🍽️",bar:"🍹",cocktail:"🍸",rooftop:"🌇",live:"🎸",comedy:"🎤",brewery:"🍺",cafe:"☕",club:"🪩",fine:"🍷"};
+const ATTR={food:["Good food","🍽️",["restaurant","fine","sushi","cafe","brewery","sports","bar","rooftop"]],prices:["Good prices","💸",["restaurant","sushi","cafe","brewery","sports","bar","rooftop","live","club","cocktail","comedy","fine"]],drinks:["Good drinks","🍸",["bar","cocktail","rooftop","brewery","club","sports","live"]],date:["Good for a date","💘",["cocktail","fine","sushi","rooftop","restaurant","cafe"]],vibe:["Good vibe & music","🎶",["bar","live","club","rooftop","brewery","comedy","cocktail"]],football:["Good for football","⚽",["sports"]]};
+const WEEKS=8;
+// ===== same simulated data as the Data Dashboard (same seed, same numbers) =====
+// key, label, emoji, variants, base/week, weekly growth, venue tags it matches, campaign template id
+const KW=[
+ ["fernet","Fernet","🥃",["fernet barato","fernet","fernet con coca","2x1 fernet","fernandito asuncion"],22,1.12,["fernet"],"fernet"],
+ ["sushilibre","Sushi libre","🍣",["sushi libre","sushi all you can eat","rodizio de sushi","sushi ilimitado"],30,1.03,["sushi libre","all you can eat"],"sushi"],
+ ["sushi","Sushi","🍱",["sushi","sushi delivery","best sushi asuncion","sushi barato"],40,1.01,["sushi"],"sushi"],
+ ["football","Watch football","⚽",["ver partido","bar para ver futbol","where to watch football","bar pra ver jogo","libertadores bar"],34,1.06,["football"],"football"],
+ ["beer","Cheap beer","🍺",["cerveza barata","cheap beer","chopp barato","happy hour cerveza","2x1 cerveza"],38,1.04,["chopp","beer","2x1","cheap"],"beer"],
+ ["date","Date night","💘",["lugar para cita","romantic dinner","date night asuncion","restaurante romantico"],26,1.02,["date night"],"date"],
+ ["rooftop","Rooftop","🌇",["rooftop","terraza con vista","bar con vista","sunset drinks"],20,1.05,["rooftop","view","sunset"],"rooftop"],
+ ["brunch","Brunch","🥐",["brunch","desayuno","brunch domingo","best breakfast"],24,1.03,["brunch","breakfast"],"brunch"],
+ ["karaoke","Karaoke","🎤",["karaoke","karaoke bar","cantar karaoke"],12,1.07,["karaoke"],"karaoke"],
+ ["pagode","Pagode / samba","🥁",["pagode","pagode asuncion","samba","roda de samba"],10,1.15,[],"pagode"],
+ ["live","Live music","🎸",["musica en vivo","live music","rock bar","bandas en vivo"],22,1.02,["live music","rock"],"live"],
+ ["craft","Craft beer","🍻",["cerveza artesanal","craft beer","brewery"],16,1.02,["craft beer"],"beer"],
+ ["cocktails","Cocktails","🍸",["cocktails","tragos","speakeasy","cocteleria"],21,1.03,["cocktails","speakeasy"],"date"],
+ ["work","Café to work","💻",["cafe para trabajar","work friendly cafe","wifi cafe"],14,1.04,["work-friendly"],"brunch"],
+ ["vegan","Vegan / gluten free","🥗",["vegano","vegan food","gluten free"],11,1.05,["vegan","gluten free","healthy"],"brunch"],
+ ["dance","Dance / clubs","🪩",["boliche","where to dance","club electronica","dance club"],18,1.0,["dance","club"],"live"],
+ ["trivia","Trivia / pub quiz","🧠",["trivia night","pub quiz","quiz en ingles"],9,1.10,[],"trivia"],
+ ["salsa","Salsa night","💃",["salsa night","clase de salsa","bailar salsa"],8,1.08,[],"salsa"],
+ ["steak","Asado / steak","🥩",["asado","parrilla","best steak"],20,1.01,["steak","parrilla","asado"],"date"],
+ ["korean","Korean food","🍜",["comida coreana","korean food","bibimbap"],6,1.06,["korean food"],"default"]
+];
+const KWmap=Object.fromEntries(KW.map(k=>[k[0],k]));
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+"-W"+String(Math.ceil(((t-y)/864e5+1)/7)).padStart(2,"0")}
+const NOW=new Date(); const WEEK_LABELS=[...Array(WEEKS)].map((_,i)=>{const d=new Date(NOW);d.setDate(d.getDate()-7*(WEEKS-1-i));return "W"+isoWeek(d).split("-W")[1]});
+
+// ---------- SIMULATED DATA (seeded so it's the same every time) ----------
+let seed=49; function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+function pickW(arr,w){let s=w.reduce((a,b)=>a+b,0),r=rnd()*s;for(let i=0;i<arr.length;i++){r-=w[i];if(r<=0)return arr[i]}return arr[arr.length-1]}
+function matches(k){const tags=KWmap[k][6];return VENUES.filter(v=>v.tags.some(t=>tags.includes(t)))}
+function pop(v){return (v.rating||4)*Math.log10((v.reviews||50)+10)*(v.deep?1.8:1)}
+const SEARCHES=[]; // {w,k,text,click}
+KW.forEach(k=>{const ms=matches(k[0]);for(let w=0;w<WEEKS;w++){const n=Math.round(k[4]*Math.pow(k[5],w)*(0.82+rnd()*0.36));for(let i=0;i<n;i++){const text=k[3][Math.floor(rnd()*k[3].length)];let click=null;if(ms.length&&rnd()<0.72)click=pickW(ms,ms.map(pop)).name;SEARCHES.push({w,k:k[0],text,click})}}});
+VENUES.forEach(v=>{const base=Math.max(2,Math.round(pop(v)*1.6));for(let w=0;w<WEEKS;w++){const n=Math.round(base*(0.7+rnd()*0.6));for(let i=0;i<n;i++)SEARCHES.push({w,k:"name",text:v.name.toLowerCase(),click:v.name})}});
+const VOTES=[]; // {venue,attr,yes,no}
+VENUES.forEach(v=>Object.entries(ATTR).forEach(([a,A])=>{if(!A[2].includes(v.type))return;const n=Math.round(14+rnd()*48*(v.deep?1.5:1));let p=Math.min(.95,Math.max(.2,((v.rating||4.2)-3.4)/1.5+(rnd()-.5)*.3));if(a==="prices"&&v.type==="fine")p-=.25;const yes=Math.round(n*p);VOTES.push({venue:v.name,attr:a,yes,no:n-yes})}));
+
+// ===== day of week (separate seed so the numbers above stay identical) =====
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const DOW={fernet:[1,1,4,2,3,2,1],sushilibre:[1,5,1,1,1.5,2,1],sushi:[1,2,1,1.5,2,3,1.5],football:[1,1.5,2,1.5,1,2,4],beer:[1,1,1.5,3,3,2,1],date:[.5,.8,1,2,3.5,3.5,1],rooftop:[.5,.5,.8,1.5,3,3,1.5],brunch:[.5,.5,.5,.5,1,3,5],karaoke:[.5,.5,1,1.5,3,3,.5],pagode:[.5,.5,.5,1,2.5,3,2],live:[.5,1,1,2,3,3,1],craft:[.5,.5,1,2.5,3,2.5,.8],cocktails:[.5,.8,1,2,3,3,.8],work:[3,3,3,3,2,.5,.3],vegan:[2,2,2,2,1.5,1,1.5],dance:[.3,.3,.5,1.5,4,4,.5],trivia:[1,4,1.5,1.5,1,.8,.5],salsa:[.5,.5,1.5,1.5,3,2.5,1],steak:[1,1,1,1.5,2.5,3,3],korean:[1,1.5,1.5,2,2.5,2,1]};
+const DOW_V={"Corner Sports Bar":[1,1.5,1,2,1.5,2,4],"Pira Sushi":[1,2.5,1,1,2,3,1.5],"D´Alepo Cocina":[0,1.5,1.5,1.5,2,3,2.5]};
+let s2=777;function r2(){s2|=0;s2=s2+0x6D2B79F5|0;let t=Math.imul(s2^s2>>>15,1|s2);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+function pickDay(w){let s=w.reduce((a,b)=>a+b,0),r=r2()*s;for(let i=0;i<7;i++){r-=w[i];if(r<=0)return i}return 6}
+// spread each keyword's weekly searches across days in proportion to its profile (keeps peaks stable)
+(function(){const g={};SEARCHES.forEach(s=>{const key=(s.k==="name"?"n:"+s.click:s.k)+"|"+s.w;(g[key]=g[key]||[]).push(s)});
+ Object.values(g).forEach(arr=>{const s0=arr[0],w=s0.k==="name"?(DOW_V[s0.click]||[1,1,1,1.5,2,2.5,1.5]):DOW[s0.k],sum=w.reduce((a,b)=>a+b,0);
+  const q=w.map(x=>Math.floor(arr.length*x/sum));let rest=arr.length-q.reduce((a,b)=>a+b,0);const order=w.map((x,i)=>[x+r2()*.01,i]).sort((a,b)=>b[0]-a[0]);for(let i=0;rest>0;i=(i+1)%7,rest--)q[order[i][1]]++;
+  let i=0;q.forEach((n,d)=>{for(let j=0;j<n;j++)arr[i++].d=d})})})();
+
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>Number(n).toLocaleString("en-US");
+const TW=WEEKS-1;
+function kwStats(k){const w=Array(WEEKS).fill(0),d=Array(7).fill(0);SEARCHES.forEach(s=>{if(s.k===k){w[s.w]++;if(s.w===TW)d[s.d]++}});const a=w.slice(-4).reduce((x,y)=>x+y,0),b=w.slice(-8,-4).reduce((x,y)=>x+y,0);const peak=d.indexOf(Math.max(...d));return{week:w[TW],last:w[TW-1],total:w.reduce((x,y)=>x+y,0),g:b?Math.round(100*(a-b)/b):0,days:d,peak:DAYS[peak]}}
+function venueClicks(v,k){return SEARCHES.filter(s=>s.k===k&&s.click===v&&s.w===TW).length}
+function venueDays(v){const d=Array(7).fill(0);SEARCHES.forEach(s=>{if(s.click===v&&s.w===TW)d[s.d]++});return d}
+const FULLDAY={Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday",Sun:"Sunday"};
+
+// ===== auth =====
+let SB=null, SESSION=null;
+try{ if(window.supabase) SB=window.supabase.createClient(SB_URL,SB_KEY); }catch(e){}
+async function boot(){
+ if(!SB){document.getElementById("err").textContent="Couldn't load the login service. Check your internet and reload.";return}
+ const {data}=await SB.auth.getSession(); if(data.session&&data.session.user.email===ADMIN){SESSION=data.session;enter()}
+}
+async function login(){
+ const err=document.getElementById("err");err.textContent="";
+ if(!SB){err.textContent="Login service not available (offline?).";return}
+ const {data,error}=await SB.auth.signInWithPassword({email:document.getElementById("em").value.trim(),password:document.getElementById("pw").value});
+ if(error){err.textContent=error.message;return}
+ if(data.user.email!==ADMIN){err.textContent="This account doesn't have access.";await SB.auth.signOut();return}
+ SESSION=data.session;enter();
+}
+async function logout(){if(SB)await SB.auth.signOut();location.reload()}
+document.getElementById("pw").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+
+// ===== app =====
+let CURRENT={type:"venue",name:"Pira Sushi"}; const LOCALQ=[]; const DRAFTS={};
+function enter(){document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";side();openItem("venue","Pira Sushi")}
+function side(){
+ const f=Object.keys(FEATURED).map(n=>{const v=VENUES.find(x=>x.name===n);return `<button data-n="${esc(n)}" onclick="openItem('venue',this.dataset.n)">${ICON[v.type]} ${esc(n)}<small>★ Featured · ${FEATURED[n].campaigns.length} campaigns ready</small></button>`}).join("");
+ const ev=EVENTS.map((e,i)=>`<button data-i="${i}" onclick="openItem('event',${i})">🎟️ ${esc(e.name.replace(/\s*\(.*?\)/,"").slice(0,34))}<small>${e.day} ${e.date.slice(8)}/${e.date.slice(5,7)} · ${esc(e.venue.slice(0,26))}</small></button>`).join("");
+ const all=VENUES.filter(v=>!FEATURED[v.name]).map(v=>`<button data-n="${esc(v.name)}" onclick="openItem('venue',this.dataset.n)">${ICON[v.type]} ${esc(v.name)}<small>${LABEL[v.type]}</small></button>`).join("");
+ document.getElementById("side").innerHTML=`<h4>Featured venues</h4>${f}<h4>Events · next 2 weeks</h4>${ev}<h4>All venues</h4>${all}`;
+}
+function markSide(){document.querySelectorAll("aside button").forEach(b=>b.classList.toggle("on",CURRENT.type==="venue"?b.dataset.n===CURRENT.name:b.dataset.i==String(CURRENT.name)))}
+function openItem(type,name){CURRENT={type,name};switchTab("studio");markSide();type==="venue"?venuePage(name):eventPage(EVENTS[name]);window.scrollTo(0,0)}
+
+function daysChart(d,label){const m=Math.max(...d,1),top=d.indexOf(Math.max(...d));return `<div class="days">${d.map((x,i)=>`<div class="${i===top?"top":""}"><span style="color:var(--cream)">${x}</span><i style="height:${Math.max(4,90*x/m)}px"></i>${DAYS[i]}</div>`).join("")}</div><p class="muted" style="margin-top:8px;font-size:12px">${label}</p>`}
+
+function venuePage(name){
+ const v=VENUES.find(x=>x.name===name), F=FEATURED[name];
+ const ledKw=F?F.led:KW.filter(k=>k[6].some(t=>v.tags.includes(t))).map(k=>k[0]);
+ const led=ledKw.map(k=>({k,s:kwStats(k),c:venueClicks(name,k)}));
+ const could=(F?F.could:[]).map(([k,why])=>({k,why,s:kwStats(k)}));
+ const vd=venueDays(name);
+ let h=`<div class="card hero"><span class="tag pill real">REAL</span><h2>${ICON[v.type]} ${esc(name)}</h2>
+  <p class="muted">${LABEL[v.type]}${v.hood?" · "+esc(v.hood):""} · ★ ${v.rating??"-"} (${fmt(v.reviews||0)} Google reviews)</p>
+  ${F?`<ul>${F.real.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:`<p style="margin-top:8px">${esc(v.highlight||"")}</p>${v.promo?`<p class="muted" style="margin-top:6px">Promos: ${esc(v.promo)}</p>`:""}`}</div>
+ <div class="grid3">
+  <div class="card"><span class="tag pill sim">SIMULATED</span><h3>Searches that led here</h3><p class="muted" style="font-size:12px;margin-bottom:6px">This week · clicks to ${esc(F?F.short:name)}</p>
+   ${led.length?led.map(x=>`<div class="row"><span>${KWmap[x.k][2]} ${esc(KWmap[x.k][1])}</span><span><b>${x.c}</b> <span class="muted">/ ${x.s.week}</span></span></div>`).join(""):'<p class="muted">No tracked keyword matches yet.</p>'}
+   <p class="muted" style="font-size:11px;margin-top:8px">clicks to this venue / all searches this week</p></div>
+  <div class="card"><span class="tag pill sim">SIMULATED</span><h3>Could lead here</h3><p class="muted" style="font-size:12px;margin-bottom:6px">Searches you match but don't capture</p>
+   ${could.length?could.map(x=>`<div style="padding:6px 0;border-bottom:1px solid rgba(201,165,76,.12)"><b style="color:var(--gold2)">${KWmap[x.k][2]} ${esc(KWmap[x.k][1])}</b> · ${x.s.week} searches, peak ${x.s.peak} <span class="${x.s.g>=0?"up":"down"}">${x.s.g>=0?"▲":"▼"}${Math.abs(x.s.g)}%</span><br><span class="muted" style="font-size:12px">${esc(x.why)}</span></div>`).join(""):'<p class="muted">Add this venue to the featured list to map extra keywords.</p>'}</div>
+  <div class="card"><span class="tag pill sim">SIMULATED</span><h3>Best days to post</h3>${daysChart(vd,"Searches that ended at this venue, this week, by day")}</div>
+ </div>`;
+ if(F){h+=F.campaigns.map((c,i)=>campCard(name,c,i,"studio")).join("")}
+ h+=genBar("venue",name);
+ h+=(DRAFTS[name]||[]).map((c,i)=>campCard(name,c,"d"+i,"template")).join("");
+ document.getElementById("studio").innerHTML=h;
+}
+function eventPage(e){
+ const kws=guessKw(e);const s=kws.map(k=>({k,s:kwStats(k)}));
+ let h=`<div class="card hero"><span class="tag pill real">REAL</span><h2>🎟️ ${esc(e.name)}</h2><p class="muted">${FULLDAY[e.day]||e.day} ${e.date} ${e.time?("· "+esc(e.time)):""} · ${esc(e.venue)}${e.hood?" · "+esc(e.hood):""}</p>
+  <p style="margin-top:8px">${esc(e.cat)} · ${esc(e.genre)}${e.price&&e.price!=="0"?` · from ₲${fmt(e.price)}`:""}${e.recurring?` · ${esc(e.recurring)}`:""}</p></div>
+ <div class="grid3">
+  <div class="card"><span class="tag pill sim">SIMULATED</span><h3>Related searches</h3>${s.map(x=>`<div class="row"><span>${KWmap[x.k][2]} ${esc(KWmap[x.k][1])}</span><span><b>${x.s.week}</b> <span class="muted">this week</span></span></div>`).join("")}</div>
+  <div class="card"><h3>Spillover idea</h3><p style="line-height:1.55">Big events send crowds into the city before and after. Pair this event with a featured venue for a <b style="color:var(--gold2)">pre-show / after-show</b> campaign.</p>
+   <div style="margin-top:10px">${Object.keys(FEATURED).map(n=>`<span class="pill" style="margin:2px">${esc(n)}</span>`).join("")}</div></div>
+  <div class="card"><span class="tag pill sim">SIMULATED</span><h3>Best day to post</h3>${daysChart(s.length?s[0].s.days:[0,0,0,0,0,0,0],"Related searches this week, by day")}</div>
+ </div>`;
+ h+=genBar("event",e.name)+(DRAFTS[e.name]||[]).map((c,i)=>campCard(e.name,c,"d"+i,"template")).join("");
+ document.getElementById("studio").innerHTML=h;
+}
+function guessKw(e){const g=(e.genre+" "+e.cat+" "+e.name).toLowerCase();const out=[];if(/rock|metal|band|concert|pop|salsa|cumbia/.test(g))out.push("live");if(/salsa/.test(g))out.push("salsa");if(/fernet/.test(g))out.push("fernet");if(/party|dj|girls/.test(g))out.push("dance");if(/stand|comedy/.test(g))out.push("cocktails");if(/football/.test(g))out.push("football");if(!out.length)out.push("live");out.push("beer");return [...new Set(out)].slice(0,3)}
+
+function genBar(type,name){return `<div class="genbar"><p><b style="color:var(--cream)">Create a new campaign for ${esc(type==="event"?"this event":name)}</b><br>Template drafts work now. AI-written campaigns turn on when the automation agent is connected.</p>
+ <button class="btn" data-n="${esc(name)}" onclick="genDraft('${type}',this.dataset.n)">✨ Generate template draft</button>
+ <button class="btn off" onclick="agentInfo()">🤖 Generate with AI agent</button></div>`}
+
+function whyText(name,c){const parts=c.kw.map(k=>{const s=kwStats(k);return `<b>${s.week}</b> searches for <b>${esc(KWmap[k][1].toLowerCase())}</b> this week (peak <b>${FULLDAY[s.peak]}</b>, <span class="${s.g>=0?"up":"down"}">${s.g>=0?"▲":"▼"}${Math.abs(s.g)}%</span> vs previous 4 weeks)`});const k0=c.kw[0],cl=venueClicks(name,k0),s0=kwStats(k0);const share=s0.week?Math.round(100*cl/s0.week):0;
+ return parts.join("; ")+`. ${esc(FEATURED[name]?FEATURED[name].short:name)} got <b>${share}%</b> of the ${esc(KWmap[k0][1].toLowerCase())} clicks: ${share<40?"room to capture more.":"strong position, push to keep it."}`}
+
+function campCard(name,c,i,src){
+ const id=(name+"_"+i).replace(/[^A-Za-z0-9_]/g,"");
+ const st=statusOf(name,c.key);
+ return `<div class="card camp" id="c_${id}">
+  <div class="head"><span class="e">${c.emoji}</span><div><h3>${esc(c.title)}</h3><span class="muted" style="font-size:12px">${src==="template"?"Template draft":"Ready campaign · written from the data"}</span></div><span class="status pill">${st}</span></div>
+  <div class="why"><span class="pill sim" style="margin-right:6px">SIMULATED</span><b>Why:</b> ${c.why||whyText(name,c)}</div>
+  <div class="meta"><span>📅 Best time: <b>${esc(c.best)}</b></span><span>🎁 Offer: <b>${esc(c.offer)}</b></span></div>
+  <div class="tabs">${["Instagram ES","Instagram EN","Stories","TikTok","Facebook","Event idea"].map((t,j)=>`<button class="${j?"":"on"}" onclick="tab('${id}',${j},this)">${t}</button>`).join("")}</div>
+  <div class="body"><div class="txt" id="t_${id}">${esc(c.ig_es)}</div>
+   <div class="phone"><div class="top"><div class="av">🍌</div>${esc(name)}</div><div class="img"><div class="e">${c.emoji}</div><h4>${esc(c.title)}</h4><div style="font-size:11px">${esc(c.best)}</div></div><div style="padding:6px 10px 0">♡ 💬 ➤</div><div class="cap">${esc(c.ig_es)}</div></div></div>
+  <div class="actions"><button class="btn" onclick="approve('${esc(name)}','${c.key}','${id}')">✓ Approve → queue</button><button class="btn ghost" onclick="copyC('${id}')">Copy text</button><button class="btn off" onclick="agentInfo()">🤖 Send to agent</button></div>
+ </div>`}
+const CACHE={};
+function findC(id){if(CACHE[id])return CACHE[id];for(const n of Object.keys(FEATURED))FEATURED[n].campaigns.forEach((c,i)=>CACHE[(n+"_"+i).replace(/[^A-Za-z0-9_]/g,"")]={n,c});Object.entries(DRAFTS).forEach(([n,arr])=>arr.forEach((c,i)=>CACHE[(n+"_d"+i).replace(/[^A-Za-z0-9_]/g,"")]={n,c}));return CACHE[id]}
+function tabText(c,j){return [c.ig_es,c.ig_en,"• "+c.stories.join("\n• "),`Hook: "${c.tiktok.hook}"\n\nScene 1: ${c.tiktok.scenes[0]}\nScene 2: ${c.tiktok.scenes[1]}\nScene 3: ${c.tiktok.scenes[2]}`,`Event post:\n${c.fb.event}\n\nAd text:\n${c.fb.ad}`,`${c.event.name}\n\n${c.event.concept}\n\nWhen: ${c.event.when}\nFormat: ${c.event.format}`][j]}
+function tab(id,j,btn){const {c}=findC(id);document.getElementById("t_"+id).textContent=tabText(c,j);btn.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===btn))}
+function copyC(id){const {c}=findC(id);const t=[c.title,"","INSTAGRAM ES",c.ig_es,"","INSTAGRAM EN",c.ig_en,"","STORIES",tabText(c,2),"","TIKTOK",tabText(c,3),"","FACEBOOK",tabText(c,4),"","EVENT IDEA",tabText(c,5)].join("\n");navigator.clipboard?.writeText(t).then(()=>toast("Copied"),()=>toast("Copy failed"))}
+
+// ===== template drafts =====
+const TPL={fernet:["Fernet Night","2x1 Fernet until 23:00 + DJ","Wednesday 21:00"],beer:["Chopp Hour","3 chopps for a combo price from 18:00 to 21:00","Thursday 18:00"],football:["Fútbol & Chopp","Free chopp for every goal your team scores (wear the jersey)","Next match day"],sushi:["Sushi Night","Welcome drink with every sushi order before 20:30","Tuesday 19:30"],date:["Date Night","2 drinks + a shared plate for 2","Friday 20:30"],pagode:["Roda de Pagode","Live pagode band + 2x1 caipirinha until 22:00","Saturday 20:00"],karaoke:["Karaoke Battle","Best table wins a bottle","Friday 22:00"],trivia:["Pub Quiz Night","Teams of 4, prizes, drink included","Tuesday 20:00"],salsa:["Salsa Night","Free beginner class at 21:00","Friday 21:00"],rooftop:["Sunset Session","DJ + 2x1 until 20:00","Friday 18:00"],brunch:["Sunday Brunch Club","Brunch + bottomless coffee","Sunday 10:30"],live:["Live Music Night","Free entry before 22:00 + drink promo","Saturday 21:00"],default:["Discovery Night","Welcome drink + 15% off food","Thursday 20:00"]};
+function genDraft(type,name){
+ const isEv=type==="event", e=isEv?EVENTS.find(x=>x.name===name):null, v=isEv?null:VENUES.find(x=>x.name===name);
+ const kws=isEv?guessKw(e):(KW.filter(k=>k[6].some(t=>v.tags.includes(t))).map(k=>k[0]).concat(["beer"]));
+ const used=(DRAFTS[name]||[]).length; const k=kws[used%kws.length]; const t=TPL[KWmap[k][7]]||TPL.default; const s=kwStats(k);
+ const host=isEv?"Corner Sports Bar":name; const day=FULLDAY[s.peak];
+ const title=isEv?`Pre-show: ${e.name.split(" - ")[0].replace(/\s*\(.*?\)/,"")}`:t[0];
+ const c={key:"draft-"+Date.now(),emoji:KWmap[k][2],title,kw:[k],best:isEv?`${FULLDAY[e.day]||e.day} ${e.date}, 2-3 hours before the show`:`${day} (search peak)`,
+  offer:isEv?"Pre-show 2x1 drinks for anyone with a ticket":t[1],
+  why:`<b>${s.week}</b> searches for <b>${esc(KWmap[k][1].toLowerCase())}</b> this week, peak on <b>${day}</b>${isEv?`, plus a crowd heading to ${esc(e.venue)}`:""}.`,
+  ig_es:isEv?`🎟️ ¿Vas a ${e.name.split(" - ")[0]}?\n\nArrancá la previa en ${host}: 2x1 en tragos mostrando tu entrada.\n📅 ${e.date}, desde 2-3 horas antes del show\n\n#Previa #Asunción #CityBanana`:`${KWmap[k][2]} ${t[0]} en ${host}\n\n🎁 ${t[1]}\n📅 ${day}\n\nReservá por DM.\n\n#Asunción #CityBanana`,
+  ig_en:isEv?`🎟️ Going to ${e.name.split(" - ")[0]}?\n\nStart the night at ${host}: 2x1 drinks when you show your ticket.\n\n#AsuncionExpats #CityBanana`:`${KWmap[k][2]} ${t[0]} at ${host}\n\n🎁 ${t[1]}\n📅 ${day}\n\nDM to book.\n\n#AsuncionExpats #CityBanana`,
+  stories:["Poll related to the theme","Countdown sticker to the date","Booking link + \"etiquetá a tu grupo\""],
+  tiktok:{hook:isEv?`La previa perfecta antes de ${e.name.split(" - ")[0]}`:`POV: encontraste el mejor ${KWmap[k][1].toLowerCase()} de Asunción`,scenes:["Arrival at the venue","The offer on screen","Friends toasting + date and place"]},
+  fb:{event:`${title} at ${host}. ${isEv?"2x1 drinks with your ticket":t[1]}.`,ad:`${title} at ${host}. Limited spots, book by DM.`},
+  event:{name:title,concept:isEv?`Partner with ${host} for a pre-show meetup; Asunción Times promotes it to the expat community.`:`Recurring ${t[0]} based on the search peak.`,when:isEv?e.date:day,format:"Template draft, review before approving"}};
+ (DRAFTS[name]=DRAFTS[name]||[]).push(c); Object.keys(CACHE).forEach(x=>delete CACHE[x]);
+ isEv?eventPage(e):venuePage(name); setTimeout(()=>{const els=document.querySelectorAll(".camp");els[els.length-1]?.scrollIntoView({behavior:"smooth",block:"center"})},50);
+}
+function agentInfo(){document.getElementById("mbox").innerHTML=`<h2 style="color:var(--gold)">🤖 AI agent: coming soon</h2>
+ <p style="margin-top:10px">When the automation agent (OpenClaw) is connected, it will:</p>
+ <ol style="margin:8px 0 0 20px"><li>Read this week's search + vote data</li><li>Write campaigns like the ones in this studio</li><li>Wait for your approval here</li><li>Publish approved posts to Instagram, TikTok and Facebook</li><li>Write the post links and results back into the queue</li></ol>
+ <p class="muted" style="margin-top:12px">The campaign queue is already built for this. See "Queue & Automation".</p>
+ <button class="btn" style="margin-top:16px" onclick="document.getElementById('modal').classList.remove('on')">Got it</button>`;document.getElementById("modal").classList.add("on")}
+
+// ===== queue (Supabase campaigns table) =====
+const STATUS={};
+function statusOf(n,k){return STATUS[n+"|"+k]||"Not in queue"}
+async function approve(name,key,id){
+ const {n,c}=findC(id);const isEv=!VENUES.find(v=>v.name===name);
+ const row={target_type:isEv?"event":"venue",target_name:name,campaign_key:c.key,title:c.title,channels:["instagram","tiktok","facebook"],
+  content:{ig_es:c.ig_es,ig_en:c.ig_en,stories:c.stories,tiktok:c.tiktok,facebook:c.fb,event:c.event,offer:c.offer,best_time:c.best},
+  data_reason:{keywords:c.kw,summary:(c.why||whyText(name,c)).replace(/<[^>]+>/g,""),data:"simulated demo"},status:"approved",created_by:key.startsWith("draft")?"template":"studio"};
+ STATUS[name+"|"+key]="Approved";
+ let saved=false; if(SB&&SESSION){const {error}=await SB.from("campaigns").upsert(row,{onConflict:"target_name,campaign_key"});saved=!error}
+ if(!saved){const i=LOCALQ.findIndex(r=>r.target_name===name&&r.campaign_key===key);i>=0?LOCALQ[i]=row:LOCALQ.push(row)}
+ document.querySelector("#c_"+id+" .status").textContent="Approved"; toast(saved?"Approved · saved to queue":"Approved · saved in this session");
+}
+async function queuePage(){
+ let rows=[...LOCALQ]; let live=false;
+ if(SB&&SESSION){const {data,error}=await SB.from("campaigns").select("*").order("updated_at",{ascending:false});if(!error&&data){rows=data.concat(LOCALQ);live=true}}
+ rows.forEach(r=>STATUS[r.target_name+"|"+r.campaign_key]=r.status[0].toUpperCase()+r.status.slice(1));
+ document.getElementById("queue").innerHTML=`
+ <div class="card"><h3>Automation pipeline</h3><div class="flow"><div>📊 Search + vote data</div>→<div>🍌 Campaign Studio</div>→<div>✓ Your approval</div>→<div class="todo">🤖 OpenClaw agent</div>→<div class="todo">📲 IG · TikTok · FB</div>→<div class="todo">📈 Results back to dashboard</div></div>
+  <p class="muted" style="margin-top:10px">Solid = working today. Dashed = connects when the agent is set up.</p></div>
+ <div class="card"><h3>Campaign queue ${live?'<span class="pill real" style="margin-left:6px">LIVE DB</span>':""}</h3>
+  ${rows.length?`<table><tr><th>Campaign</th><th>For</th><th>Channels</th><th>Status</th><th>Updated</th></tr>${rows.map(r=>`<tr><td><b style="color:var(--gold2)">${esc(r.title)}</b></td><td>${esc(r.target_name)}</td><td>${(r.channels||[]).join(", ")}</td><td><span class="pill">${esc(r.status)}</span></td><td class="muted">${r.updated_at?new Date(r.updated_at).toLocaleString():"this session"}</td></tr>`).join("")}</table>`:'<p class="muted">Nothing approved yet. Approve a campaign in the Studio and it shows up here, ready for the agent.</p>'}
+  <div class="actions"><button class="btn ghost" onclick="exportQ()">Export queue (JSON for the agent)</button></div></div>
+ <div class="card"><h3>How the agent connects (for the developer)</h3>
+  <p class="muted" style="margin-bottom:8px">Campaigns live in the Supabase table <code>campaigns</code>. The agent only needs to:</p>
+<pre>1. READ   campaigns where status = 'approved'
+2. POST   content.ig_es / ig_en / tiktok / facebook to each channel
+3. UPDATE status = 'published', post_urls = {"instagram": "...", ...}
+   (or status = 'scheduled' + scheduled_for if it schedules)
+4. (later) INSERT new rows with created_by = 'agent', status = 'draft'
+           so they wait for approval in this studio</pre>
+  <p class="muted" style="margin-top:8px">Statuses: draft → approved → scheduled → published (or rejected). Every row keeps the data reason that created it.</p></div>`;
+ window._Q=rows;
+}
+function exportQ(){const b=new Blob([JSON.stringify(window._Q||[],null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="campaign_queue.json";a.click()}
+function switchTab(t){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));document.getElementById("studio").style.display=t==="studio"?"block":"none";document.getElementById("queue").style.display=t==="queue"?"block":"none";if(t==="queue")queuePage()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>switchTab(b.dataset.t));
+function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1500)}
+boot();
+</script>
+</body>
+</html>
