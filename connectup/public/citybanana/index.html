@@ -491,6 +491,29 @@ svg.fig .h{stroke-width:1.1;opacity:.75}
 .newsok{margin-top:24px;color:var(--gold)}
 .newsh{margin:28px 0 8px;text-align:center;font:600 15px var(--ttl);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .news.sm .hint{font-size:14px}
+/* ☰ menu: Vote (iframe panel) + ¿Qué te falta? (small sheet). Only opened from the menu, never on load */
+.mright{display:flex;gap:8px;align-items:center}
+.menubtn{width:44px;height:42px;padding:0;display:grid;place-items:center;border:1px solid rgba(201,165,92,.7);background:rgba(44,36,64,.55);color:var(--gold);cursor:pointer}
+.menubtn svg,.cbx svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.cbx{position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--tx2);cursor:pointer}
+.cbsheet{position:relative}
+.cbsheet h2{margin:0 44px 4px;text-align:center;font:600 22px/1.2 var(--ttl);color:var(--acc)}
+.cbsheet .cbsub{margin:0 0 16px;text-align:center;color:var(--tx2);font-style:italic}
+.cbmenu{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.cbmenu button{width:100%;min-height:56px;padding:0 18px;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--chipline);background:var(--chipbg);color:var(--tx);font:600 16px var(--ttl);cursor:pointer}
+.cbmenu button span{font-size:22px}
+.cbrow{display:flex;gap:10px}
+.cbrow input{flex:1;min-width:0;height:48px;padding:0 16px;border:1.5px solid var(--gold);background:var(--chipbg);color:var(--tx);font:16px 'Lora',Georgia,serif}
+.cbrow .btn{flex:none;min-height:48px}
+.cbcount{display:block;margin:6px 4px 0;text-align:right;font-size:12px;color:var(--tx2)}
+.cbthanks{margin:18px 0 8px;text-align:center;font:700 26px var(--ttl);color:var(--acc)}
+.veil.cbveil{z-index:60}  /* above the bottom nav (45) */
+.veil.cbv{align-items:stretch}
+.vpanel{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:#2C2440;color:var(--cream)}
+.vpanel .vbar{flex:none;display:flex;align-items:center;justify-content:center;height:calc(52px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);border-bottom:1px solid rgba(201,165,92,.45);font:600 15px var(--ttl);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.vpanel .cbx{top:calc(4px + env(safe-area-inset-top));right:6px;color:var(--gold)}
+.vpanel iframe{flex:1;width:100%;border:0;background:#2C2440}
+@media (min-width:760px){.veil.cbv{align-items:center}.vpanel{width:440px;height:min(820px,calc(100vh - 48px));border:1.5px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.5)}.sheet.cbsheet{width:min(460px,calc(100vw - 32px))}}
 </style>
 </head>
 <body>
@@ -820,9 +843,44 @@ const issue = () => { const a = week[0], b = week[6], f = (d, o) => d.toLocaleDa
 // Catalogue masthead: always on the dark band, as the brand asks for the logo
 const HOME_SEEN = store('cb.homeSeen'); store('cb.homeSeen', '1');   // the big cover only on the very first view
 const langSw = () => `<div class="lsw" role="group" aria-label="Idioma / Language">${['es', 'en'].map(l => `<button class="${lang === l ? 'on' : ''}" aria-pressed="${lang === l}" onclick="setLang('${l}')">${l.toUpperCase()}</button>`).join('')}</div>`;
+// ---- ☰ menu: Vote: Best of the Week + ¿Qué te falta en Asunción? (nothing opens by itself) ----
+const CB_SB_URL = 'https://eyjpjkpeyrlfhxsabckk.supabase.co', CB_SB_KEY = 'sb_publishable_oFQUZJmHCA5VdV2WI6CLLw_tyv_Psc9';
+const cbSvg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const CB_X = cbSvg('M6 6l12 12M18 6L6 18'), CB_BARS = cbSvg('M4 7h16M4 12h16M4 17h16');
+const menuBtn = () => `<button class="menubtn" onclick="cbMenu()" aria-label="Menu" title="Menu">${CB_BARS}</button>`;
+const cbVeil = (cls = '') => { const v = document.createElement('div'); v.className = 'veil cbveil ' + cls; v.onclick = e => { if (e.target === v) v.remove(); }; document.body.appendChild(v); return v; };
+const cbDevice = () => { let d = store('cb_device'); if (!d) { d = 'd_' + Math.random().toString(36).slice(2) + Date.now().toString(36); store('cb_device', d); } return d; };
+function cbMenu() {
+  const v = cbVeil();
+  v.innerHTML = `<div class="sheet cbsheet" role="dialog" aria-modal="true" aria-label="Menu"><button class="cbx" onclick="this.closest('.veil').remove()" aria-label="Close">${CB_X}</button>
+   <h2>${lang === 'es' ? 'Menú' : 'Menu'}</h2><div class="cbmenu">
+   <button onclick="this.closest('.veil').remove();cbVote()"><span aria-hidden="true">🏆</span>Vote: Best of the Week</button>
+   <button onclick="this.closest('.veil').remove();cbMissing()"><span aria-hidden="true">💬</span>¿Qué te falta en Asunción?</button></div></div>`;
+}
+function cbVote() {   // the iframe is created here, so vote/ only loads when the panel is opened
+  const v = cbVeil('cbv');
+  v.innerHTML = `<div class="vpanel" role="dialog" aria-modal="true" aria-label="Best of the Week"><div class="vbar">Best of the Week</div><button class="cbx" onclick="this.closest('.veil').remove()" aria-label="Close">${CB_X}</button></div>`;
+  const f = document.createElement('iframe'); f.title = 'Best of the Week'; f.src = 'vote/';
+  f.onload = () => { try { f.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape') v.remove(); }); } catch (e) {} };  // Esc also works while the vote page has focus
+  v.firstChild.appendChild(f);
+}
+function cbMissing() {
+  const v = cbVeil();
+  v.innerHTML = `<form class="sheet cbsheet" role="dialog" aria-modal="true" aria-label="¿Qué te falta en Asunción?"><button type="button" class="cbx" onclick="this.closest('.veil').remove()" aria-label="Close">${CB_X}</button>
+   <h2>¿Qué te falta en Asunción?</h2><p class="cbsub">What are you missing in Asunción?</p>
+   <div class="cbrow"><input name="m" maxlength="200" autocomplete="off" placeholder="pagode, brunch barato, karaoke..." aria-label="¿Qué te falta en Asunción?"><button class="btn sm gold">Enviar</button></div>
+   <small class="cbcount">0/200</small></form>`;
+  const f = v.querySelector('form'), inp = f.m, cnt = f.querySelector('.cbcount');
+  inp.oninput = () => { cnt.textContent = inp.value.length + '/200'; };
+  f.onsubmit = e => { e.preventDefault(); const txt = inp.value.trim(); if (!txt) return inp.focus();
+    // same request as sendMissing() in vote/index.html
+    fetch(CB_SB_URL + '/rest/v1/searches', { method: 'POST', headers: { apikey: CB_SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ text: txt.slice(0, 200), matched_tags: [], results_count: 0, source: 'missing_box', device_id: cbDevice() }) }).catch(() => {});
+    f.innerHTML = '<p class="cbthanks">¡Gracias!</p>'; setTimeout(() => v.remove(), 1000); };
+}
 const head = (title, eyebrow, line, cover) => { const big = cover && !HOME_SEEN;
   return `<header class="mast dk${cover ? ' cover' : ''}${cover && !big ? ' compact' : ''}"><div class="mtools">
-  ${langSw()}${cover ? `<button class="crownbtn" onclick="royal()" aria-label="${t('royalOpen')}" title="${t('royalOpen')}">${ic('crown')}</button>` : '<span></span>'}</div>
+  ${langSw()}<span class="mright">${cover ? `<button class="crownbtn" onclick="royal()" aria-label="${t('royalOpen')}" title="${t('royalOpen')}">${ic('crown')}</button>` : ''}${menuBtn()}</span></div>
   <button class="homebtn" onclick="go('home')" aria-label="${t('home')}"><img class="${big ? 'mlogo' : 'msym'}" src="${big ? 'logo.png' : 'symbol.png'}" alt="City Banana"></button>
   ${!cover || big ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ''}<h1>${esc(title)}</h1>${line && (!cover || big) ? `<div class="issue">${line}</div>` : ''}</header>`; };
 const sec = (n, txt) => `<h2 class="orn"><span>${n ? n + '. ' : ''}${esc(txt)}</span></h2>`;

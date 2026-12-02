@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//City Banana//Asuncion//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Robert Mazo + Viajeros Salvajes + Electric Mojo
+X-WR-TIMEZONE:America/Asuncion
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:e-robert-mazo-viajeros-salvajes-electric-mojo-06-12-2026-20-00@citybanana
+DTSTAMP:20261201T023029Z
+DTSTART:20261206T230000Z
+DTEND:20261207T010000Z
+SUMMARY:Robert Mazo + Viajeros Salvajes + Electric Mojo
+LOCATION:Absoluto Rock\, Herrera 163
+DESCRIPTION:Doors 17:00\, show 20:00.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Robert Mazo + Viajeros Salvajes + Electric Mojo
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

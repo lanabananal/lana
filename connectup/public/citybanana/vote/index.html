@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#2C2440">
+<title>Best of the Week · City Banana</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2C2440;--bg2:#3a3054;--gold:#C9A54C;--gold2:#E2C77A;--cream:#F5EBD6;--muted:#b9aecb;--no:#c0605a;--yes:#6fae7a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--cream);font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+.wrap{width:100%;max-width:420px;min-height:100%;display:flex;flex-direction:column;padding:18px 18px 24px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brand{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:20px;color:var(--gold);letter-spacing:.5px}
+.brand span{color:var(--cream)}
+.count{font-size:12px;color:var(--muted)}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
+.screen{display:none;flex:1;flex-direction:column}
+.screen.on{display:flex}
+.deco{border:1.5px solid var(--gold);border-radius:18px;position:relative;padding:28px 22px;background:var(--bg2)}
+.deco:before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,165,76,.35);border-radius:13px;pointer-events:none}
+.intro{text-align:center;margin:auto 0}
+.intro .big{font-size:64px;margin-bottom:6px}
+.intro h1{font-size:34px;color:var(--gold);line-height:1.1;margin-bottom:12px}
+.intro p{color:var(--muted);line-height:1.5;margin-bottom:8px;font-size:15px}
+.btn{display:block;width:100%;border:none;border-radius:999px;padding:15px;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;background:var(--gold);color:#2C2440;margin-top:18px}
+.btn.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+.q{text-align:center;margin-bottom:12px}
+.q .emo{font-size:30px}
+.q h2{font-size:28px;color:var(--gold)}
+.q small{color:var(--muted);font-size:13px}
+.stack{position:relative;flex:1;min-height:340px}
+.card{position:absolute;inset:0;touch-action:none;user-select:none;cursor:grab;display:flex;flex-direction:column;justify-content:center;text-align:center;transition:transform .25s ease,opacity .25s ease}
+.card .mono{width:110px;height:110px;border-radius:50%;border:2px solid var(--gold);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font:800 54px "Playfair Display",Georgia,serif;color:var(--gold)}
+.miss{margin-top:16px;border:1.5px dashed var(--gold);border-radius:16px;padding:16px;text-align:left}
+.miss b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:20px;color:var(--gold)}
+.miss span{display:block;color:var(--muted);font-size:13px;margin:2px 0 10px}
+.miss .mrow{display:flex;gap:8px}
+.miss input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--gold);color:var(--cream);border-radius:999px;padding:11px 14px;font:inherit;font-size:16px}
+.miss button{background:var(--gold);color:#2C2440;border:none;border-radius:999px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--gold);color:#2C2440;padding:10px 18px;border-radius:999px;font-weight:600}
+.row .e{display:none}
+.card h3{font-size:28px;color:var(--cream);line-height:1.15;margin-bottom:6px}
+.card .meta{color:var(--gold2);font-size:14px;margin-bottom:12px}
+.card .hl{color:var(--muted);font-size:14px;line-height:1.45}
+.card .stamp{position:absolute;top:22px;font-family:'Playfair Display',serif;font-weight:800;font-size:26px;padding:4px 12px;border:3px solid;border-radius:8px;opacity:0}
+.card .stamp.y{left:22px;color:var(--yes);transform:rotate(-12deg)}
+.card .stamp.n{right:22px;color:var(--no);transform:rotate(12deg)}
+.actions{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:16px}
+.act{width:64px;height:64px;border-radius:50%;border:2px solid;background:transparent;font-size:28px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.act.n{border-color:var(--no);color:var(--no)}
+.act.y{border-color:var(--yes);color:var(--yes)}
+.act.s{width:auto;height:44px;border-radius:999px;padding:0 16px;font-size:13px;border-color:var(--muted);color:var(--muted);font-family:inherit}
+textarea{width:100%;min-height:110px;border-radius:14px;border:1.5px solid var(--gold);background:var(--bg2);color:var(--cream);padding:14px;font:inherit;font-size:16px;resize:none;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid rgba(201,165,76,.6);color:var(--gold2);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;background:none;font-family:inherit}
+.res h2{color:var(--gold);font-size:28px;text-align:center;margin:6px 0 4px}
+.res .sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:14px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid rgba(201,165,76,.35);border-radius:14px;margin-bottom:10px;background:var(--bg2)}
+.row .e{font-size:26px}
+.row .t{flex:1}
+.row .t b{display:block;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.row .t span{font-family:'Playfair Display',serif;font-size:18px}
+.row .p{color:var(--gold2);font-weight:600;font-size:14px}
+.note{font-size:11px;color:var(--muted);text-align:center;margin-top:14px;opacity:.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="brand">City <span>Banana</span></div><div class="count" id="count"></div></header>
+
+  <section class="screen on" id="s-intro">
+    <div class="deco intro">
+      <h1>Best of the Week</h1>
+      <p>Help us find Asunción's best spots.</p>
+      <p>We ask a question, you see a place.<br><b style="color:var(--yes)">Swipe right</b> = yes · <b style="color:var(--no)">left</b> = no.<br>Never been? Tap <b>Skip</b>.</p>
+      <button class="btn" onclick="start()">Start swiping</button>
+      <button class="btn ghost" onclick="showResults()">See this week's ranking</button>
+    </div>
+    <div class="miss"><b>¿Qué te falta en Asunción?</b><span>What are you missing in Asunción?</span><div class="mrow"><input id="m1" maxlength="200" placeholder="pagode, brunch barato, karaoke..."><button onclick="sendMissing('m1')">Enviar</button></div></div>
+  </section>
+
+  <section class="screen" id="s-swipe">
+    <div class="q"><h2 id="qtext"></h2><small id="qsub"></small></div>
+    <div class="stack" id="stack"></div>
+    <div class="actions">
+      <button class="act n" onclick="decide('no')" aria-label="No">✕</button>
+      <button class="act s" onclick="decide('skip')">Never been</button>
+      <button class="act y" onclick="decide('yes')" aria-label="Yes">✓</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-ask">
+    <div class="deco" style="margin:auto 0">
+      <h2 style="color:var(--gold);font-size:26px;line-height:1.2">What are you looking for in Asunción that you can't find?</h2>
+      <p style="color:var(--muted);font-size:14px;margin-top:8px">Anything: a vibe, a food, a drink, a type of night out.</p>
+      <textarea id="ask" maxlength="200" placeholder="e.g. cheap fernet, pagode night, good brunch..."></textarea>
+      <div class="chips" id="chips"></div>
+      <button class="btn" onclick="sendAsk()">Send</button>
+      <button class="btn ghost" onclick="showResults()">Skip</button>
+    </div>
+  </section>
+
+  <section class="screen res" id="s-res">
+    <h2>Venue of the Week</h2>
+    <div class="sub" id="wk"></div>
+    <div id="rank"></div>
+    <button class="btn" onclick="start()">Keep swiping</button>
+    <div class="miss"><b>¿Qué te falta en Asunción?</b><span>What are you missing in Asunción?</span><div class="mrow"><input id="m2" maxlength="200" placeholder="pagode, brunch barato, karaoke..."><button onclick="sendMissing('m2')">Enviar</button></div></div>
+    <p class="note">Searches and votes are anonymous and help us rank the city's best places.</p>
+  </section>
+</div>
+
+<script>
+const SB_URL = "https://eyjpjkpeyrlfhxsabckk.supabase.co";
+const SB_KEY = "sb_publishable_oFQUZJmHCA5VdV2WI6CLLw_tyv_Psc9";
+const VENUES = [{"name": "Corner Sports Bar", "type": "sports", "tags": ["football", "beer", "chopp", "burgers", "wings", "2x1", "groups", "parrilla"], "hood": "", "rating": 5.0, "reviews": 10, "category": "Bar", "highlight": "Staff described as very friendly and attentive in most reviews", "promo": "Match-day deals, all tied to specific dates: Libertadores final Sat Nov 28 (3 whiskolas ₲69,900; 3 Pilsen chopps 500 ml ₲49,900…", "menu": "Tabla titular (mini burgers, wings, BBQ ribs, fries or fried mandioca, onion rings); alitas; boneless; Tabla México 86…", "deep": true}, {"name": "Recoleto La Picotería", "type": "bar", "tags": ["cumbia", "late night", "picada", "cocktails", "caipirinha", "2x1", "after office"], "hood": "", "rating": 4.2, "reviews": 104, "category": "Bar / restaurant / late night", "highlight": "Called the best caipirinha in town, a favorite for after-parties", "promo": "Open until 03:00 Friday and 04:00 Saturday", "menu": "Caipirinhas, picadas and snacks to share", "deep": true}, {"name": "Brasa Restobar", "type": "restaurant", "tags": ["steak", "parrilla", "asado", "lunch", "chorizo", "beer"], "hood": "Villa Morra", "rating": 3.5, "reviews": 6, "category": "Grill (Paraguayan + Brazilian)", "highlight": "Paraguayan and Brazilian grill on O'Higgins", "promo": "Breakfast and lunch Tue-Sun 08:00-15:00, plus dinner", "menu": "Chorizo Brasa with mozzarella and chimichurri, asadito de lomito con panceta, chorizo relleno de mandioca", "deep": true}, {"name": "Pira Sushi", "type": "sushi", "tags": ["sushi", "sushi libre", "all you can eat", "date night", "patio", "ceviche", "omakase"], "hood": "", "rating": 4.5, "reviews": 604, "category": "Japanese restaurant", "highlight": "All-you-can-eat sushi is the big draw and people say they leave stuffed", "promo": "Tuesday sushi libre (all-you-can-eat): Standard ₲120,000 / Premium ₲160,000; Menú Ejecutivo lunch, delivery only, Mon-Fri 10:30-14:00…", "menu": "Rolls, all-you-can-eat sushi, executive lunch combos, omakase tasting menu. Google Maps highlights: ramen…", "deep": false}, {"name": "D´Alepo Cocina", "type": "restaurant", "tags": ["arab food", "steak", "patio", "empanadas", "lunch"], "hood": "", "rating": 4.6, "reviews": 306, "category": "Restaurant / bar (Arab + Paraguayan)", "highlight": "Ribeye cooked perfectly, fresh ingredients", "promo": "", "menu": "Kibbeh, hummus, ribeye, cocido, empanadas", "deep": false}, {"name": "Arsenal Cué", "type": "bar", "tags": ["fernet", "2x1", "dj", "beer", "groups", "downtown", "coffee party"], "hood": "Centro", "rating": 4.2, "reviews": 3675, "category": "Bar", "highlight": "Popular downtown spot that works best with a group", "promo": "Wed: Late Night with Icy B, 2x1 Fernet Branca until 23:00. Sun: Domingüero Coffee Party with Café Consulado, free entry (from your events list)", "menu": "Fernet, beer buckets", "deep": false}, {"name": "Malandras Grill", "type": "restaurant", "tags": ["steak", "parrilla", "wine", "date night", "bar"], "hood": "", "rating": 4.4, "reviews": 147, "category": "Steak house", "highlight": "Steaks (picanha, ribeye) praised as top quality", "promo": "Duelo de Malandras: 3 Catena Zapata Malbecs + grill menu, ₲350,000 (Nov 19, from your events list)", "menu": "Picanha, ribeye, chorizo, empanadas, surubí", "deep": false}, {"name": "Mamba Carmelitas", "type": "bar", "tags": ["cocktails", "ladies night", "open bar", "chill"], "hood": "Carmelitas / Villa Morra", "rating": 4.1, "reviews": 130, "category": "Bar", "highlight": "Relaxed place for drinks and conversation at night", "promo": "Fri: Only Girls tragos corridos 18-21 (from your events list)", "menu": "", "deep": false}, {"name": "Soles Go Tower", "type": "rooftop", "tags": ["rooftop", "2x1", "dj", "football", "wine", "brunch", "free parking"], "hood": "", "rating": 4.6, "reviews": 40, "category": "Rooftop bar / restaurant", "highlight": "Terrace and music are the big draw", "promo": "2x1 drinks Mon-Sat; Fri Rock Nacional night (free); Sat Soles Night DJ (free); football screenings; wine pairing dinners ₲350,000…", "menu": "", "deep": false}, {"name": "La Tabernita", "type": "live", "tags": ["live music", "pizza", "chopp", "concerts"], "hood": "", "rating": 4.4, "reviews": 190, "category": "Restaurant / bar / pizza", "highlight": "Good atmosphere and music", "promo": "Saturday concerts, entry includes a courtesy chopp until 22:00 (from your events list)", "menu": "Pizza, chopp", "deep": false}, {"name": "Absoluto Rock Bar", "type": "live", "tags": ["rock", "metal", "live music", "beer", "cheap"], "hood": "Centro", "rating": 4.4, "reviews": 771, "category": "Bar / live music venue", "highlight": "Rock and metal bar with frequent live local bands", "promo": "Carcass concert Nov 30 (from your events list)", "menu": "Beer", "deep": false}, {"name": "El Paredón Club de Comedia", "type": "comedy", "tags": ["comedy", "stand-up", "shows"], "hood": "", "rating": 4.6, "reviews": 48, "category": "Comedy club", "highlight": "Welcoming crowd that feels like friends", "promo": "@latribu.stream Unipersonal Dec 4-5 (from your events list)", "menu": "", "deep": false}, {"name": "Titanium Arena", "type": "live", "tags": ["live music", "cumbia", "rock", "football", "groups"], "hood": "Lambaré", "rating": 4.7, "reviews": 288, "category": "Sports bar / live music", "highlight": "Good place to go with friends", "promo": "Live nights: HDP rock tribute, Noche de Cumbia, Ondarapai, Fer Perez (from your events list)", "menu": "", "deep": false}, {"name": "Sacramento Brewing Co.", "type": "brewery", "tags": ["craft beer", "pool", "pizza", "live music"], "hood": "Villa Morra", "rating": 4.4, "reviews": 3375, "category": "Brewpub", "highlight": "House craft beers praised, porter and Moquetero mentioned", "promo": "Paiko rock show Dec 8, presale ₲70,000 (from your events list)", "menu": "Craft beer, pizza, meat platter, gin & tonic", "deep": false}, {"name": "Café Consulado", "type": "cafe", "tags": ["coffee", "breakfast", "vegan", "work-friendly", "brunch"], "hood": "", "rating": 4.5, "reviews": 1900, "category": "Café", "highlight": "Coffee and cappuccino at European standard", "promo": "Domingüero Coffee Party with Arsenal Cué, Sundays from 16:00 (from your events list)", "menu": "Coffee, muffins, bagels, vegan sandwiches", "deep": false}, {"name": "Koggi Bar", "type": "bar", "tags": ["korean food", "fernet", "2x1", "cocktails", "cheap", "street food"], "hood": "Las Mercedes", "rating": 4.6, "reviews": 1180, "category": "Bar / Korean-style street food", "highlight": "Koggi wrap and bowl are the favorites", "promo": "2x1 cocktails (mentioned in reviews, check IG)", "menu": "Koggi wrap, Koggi bowl, bibimbap, burgers, cocktails, fernet", "deep": false}, {"name": "La Vermutería", "type": "bar", "tags": ["vermouth", "cocktails", "live music", "vintage", "date night", "paraguayan food"], "hood": "", "rating": 4.5, "reviews": 671, "category": "Bar", "highlight": "Often called the best atmosphere and decor in Asunción", "promo": "One review says a promo on the board wasn't honored", "menu": "Vermouth, cocktails, Paraguayan food", "deep": false}, {"name": "Dorsia Cocktail Bar", "type": "cocktail", "tags": ["cocktails", "speakeasy", "date night", "patio"], "hood": "", "rating": 4.7, "reviews": 202, "category": "Cocktail bar (hidden)", "highlight": "Hidden entrance through a store, no sign", "promo": "", "menu": "Signature cocktails, croquetas, empanadas, tacos", "deep": false}, {"name": "Negroni Downtown Skybar", "type": "rooftop", "tags": ["rooftop", "sunset", "cocktails", "sushi", "view"], "hood": "", "rating": 4.4, "reviews": 3940, "category": "Rooftop cocktail bar / restaurant", "highlight": "View from the 15th floor, great at sunset", "promo": "", "menu": "Negroni, sushi, burgers, pizza", "deep": false}, {"name": "La Tarantella Lounge Bar", "type": "live", "tags": ["live music", "jam session", "pizza", "rooftop"], "hood": "Villa Morra", "rating": 4.5, "reviews": 434, "category": "Bar / pizza / live music", "highlight": "A place that takes music seriously", "promo": "Monday jam session", "menu": "Pizza, drinks", "deep": false}, {"name": "TAJ Bar", "type": "club", "tags": ["sushi", "50% off sushi", "cocktails", "dance", "club"], "hood": "", "rating": 4.6, "reviews": 1173, "category": "Cocktail bar / sushi / club", "highlight": "Frequent 50% off sushi, Monday mentioned", "promo": "50% off sushi (Mondays per reviews, check IG)", "menu": "Sushi, cocktails", "deep": false}, {"name": "Mosconi Pool Bar", "type": "sports", "tags": ["pool", "chopp", "lomito", "groups", "late night"], "hood": "", "rating": 4.5, "reviews": 1157, "category": "Sports / pool bar", "highlight": "Best pool hall in Paraguay per reviewers", "promo": "", "menu": "Chopp, lomito árabe", "deep": false}, {"name": "La Cabra Sport Bar", "type": "sports", "tags": ["football", "beer", "big screens", "groups"], "hood": "", "rating": 3.5, "reviews": 296, "category": "Sports bar", "highlight": "Great atmosphere for big matches", "promo": "", "menu": "Beer, burgers", "deep": false}, {"name": "The Chopería Port", "type": "bar", "tags": ["karaoke", "pool", "chopp", "big portions", "downtown"], "hood": "", "rating": 4.1, "reviews": 406, "category": "Bar (karaoke + pool)", "highlight": "The classic karaoke bar of Asunción", "promo": "", "menu": "Chopp, karaoke, pool", "deep": false}, {"name": "Tierra Colorada Gastro", "type": "fine", "tags": ["fine dining", "paraguayan food", "date night", "asado"], "hood": "", "rating": 4.7, "reviews": 2326, "category": "Fine dining (Paraguayan)", "highlight": "Signature asado a la olla is the must-order", "promo": "", "menu": "Asado a la olla, lomito, trout, profiteroles", "deep": false}, {"name": "Josephine De Talleyrand", "type": "fine", "tags": ["fine dining", "date night", "special occasion", "seafood"], "hood": "", "rating": 4.8, "reviews": 527, "category": "Fine dining", "highlight": "One of the best fine dining spots in the city", "promo": "", "menu": "Seared tuna, salmon, pork tomahawk", "deep": false}, {"name": "ÓGA", "type": "fine", "tags": ["paraguayan food", "mate cocktail", "date night", "cats", "cozy"], "hood": "", "rating": 4.8, "reviews": 312, "category": "Restaurant (modern Paraguayan)", "highlight": "Paraguayan classics with a modern twist", "promo": "", "menu": "Mate cocktail, surubí, bondiola, arroz kesu, churros with yerba caramel", "deep": false}, {"name": "Zulu Rooftop", "type": "rooftop", "tags": ["rooftop", "view", "cocktails", "steak"], "hood": "", "rating": 4.3, "reviews": 1603, "category": "Rooftop restaurant / bar", "highlight": "Great city views", "promo": "", "menu": "Cocktails, steaks", "deep": false}, {"name": "Fabric Sushi", "type": "sushi", "tags": ["sushi", "cocktails", "date night"], "hood": "", "rating": 4.9, "reviews": 2232, "category": "Sushi", "highlight": "Often called the best sushi in town", "promo": "", "menu": "Sushi, salmon-mango rolls, ceviche", "deep": false}, {"name": "Unaghi Sushi Bar", "type": "sushi", "tags": ["sushi", "sushi libre", "all you can eat", "date night", "vegan"], "hood": "", "rating": 4.4, "reviews": 152, "category": "Sushi", "highlight": "Unlimited sushi option", "promo": "", "menu": "Sushi libre, Toshi roll, wine", "deep": false}, {"name": "Casa Luma", "type": "sushi", "tags": ["sushi", "steak", "date night", "reservation"], "hood": "", "rating": 4.8, "reviews": 245, "category": "Sushi + international", "highlight": "Sushi ranked top 3 in the city by reviewers", "promo": "", "menu": "Sushi, sashimi, steak", "deep": false}, {"name": "El Café de Acá - Villa Morra", "type": "cafe", "tags": ["coffee", "breakfast", "terere", "brunch", "patio"], "hood": "Villa Morra", "rating": 4.5, "reviews": 6826, "category": "Café / breakfast", "highlight": "Rustic, cozy space and patio", "promo": "", "menu": "Coffee, tereré, mbeju, croissant benedict", "deep": false}, {"name": "La Galette Jara", "type": "cafe", "tags": ["coffee", "crepes", "brunch", "work-friendly", "gluten free"], "hood": "Jara", "rating": 4.7, "reviews": 1225, "category": "Café (French)", "highlight": "Feels like a corner of France", "promo": "", "menu": "Galettes, crepes, salads, sandwiches", "deep": false}, {"name": "BLISS Café", "type": "cafe", "tags": ["healthy", "gluten free", "vegan", "coffee", "brunch"], "hood": "", "rating": 4.8, "reviews": 189, "category": "Healthy café", "highlight": "Healthy menu, everything recommended", "promo": "", "menu": "Cassava wrap, hummus bowl, chai latte, cheesecake", "deep": false}, {"name": "Morgan Warehouse", "type": "club", "tags": ["dance", "latin urban", "club", "late night"], "hood": "", "rating": 4.4, "reviews": 674, "category": "Nightclub", "highlight": "Latin urban music, great atmosphere", "promo": "", "menu": "", "deep": false}, {"name": "Club Condesa", "type": "club", "tags": ["dance", "electronic", "club", "cheap drinks", "late night"], "hood": "", "rating": 4.6, "reviews": 222, "category": "Nightclub / bar", "highlight": "Diverse, cool crowd", "promo": "", "menu": "", "deep": false}, {"name": "Palo Santo Brewing Company", "type": "brewery", "tags": ["craft beer", "burgers", "rock music", "pitchers"], "hood": "", "rating": 4.5, "reviews": 2517, "category": "Brewpub", "highlight": "Tasty craft beers, decent variety", "promo": "", "menu": "Craft beer pitchers, burgers, pizza", "deep": false}];
+
+const ATTR = {
+  food:    {q:"Good food?",            e:"", sub:"Would you go back for the food?", types:["restaurant","fine","sushi","cafe","brewery","sports","bar","rooftop"]},
+  prices:  {q:"Good prices?",          e:"", sub:"Worth what you pay?",             types:["restaurant","sushi","cafe","brewery","sports","bar","rooftop","live","club","cocktail","comedy","fine"]},
+  drinks:  {q:"Good drinks?",          e:"", sub:"Cocktails, beer, fernet...",      types:["bar","cocktail","rooftop","brewery","club","sports","live"]},
+  date:    {q:"Good for a date?",      e:"", sub:"Would you take a date here?",     types:["cocktail","fine","sushi","rooftop","restaurant","cafe"]},
+  vibe:    {q:"Good vibe & music?",    e:"", sub:"Atmosphere, music, people",       types:["bar","live","club","rooftop","brewery","comedy","cocktail"]},
+  football:{q:"Good to watch football?",e:"", sub:"Screens, atmosphere, beer",       types:["sports"], tag:"football"}
+};
+const LABEL = {sports:"Sports bar",sushi:"Sushi",restaurant:"Restaurant",bar:"Bar",cocktail:"Cocktail bar",rooftop:"Rooftop",live:"Live music",comedy:"Comedy club",brewery:"Brewery",cafe:"Café",club:"Nightclub",fine:"Fine dining"};
+const PER_ROUND = 5, ROUNDS = 4;
+
+function store(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null}}
+let DEVICE = store("cb_device"); if(!DEVICE){DEVICE = "d_"+Math.random().toString(36).slice(2)+Date.now().toString(36); store("cb_device",DEVICE);}
+function isoWeek(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));const w=Math.ceil(((t-y)/864e5+1)/7);return t.getUTCFullYear()+"-W"+String(w).padStart(2,"0");}
+const WEEK = isoWeek();
+let done = {}; try{done = JSON.parse(store("cb_done_"+WEEK)||"{}")}catch(e){done={}}
+function saveDone(){store("cb_done_"+WEEK, JSON.stringify(done))}
+
+async function post(table,row){
+  try{ await fetch(SB_URL+"/rest/v1/"+table,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)}); }catch(e){}
+}
+
+let queue=[], idx=0, roundAttr=[], votesThisSession=0;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function eligible(attr){const A=ATTR[attr];return VENUES.filter(v=>(A.types.includes(v.type)||(A.tag&&v.tags.includes(A.tag)))&&!done[attr+"|"+v.name])}
+
+function buildQueue(){
+  queue=[]; const attrs=shuffle(Object.keys(ATTR)).filter(a=>eligible(a).length>0).slice(0,ROUNDS);
+  attrs.forEach(a=>{
+    // deep-dive venues get a better chance to appear
+    const pool=shuffle(eligible(a)).sort((x,y)=>(y.deep?1:0)-(x.deep?1:0)+ (Math.random()-.5));
+    pool.slice(0,PER_ROUND).forEach(v=>queue.push({attr:a,v}));
+  });
+  idx=0;
+}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id))}
+function start(){buildQueue(); if(!queue.length){showResults();return} show("s-swipe"); render();}
+
+function render(){
+  const st=document.getElementById("stack"); st.innerHTML="";
+  if(idx>=queue.length){ show("s-ask"); renderChips(); return; }
+  const {attr,v}=queue[idx], A=ATTR[attr];
+  document.getElementById("qtext").textContent=A.q;
+  document.getElementById("qsub").textContent=A.sub;
+  document.getElementById("count").textContent=(idx+1)+" / "+queue.length;
+  const c=document.createElement("div"); c.className="card deco";
+  const meta=[LABEL[v.type], v.hood, v.rating?("★ "+v.rating):""].filter(Boolean).join(" · ");
+  c.innerHTML=`<div class="stamp y">YES</div><div class="stamp n">NOPE</div>
+    <div class="mono">${v.name.replace(/^(The|La|El|Club)\s+/i,"").charAt(0)}</div><h3></h3><div class="meta"></div><div class="hl"></div>`;
+  c.querySelector("h3").textContent=v.name; c.querySelector(".meta").textContent=meta;
+  c.querySelector(".hl").textContent=v.highlight||"";
+  st.appendChild(c); drag(c);
+}
+
+function decide(d, card){
+  const {attr,v}=queue[idx]||{}; if(!v) return;
+  card = card || document.querySelector("#stack .card");
+  if(card){ card.style.transform = d==="yes"?"translateX(130%) rotate(18deg)":d==="no"?"translateX(-130%) rotate(-18deg)":"translateY(-120%)"; card.style.opacity="0"; }
+  done[attr+"|"+v.name]=1; saveDone();
+  if(d!=="skip"){ votesThisSession++; post("votes",{item_type:"venue",item_name:v.name,category:attr,vote:d,week:WEEK,device_id:DEVICE}); }
+  idx++; setTimeout(render,230);
+}
+
+function drag(c){
+  let x0=0,dx=0,on=false; const y=c.querySelector(".stamp.y"), n=c.querySelector(".stamp.n");
+  c.addEventListener("pointerdown",e=>{on=true;x0=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition="none"});
+  c.addEventListener("pointermove",e=>{if(!on)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;y.style.opacity=Math.max(0,dx/90);n.style.opacity=Math.max(0,-dx/90)});
+  const end=()=>{if(!on)return;on=false;c.style.transition="";if(dx>90)decide("yes",c);else if(dx<-90)decide("no",c);else{c.style.transform="";y.style.opacity=0;n.style.opacity=0}dx=0};
+  c.addEventListener("pointerup",end); c.addEventListener("pointercancel",end);
+}
+
+const IDEAS=["Cheap fernet","Pagode night","Good brunch","Karaoke","Rooftop with a view","Live music","Vegan food","Happy hour","Place to work","Dance club"];
+function renderChips(){const box=document.getElementById("chips");box.innerHTML="";shuffle(IDEAS.slice()).slice(0,6).forEach(t=>{const b=document.createElement("button");b.className="chip";b.textContent=t;b.onclick=()=>{const a=document.getElementById("ask");a.value=a.value?(a.value+", "+t):t};box.appendChild(b)})}
+function sendMissing(id){const el=document.getElementById(id);const v=el.value.trim();if(!v)return;post("searches",{text:v.slice(0,200),matched_tags:[],results_count:0,source:"missing_box",device_id:DEVICE});el.value="";const d=document.createElement("div");d.className="toast";d.textContent="¡Gracias! Lo tenemos en cuenta.";document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+function sendAsk(){const t=document.getElementById("ask").value.trim(); if(t) post("searches",{text:t.slice(0,200),matched_tags:[],results_count:0,source:"post_vote_question",device_id:DEVICE}); document.getElementById("ask").value=""; showResults();}
+
+async function showResults(){
+  show("s-res"); document.getElementById("count").textContent="";
+  document.getElementById("wk").textContent="Week "+WEEK.split("-W")[1]+" · voted by the community";
+  const box=document.getElementById("rank"); box.innerHTML='<p class="note">Loading...</p>';
+  let data=[];
+  try{const r=await fetch(SB_URL+"/rest/v1/weekly_rankings?select=*&week=eq."+WEEK,{headers:{apikey:SB_KEY}}); if(r.ok) data=await r.json();}catch(e){}
+  box.innerHTML="";
+  let any=false;
+  Object.keys(ATTR).forEach(a=>{
+    const rows=data.filter(d=>d.category===a&&d.total_votes>0).map(d=>({...d,score:(d.yes_votes+1)/(d.total_votes+2)})).sort((x,y)=>y.score-x.score||y.total_votes-x.total_votes);
+    if(!rows.length) return; any=true; const top=rows[0];
+    const el=document.createElement("div"); el.className="row";
+    el.innerHTML=`<div class="e">${ATTR[a].e}</div><div class="t"><b></b><span></span></div><div class="p"></div>`;
+    el.querySelector("b").textContent=ATTR[a].q.replace("?","");
+    el.querySelector("span").textContent=top.item_name;
+    el.querySelector(".p").textContent=Math.round(100*top.yes_votes/top.total_votes)+"% sí";
+    box.appendChild(el);
+  });
+  if(!any) box.innerHTML='<div class="deco" style="text-align:center"><p>Voting just opened.<br>Results are revealed Friday!</p></div>';
+}
+</script>
+</body>
+</html>

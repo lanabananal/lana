@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//City Banana//Asuncion//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Asunción Times Culture Night: Wine Night
+X-WR-TIMEZONE:America/Asuncion
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:e-asuncio-n-times-culture-night-wine-night-01-12-2026-19-00@citybanana
+DTSTAMP:20261201T023029Z
+DTSTART:20261201T220000Z
+DTEND:20261202T000000Z
+SUMMARY:Asunción Times Culture Night: Wine Night
+LOCATION:D'Alepo Cocina\, Senador Long 1255\, Villa Morra
+DESCRIPTION:Wine cocktail workshop + tasting + appetisers\, in English. No booking\, just turn up.\nBy The Asunción Times\ntheconnectup.com/citybanana
+URL:https://asunciontimes.com/events/culture-night-save-the-date/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Asunción Times Culture Night: Wine Night
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

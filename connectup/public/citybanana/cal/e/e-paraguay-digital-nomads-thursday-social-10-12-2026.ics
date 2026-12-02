@@ -3,22 +3,22 @@ VERSION:2.0
 PRODID:-//City Banana//Asuncion//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Digital Nomads & Expats Social #127
+X-WR-CALNAME:Paraguay Digital Nomads Thursday social
 X-WR-TIMEZONE:America/Asuncion
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:e-digital-nomads-expats-social-127-03-12-2026-19-30@citybanana
-DTSTAMP:20261116T220115Z
-DTSTART:20261203T223000Z
-DTEND:20261204T003000Z
-SUMMARY:Digital Nomads & Expats Social #127
-LOCATION:Pira Sushi
+UID:e-paraguay-digital-nomads-thursday-social-10-12-2026@citybanana
+DTSTAMP:20261201T023029Z
+DTSTART:20261210T150000Z
+DTEND:20261210T170000Z
+SUMMARY:Paraguay Digital Nomads Thursday social
+LOCATION:Venue to be announced
 DESCRIPTION:Whether you are here in Paraguay for a month or three\, or just forgot to ever leave\, Thursday night is when the digital nomad and expat community takes over a bar in Asunción\, from 19:30 until late\, somewhere different every week. Nomads and expats are the same crowd here\, just on different timelines. A large share of the expats in Asunción arrived as digital nomads and decided to stay\, which is w\nBy PY Nomads+Expats\ntheconnectup.com/citybanana
-URL:https://asunciontimes.com/events/digital-nomads-and-expats-social-meetup-127/
+URL:https://asunciontimes.com/events/digital-nomads-and-expats-social-meetup-128/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Digital Nomads & Expats Social #127
+DESCRIPTION:Paraguay Digital Nomads Thursday social
 TRIGGER:-PT3H
 END:VALARM
 END:VEVENT

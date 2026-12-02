@@ -3,26 +3,32 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 Disallow: /connectbanana/
+Disallow: /data/
 
 # AI crawlers — welcome
 User-agent: GPTBot
 Allow: /
 Disallow: /connectbanana/
+Disallow: /data/
 
 User-agent: Claude-Web
 Allow: /
 Disallow: /connectbanana/
+Disallow: /data/
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /connectbanana/
+Disallow: /data/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /connectbanana/
+Disallow: /data/
 
 User-agent: Googlebot
 Allow: /
 Disallow: /connectbanana/
+Disallow: /data/
 
 Sitemap: https://theconnectup.com/sitemap-index.xml

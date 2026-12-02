@@ -110,3 +110,14 @@
   [headers.values]
     Content-Type = "text/calendar; charset=utf-8"
     Cache-Control = "public, max-age=3600"
+
+# City Banana vote page opens inside the app's own panel (iframe, same site only)
+[[headers]]
+  for = "/citybanana/vote/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/citybanana/vote/"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"

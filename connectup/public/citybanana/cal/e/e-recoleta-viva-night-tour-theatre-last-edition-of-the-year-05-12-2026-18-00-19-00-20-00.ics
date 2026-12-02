@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//City Banana//Asuncion//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Recoleta Viva (night tour + theatre)\, last edition of the year
+X-WR-TIMEZONE:America/Asuncion
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:e-recoleta-viva-night-tour-theatre-last-edition-of-the-year-05-12-2026-18-00-19-00-20-00@citybanana
+DTSTAMP:20261201T023029Z
+DTSTART:20261205T210000Z
+DTEND:20261205T230000Z
+SUMMARY:Recoleta Viva (night tour + theatre)\, last edition of the year
+LOCATION:Cementerio de la Recoleta\, Portón 3\, Mcal. López
+DESCRIPTION:Limited spots. Bookings: 0991 670 437.\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Recoleta Viva (night tour + theatre)\, last edition of the year
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
