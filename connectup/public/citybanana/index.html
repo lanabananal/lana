@@ -421,8 +421,9 @@ svg.fig .h{stroke-width:1.1;opacity:.75}
 .tb svg.fig{width:50px;height:50px;color:var(--gold)}.tb small{margin-top:-2px}
 .plate .medal{width:150px;height:150px;color:var(--tx)}.plate .medal svg.fig.big{width:104px;height:104px;stroke-width:2}
 .figs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 6px;margin:6px 0 16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.figs figure{margin:0;flex:0 0 31%;min-width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--tx)}
-.figs svg.fig{width:84px;height:84px;stroke-width:2}
+.figs figure{margin:0;flex:0 0 calc(33.333% - 6px);min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--tx)}
+.figs svg.fig{width:84px;height:84px;max-width:100%;stroke-width:2;overflow:visible}
+@media (max-width:420px){.figs svg.fig{width:68px;height:68px}.figs figcaption{font-size:13px;line-height:1.25;text-align:center}}
 .figs figcaption{font:italic 15px var(--fell,'Lora'),Georgia,serif;color:var(--tx2)}
 /* map: framed engraving */
 #mapwrap::after{content:'';position:absolute;inset:8px;border:1px solid rgba(201,165,92,.55);outline:1px solid rgba(201,165,92,.25);outline-offset:4px;pointer-events:none;z-index:999}
@@ -603,8 +604,8 @@ const FIG = {
  beer: '<path d="M30 32H66V80Q48 86 30 80Z"/><path d="M66 42Q82 44 80 58Q78 70 66 70"/><path d="M27 33Q29 22 38 24Q42 15 50 19Q58 13 64 21Q73 21 69 33"/><path d="M30 44H66M30 72H66"/><path d="M36 48v20M42 48v20M48 48v20M54 48v20M60 48v20" class="h"/><circle cx="40" cy="28" r="1.5"/><circle cx="56" cy="26" r="1.5"/>',
  wine: '<path d="M28 86V46Q28 38 34 34V14H42V34Q48 38 48 46V86Z"/><path d="M28 56H48M28 72H48"/><path d="M34 18H42"/><path d="M60 38Q60 62 71 62Q82 62 82 38Z"/><path d="M71 62V82"/><path d="M61 86Q71 81 81 86"/><path d="M61 47H81"/><path d="M31 62l4-4M31 68l9-9M36 70l9-9M42 70l4-4" class="h"/><path d="M64 52l5 6M70 50l6 7M76 50l4 4" class="h"/>',
  coffee: '<path d="M28 48H70V58Q70 76 49 76Q28 76 28 58Z"/><path d="M70 52Q84 52 82 62Q80 70 68 68"/><path d="M16 80Q49 90 82 80Q49 74 16 80Z"/><path d="M40 42Q35 34 41 27Q47 20 43 12M53 42Q48 34 54 27Q60 20 56 12"/><path d="M33 55l6 11M41 54l8 15M51 54l8 15M61 54l5 9" class="h"/>',
- guitar: '<path d="M50 46C38 46 34 54 38 60C29 64 27 78 35 84C43 91 57 91 65 84C73 78 71 64 62 60C66 54 62 46 50 46Z"/><circle cx="50" cy="68" r="6"/><path d="M43 79H57"/><path d="M47 46V14H53V46"/><path d="M45 14V5H55V14"/><path d="M49 14V79M51 14V79" class="h"/><path d="M47 20H53M47 26H53M47 32H53M47 38H53"/><path d="M45 8H41M45 12H41M55 8H59M55 12H59"/><path d="M38 70l4 6M60 70l-4 6M41 82l3 3M59 82l-3 3" class="h"/>',
- gramophone: '<path d="M46 58Q58 36 72 16Q88 20 90 36Q72 46 50 62"/><path d="M72 16Q76 30 90 36" class="h"/><path d="M62 30Q70 34 78 28" class="h"/><path d="M16 66H58V86H16Z"/><path d="M18 64Q37 58 56 64"/><path d="M48 60 40 64"/><path d="M16 74H8V68"/><path d="M22 70v12M28 70v12M34 70v12M40 70v12M46 70v12M52 70v12" class="h"/>',
+ guitar: '<path d="M50 44C40 44 33 49 33 56C33 61 37 63 37 66C28 69 25 76 25 81C25 89 36 94 50 94C64 94 75 89 75 81C75 76 72 69 63 66C63 63 67 61 67 56C67 49 60 44 50 44Z"/><path d="M47 18V44M53 18V44"/><path d="M45 18 44 6H56L55 18Z"/><path d="M44 10H40M44 15H40M56 10H60M56 15H60"/><circle cx="50" cy="71" r="7"/><path d="M42 84H58"/><path d="M47 25H53M47 32H53M47 39H53"/><path d="M48.6 18V84M51.4 18V84" class="h"/><path d="M31 80l4 7M69 80l-4 7M36 52l3 5M64 52l-3 5" class="h"/>',
+ gramophone: '<path d="M16 72H62V90H16Z"/><ellipse cx="39" cy="69" rx="21" ry="3.5"/><path d="M39 69V65"/><path d="M58 70V58Q58 54 54 56L44 64"/><path d="M58 58 66 30M62 62 90 46"/><path d="M66 30Q90 22 90 46"/><path d="M66 30Q74 44 90 46" class="h"/><path d="M16 80H9V74"/><path d="M22 76v10M28 76v10M34 76v10M40 76v10M46 76v10M52 76v10M58 76v10" class="h"/><path d="M72 34 84 42" class="h"/>',
  dining: '<path d="M22 68Q22 38 50 36Q78 38 78 68Z"/><circle cx="50" cy="31" r="3.5"/><path d="M12 72H88Q86 79 50 79Q14 79 12 72Z"/><path d="M30 62Q30 48 41 42" class="h"/><path d="M35 64Q35 54 43 48" class="h"/><path d="M8 50V60M5 50V56Q5 60 8 60Q11 60 11 56V50M92 48V62Q96 58 96 52Q96 48 92 48Z"/>'
 };
 const fig = (k, cls = '') => `<svg class="fig ${cls}" viewBox="0 0 100 100" aria-hidden="true">${FIG[k]}</svg>`;

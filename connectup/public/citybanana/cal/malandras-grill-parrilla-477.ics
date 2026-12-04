@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//City Banana//Asuncion//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:City Banana · Malandras Grill parrilla
+X-WR-TIMEZONE:America/Asuncion
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:e-duelo-de-malandras-3-malbec-catena-zapata-grill-menu-19-11-2026-20-30@citybanana
+DTSTAMP:20261204T150035Z
+DTSTART:20261119T233000Z
+DTEND:20261120T013000Z
+SUMMARY:Duelo de Malandras (3 Malbec Catena Zapata + grill menu)
+LOCATION:Malandras Grill
+DESCRIPTION:3-step grill menu paired with 3 Malbec labels. Per person. (Posted by @foodies_py.).\ntheconnectup.com/citybanana
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Duelo de Malandras (3 Malbec Catena Zapata + grill menu)
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
