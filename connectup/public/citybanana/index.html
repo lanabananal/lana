@@ -514,6 +514,13 @@ svg.fig .h{stroke-width:1.1;opacity:.75}
 .vpanel .vbar{flex:none;display:flex;align-items:center;justify-content:center;height:calc(52px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);border-bottom:1px solid rgba(201,165,92,.45);font:600 15px var(--ttl);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .vpanel .cbx{top:calc(4px + env(safe-area-inset-top));right:6px;color:var(--gold)}
 .vpanel iframe{flex:1;width:100%;border:0;background:#2C2440}
+/* public holiday: one line, not a card */
+.holi{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 14px;padding:9px 12px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font:600 13px/1.35 var(--ttl);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);text-align:center}
+.holi svg{width:20px;height:20px;color:var(--gold);flex:none}
+/* event photo from the listing, framed like a catalogue plate */
+.evimg{margin:22px auto 16px;max-width:520px;padding:6px;border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;background:#F3E8CC}
+.evimg{max-width:min(520px,80%)}
+.evimg img{display:block;width:100%;height:auto;max-height:190px;object-fit:cover;filter:sepia(.18) saturate(.9)}
 @media (min-width:760px){.veil.cbv{align-items:center}.vpanel{width:440px;height:min(820px,calc(100vh - 48px));border:1.5px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.5)}.sheet.cbsheet{width:min(460px,calc(100vw - 32px))}}
 </style>
 </head>
@@ -567,6 +574,24 @@ const T = {
   signedIn:n=>`Sesión iniciada como ${n}`,acct:'Lo que guardás te sigue en todos tus dispositivos.',local:'Guardado en este dispositivo',localHint:'Abrí City Banana desde su enlace para tener tu lista en todos tus dispositivos.',
   bell:n=>n?`Para vos, ${n} nuevos`:'Para vos',
   joke:{feed:'Ese es todo el racimo de hoy.',rest:'¿Hambre? Banana split opcional.',bars:'Volvete banana. Con moderación.',cafes:'No te resbales camino al café.',map:'Pelá la ciudad, un pin a la vez.',places:'Volvete banana. Con moderación.',night:'Bailá como si nadie te pelara.'}}};
+// strings added Dec 2026: venue TBC, holidays, empty searches, menu, categories, place page rows
+Object.assign(T.en, { venueTbc: 'Venue TBC', tonightTbc: 'Tonight (venue TBC)', todayTbc: 'Today (venue TBC)', holiday: 'Public holiday',
+  noMatchEv: q => `No events match “${q}”`, noMatchPl: q => `No places match “${q}”`, clearSearch: 'Clear search', menu: 'Menu', close: 'Close', back: 'Back',
+  vote: 'Vote: Best of the Week', voteT: 'Best of the Week', missQ: 'What are you missing in Asunción?', missSub: 'Tell Queen Banana what the city lacks.', missPh: 'pagode, cheap brunch, karaoke…', missSend: 'Send', thanks: 'Thank you!',
+  address: 'Address', hours: 'Hours', phone: 'Phone', priceLvl: 'Price level', perPerson: 'per person', multiDay: (a, b) => `Day ${a} of ${b}`,
+  cats: {}, drinkK: { Cocktails: 'Cocktails', Wine: 'Wine', Beer: 'Beer' }, dealL: { '2x1': ['2x1', 'DEAL'], ladies: ['LADIES', 'NIGHT'], happy: ['HAPPY', 'HOUR'], off: [null, 'OFF'], libre: ['NO', 'LIMIT'], promo: ['PROMO', 'DEAL'] },
+  form: { name: 'Name', addr: 'Address / Google Maps link', from: 'Your name', email: 'Your email', cats: ['Restaurant', 'Bar', 'Café', 'Nightclub'], typePh: 'Cocktail bar, pizzeria, specialty coffee…', dealsPh: '2x1 Thursdays, happy hour 6–8 PM…' } });
+Object.assign(T.es, { venueTbc: 'Lugar a confirmar', tonightTbc: 'Esta noche (lugar a confirmar)', todayTbc: 'Hoy (lugar a confirmar)', holiday: 'Feriado',
+  noMatchEv: q => `Ningún evento coincide con “${q}”`, noMatchPl: q => `Ningún lugar coincide con “${q}”`, clearSearch: 'Borrar búsqueda', menu: 'Menú', close: 'Cerrar', back: 'Volver',
+  vote: 'Votá: lo mejor de la semana', voteT: 'Lo mejor de la semana', missQ: '¿Qué te falta en Asunción?', missSub: 'Contale a la Reina Banana qué le falta a la ciudad.', missPh: 'pagode, brunch barato, karaoke…', missSend: 'Enviar', thanks: '¡Gracias!',
+  address: 'Dirección', hours: 'Horario', phone: 'Teléfono', priceLvl: 'Nivel de precio', perPerson: 'por persona', multiDay: (a, b) => `Día ${a} de ${b}`,
+  cats: { Workshop: 'Taller', Exhibition: 'Exposición', Concert: 'Concierto', Festival: 'Festival', Party: 'Fiesta', Theater: 'Teatro', Theatre: 'Teatro', Cultural: 'Cultura', Culture: 'Cultura',
+    'Food & drink': 'Comida y bebida', Comedy: 'Comedia', 'Live music': 'Música en vivo', Market: 'Feria', Family: 'Familia', Holiday: 'Feriado', Community: 'Comunidad', Networking: 'Networking', Sport: 'Deporte', Sports: 'Deporte' },
+  drinkK: { Cocktails: 'Cócteles', Wine: 'Vino', Beer: 'Cerveza' }, dealL: { '2x1': ['2x1', 'PROMO'], ladies: ['NOCHE', 'CHICAS'], happy: ['HORA', 'FELIZ'], off: [null, 'DESC.'], libre: ['LIBRE', '∞'], promo: ['PROMO', 'PROMO'] },
+  form: { name: 'Nombre', addr: 'Dirección / enlace de Google Maps', from: 'Tu nombre', email: 'Tu email', cats: ['Restaurante', 'Bar', 'Café', 'Boliche'], typePh: 'Bar de cócteles, pizzería, café de especialidad…', dealsPh: '2x1 los jueves, happy hour 18–20…' } });
+const catName = c => T[lang].cats[c] || c;
+const STATUS_ES = [[/^confirmed$/i, 'Confirmado'], [/^sold out$/i, 'Agotado'], [/^proposed only$/i, 'Solo propuesto'], [/^cancell?ed$/i, 'Cancelado'], [/^postponed$/i, 'Postergado'], [/^new$/i, 'Nuevo'], [/^weekly$/i, 'Semanal'], [/^monthly$/i, 'Mensual'], [/^unconfirmed$/i, 'Sin confirmar']];
+const statusName = s => { s = String(s || '').trim(); if (lang !== 'es') return s; const m = STATUS_ES.find(([re]) => re.test(s)); return m ? m[1] : s; };
 // follows the phone's language until the person picks ES/EN in the masthead switch
 let lang = store('lang') || ((navigator.languages || [navigator.language || 'en']).find(l => /^(es|en)/i.test(l)) || 'en').slice(0, 2).toLowerCase();
 const t = k => T[lang][k];
@@ -598,6 +623,7 @@ const P = {
  chat:'<path d="M4 20l1.3-3.8A8 8 0 1 1 8 18.9z"/><path d="M9 10.5h6M9 13.5h4"/>',
  heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>',
+ flag:'<path d="M5 21V4M5 4.5c2.4-1.2 4.6-1.2 7 0s4.6 1.2 7 0v8.5c-2.4 1.2-4.6 1.2-7 0s-4.6-1.2-7 0"/>',
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>'};
 const FIG = {
  cocktail: '<path d="M20 28H80Q74 52 50 54Q26 52 20 28Z"/><path d="M26 34H74"/><path d="M50 54V84"/><path d="M33 87Q50 80 67 87"/><circle cx="66" cy="22" r="4"/><path d="M66 22 76 10"/><path d="M31 38l5 7M39 38l6 9M48 38l6 10M57 38l5 8M65 38l4 5" class="h"/><path d="M47 60v18M53 60v18" class="h"/>',
@@ -622,12 +648,47 @@ const ic = k => `<svg class="i" viewBox="0 0 24 24">${P[k]}</svg>`;
 const D = window.DATA || { places: [], events: [] };
 /* data hygiene: research notes out, unconfirmed events aside, nightclubs in Nightlife, ~15 clean neighbourhoods */
 const NOTE = /\s*\((?=[^()]*\b(?:caption|captions|reel|posts?|ig bio|instagram only|highlight|seen|from address|per ig|visitor|commenters|check|google|gmaps|research|night \d|story)\b)[^()]*\)/gi;
-const clean = v => typeof v !== 'string' ? v : v.replace(NOTE, '').replace(/\b(?:caption|captions) in (?:the )?(?:post|reel)\.?/gi, '').replace(/\s{2,}/g, ' ').replace(/\s+([.,;])/g, '$1').trim();
-for (const x of [...D.places, ...D.events]) for (const k in x) if (!/^(Evidence|Source|Notes|Instagram|_id|_ticket|_tat)$/.test(k)) x[k] = clean(x[k]);
-// descriptions: drop sentences that are research notes ("Weekly per caption…", "Caption: …")
-for (const e of D.events) e._desc = String(e._desc || '').split(/(?<=[.!?])\s+/).filter(s => !/\b(caption|captions|reel|per ig|ig bio|assumes?|inferred|seen on|posts? seen|to verify|check (?:closer|again))\b/i.test(s)).join(' ').trim();
-for (const e of D.events) e._unconf = /propos|unconfirm|not announced|inferred|tbc|tba|to be confirmed|a confirmar/i.test(e._status || '') || /^(tbc|tba|rotating|registered guests)/i.test(String(e._venue || '').trim());
-const places = D.places, events = D.events.filter(e => !e._unconf), UNCONF = D.events.filter(e => e._unconf), BY = new Map([...places, ...D.events].map(x => [x._id, x]));
+const clean = v => typeof v !== 'string' ? v : v.replace(NOTE, '').replace(/\b(?:caption|captions) in (?:the )?(?:post|reel)\.?/gi, '').replace(/,?\s*\bprice cut off at [^,.;]*\.?\d*/gi, '').replace(/\s{2,}/g, ' ').replace(/\s+([.,;])/g, '$1').trim();
+/* prices: always Paraguayan style, "Gs. 100.000" (dots for thousands). Reads ₲50k, ₲ 50.000, Gs. 50,000, PYG 40,000-60,000, G. 119.000, 50 mil guaraníes */
+const pyNum = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const pyAmt = (num, k) => { const d = String(num); let n;
+  if (/^\d{1,3}([.,]\d{3})+$/.test(d)) n = +d.replace(/[.,]/g, '');          // 50.000 / 50,000 / 1,650,000
+  else n = +d.replace(',', '.');                                               // 50 / 2.5 / 100.0 (a cut-off 100.000)
+  if (k || n < 1000) n *= 1000;                                                // guaraní amounts under 1.000 are always thousands: ₲50k, Gs. 100.0
+  return pyNum(n); };
+const AMT = String.raw`(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?)(?![.,]?\d)(?:\s*(k|mil)\b)?`;   // never eats the space after; safe to run twice
+const MONEY = new RegExp(String.raw`(?:₲|\bGs\.?|\bG\.|\bPYG)\s*${AMT}(?:\s*(?:-|–|to|a|\/)\s*(?:₲|Gs\.?|PYG)?\s*${AMT})?|\b${AMT}\s*(?:gs\b\.?|guaran[ií]es)`, 'gi');
+const pyMoney = v => typeof v !== 'string' || !/₲|\bgs\b|\bg\.\s?\d|pyg|guaran/i.test(v) ? v : v.replace(MONEY, (m, a, ak, b, bk, c, ck) =>
+  c ? 'Gs. ' + pyAmt(c, ck) : 'Gs. ' + pyAmt(a, ak) + (b ? '–' + pyAmt(b, bk || (ak && !bk && +b < 1000 ? ak : '')) : '')).replace(/(\d)x(Gs\.)/g, '$1 × $2');
+const SKIP = /^(Evidence|Source|Notes|Instagram|_id|_ticket|_tat|_img|_uid|_src)$/;
+for (const x of D.places) for (const k in x) { if (!SKIP.test(k)) x[k] = clean(x[k]); if (!/^(_id|_ticket|_tat|_img|Instagram|Evidence)$/.test(k)) x[k] = pyMoney(x[k]); }
+/* public holidays are not events: one banner line on Home and Events instead of a card or a report line */
+const isHoliday = e => /^holiday$|^holiday \//i.test(String(e._genre || '').trim()) || /^holiday$/i.test(String(e._cat || '').trim()) || /^(public holiday|feriado)\b/i.test(e._title || '');
+const HOLI_ES = [[/^public holiday\b:?\s*/i, ''], [/^christmas day$/i, 'Navidad'], [/^new year'?s eve$/i, 'Fin de Año'], [/^new year'?s day$/i, 'Año Nuevo'], [/^christmas eve$/i, 'Nochebuena']];
+const holidayLine = e => { const pub = /^(public holiday|feriado)\b|^holiday$/i.test(e._title + '|' + e._cat) || /^holiday$/i.test(String(e._genre || '').trim()) || /^holiday$/i.test(e._cat || '');
+  let name = String(e._title).replace(/^(public holiday|feriado)\b:?\s*/i, '').trim();
+  if (lang === 'es') for (const [re, s] of HOLI_ES) name = name.replace(re, s);
+  return pub ? (name ? `${t('holiday')}${name[0] === '(' ? ' ' : ' · '}${name}` : t('holiday')) : name; };
+const holidaysOn = key => HOLIDAYS.filter(e => evDay(e) === key).map(holidayLine).filter((v, i, a) => v && a.indexOf(v) === i);
+const holiBar = key => { const h = holidaysOn(key); return h.length ? `<p class="holi" role="note">${ic('flag')}<span>${h.map(esc).join(' · ')}</span></p>` : ''; };
+/* events: cleaned once, then sorted into the lists. Runs again when the daily Asunción Times import arrives */
+const noVenueTxt = v => !String(v || '').trim() || /^(venue )?(to be (confirmed|announced)|tb[ac]|tba|a confirmar|por confirmar|lugar a confirmar)\b/i.test(String(v).trim());
+function prepEvent(e) {
+  if (e._prepped) return; e._prepped = 1;
+  for (const k in e) { if (!SKIP.test(k)) e[k] = clean(e[k]); if (!/^(_id|_ticket|_tat|_img|_uid|_src)$/.test(k)) e[k] = pyMoney(e[k]); }
+  // descriptions: drop sentences that are research notes ("Weekly per caption…", "Caption: …")
+  e._desc = String(e._desc || '').split(/(?<=[.!?])\s+/).filter(s => !/\b(caption|captions|reel|per ig|ig bio|assumes?|inferred|seen on|posts? seen|to verify|check (?:closer|again))\b/i.test(s)).join(' ').trim();
+  e._unconf = /propos|unconfirm|not announced|inferred|tbc|tba|to be confirmed|a confirmar/i.test(e._status || '') || /^(tbc|tba|rotating|registered guests)/i.test(String(e._venue || '').trim());
+  if (noVenueTxt(e._venue)) e._venue = '';
+}
+const places = D.places, BY = new Map(places.map(p => [p._id, p]));
+let events = [], UNCONF = [], HOLIDAYS = [], EVAT;
+function sortEvents() {
+  events = []; UNCONF = []; HOLIDAYS = []; EVAT = null;
+  for (const e of D.events) { prepEvent(e); e._p = undefined; e._reg = undefined; BY.set(e._id, e); (isHoliday(e) ? HOLIDAYS : e._unconf ? UNCONF : events).push(e); }
+  for (const e of D.events) { const p = placeFor(e); e._hood = /^(tbc|all)?$/i.test(String(e._hood || '').trim()) ? '' : hoodOf([e._hood, e._venue, e._addr].join(' '), p?._lat ? [p._lat, p._lon] : null) || (p ? p._hood : ''); }
+  events.sort(byTime); UNCONF.sort(byTime);   // every list built from events is earliest-first from here on
+}
 const catKey = p => /night ?club|boliche|discoteca|dance club/i.test(p['Type / style'] + ' ' + p['Live music']) ? 'night' : /restaur/i.test(p.Category) ? 'rest' : /caf/i.test(p.Category) ? 'cafes' : 'bars';
 // live music only when the research confirmed real performances (not "nightlife venue", DJs or background music)
 const liveOK = v => /^(yes\b|live\b)/i.test(String(v || '').trim()) && !/nightlife venue|buena m[uú]sica|background/i.test(v);
@@ -690,16 +751,32 @@ for (const p of places) {
     const v = String(p[k] || ''); if (!DEALRE.test(v)) continue;
     const snip = (v.match(/\(([^)]*)\)/g) || []).map(s => s.slice(1, -1)).find(s => DEALRE.test(s)) || v;
     const m = v.toLowerCase(), pct = v.match(/\d+\s?%/);   // label by priority, not first match
-    const [big, small] = /2\s?x\s?1|2 por 1/.test(m) ? ['2x1', 'DEAL'] : /ladies|girls|chicas/.test(m) ? ['LADIES', 'NIGHT'] : /happy hour|after.?office/.test(m) ? ['HAPPY', 'HOUR']
-      : pct ? [pct[0].replace(/\s/, ''), 'OFF'] : /corrid|\blibre\b/.test(m) ? ['LIBRE', '∞'] : ['PROMO', 'DEAL'];
+    const kind = /2\s?x\s?1|2 por 1/.test(m) ? '2x1' : /ladies|girls|chicas/.test(m) ? 'ladies' : /happy hour|after.?office/.test(m) ? 'happy' : pct ? 'off' : /corrid|\blibre\b/.test(m) ? 'libre' : 'promo';
     const ds = dealDates(v), until = ds.length ? new Date(Math.max(...ds)) : null;
     if (until && until < TODAY0) continue;   // a dated promo that is over: auto-expired
-    p._deal = { big, small, snip: snip.replace(/[\s.;,]+$/, ''), days: dealDays(v), hours: dealHours(v), until }; break;
+    p._deal = { kind, pct: pct ? pct[0].replace(/\s/, '') : '', snip: snip.replace(/[\s.;,]+$/, ''), days: dealDays(v), hours: dealHours(v), until }; break;
   }
 }
-for (const e of D.events) { const p = placeFor(e); e._hood = /^(tbc|all)?$/i.test(String(e._hood || '').trim()) ? '' : hoodOf([e._hood, e._venue].join(' '), p?._lat ? [p._lat, p._lon] : null) || (p ? p._hood : ''); }
 const dname = d => new Date(2024, 0, 7 + d).toLocaleDateString(loc(), { weekday: 'short' }).replace('.', '');
-const dealWhen = d => [d.days.size === 7 ? t('daily') : [...d.days].sort().map(dname).join(', '), d.hours ? (d.hours[0] === '+' ? t('from') + ' ' + d.hours.slice(1) : d.hours) : '',
+// deal labels and text in the reader's language: no Spanish in English deals, no English in Spanish ones
+const dealBig = d => d.kind === 'off' ? d.pct : t('dealL')[d.kind][0], dealSmall = d => t('dealL')[d.kind][1];
+const DEALTX = [   // the deals in the sheet today, written properly in both languages; anything new goes through the glossary below
+  [/tragos corridos/, 'Free-flow drinks for the ladies', 'Tragos libres para chicas'],
+  [/after.?office 4 chopps/, 'After-office: 4 draft beers + a sharing platter', 'After office: 4 chopps + picada'],
+  [/sushi libre/, s => 'All-you-can-eat sushi on Tuesdays' + (s.match(/: (.*)$/) ? ': ' + s.match(/: (.*)$/)[1].replace('Standard', 'Standard') : ''), s => 'Sushi libre los martes' + (s.match(/: (.*)$/) ? ': ' + s.match(/: (.*)$/)[1].replace('Standard', 'Estándar') : '')],
+  [/pizza corrida/, 'All-you-can-eat pizza, Monday to Friday', 'Pizza libre de lunes a viernes'],
+  [/2x1 tragos/, '2-for-1 drinks, Monday to Friday, on the terrace', '2x1 en tragos de lunes a viernes, en la terraza'],
+  [/barra libre/, 'Open bar (beer bar)', 'Barra libre de cerveza']];
+const GLOSS = { en: [[/\bbarra libre\b/gi, 'open bar'], [/\btragos? corridos?\b/gi, 'free-flow drinks'], [/\b(\w+) corrid[ao]s?\b/gi, 'all-you-can-eat $1'], [/\b(\w+) libre\b/gi, 'all-you-can-eat $1'],
+    [/\btragos\b/gi, 'drinks'], [/\bchopps?\b/gi, 'draft beer'], [/\bpicada\b/gi, 'sharing platter'], [/\bchicas\b/gi, 'ladies'], [/\bcervezas?\b/gi, 'beer']],
+  es: [[/\ball-you-can-eat (\w+)/gi, '$1 libre'], [/\bopen bar\b/gi, 'barra libre'], [/\bdrinks\b/gi, 'tragos'], [/\bcocktails\b/gi, 'cócteles'], [/\bbeers?\b/gi, 'cerveza'], [/\bwine\b/gi, 'vino'],
+    [/\bladies\b/gi, 'chicas'], [/\buntil\b/gi, 'hasta'], [/\bfrom\b/gi, 'desde'], [/\bterrace\b/gi, 'terraza'], [/\bfree\b/gi, 'gratis'], [/\bwith\b/gi, 'con'], [/\band\b/gi, 'y'],
+    [/\bMon(day)?\b/g, 'lun'], [/\bTue(s(day)?)?\b/g, 'mar'], [/\bWed(nesday)?\b/g, 'mié'], [/\bThu(rs(day)?)?\b/g, 'jue'], [/\bFri(day)?\b/g, 'vie'], [/\bSat(urday)?\b/g, 'sáb'], [/\bSun(day)?\b/g, 'dom'], [/\bto\b/g, 'a']] };
+const dealText = d => { const n = norm(d.snip), hit = DEALTX.find(r => r[0].test(n)), pick = hit && hit[lang === 'es' ? 2 : 1];
+  if (pick) return typeof pick === 'function' ? pick(d.snip) : pick;
+  let s = d.snip; for (const [re, to] of GLOSS[lang]) s = s.replace(re, to); return fmtTimes(s.charAt(0).toUpperCase() + s.slice(1)); };
+const dealHrs = h => !h ? '' : h[0] === '+' ? t('from') + ' ' + fmtTimes(h.slice(1)) : fmtTimes(h);
+const dealWhen = d => [d.days.size === 7 ? t('daily') : [...d.days].sort().map(dname).join(', '), dealHrs(d.hours),
   d.until ? t('until')(d.until.toLocaleDateString(loc(), { day: 'numeric', month: 'short' })) : ''].filter(Boolean).join(' · ');
 const dealToday = (p, d = new Date()) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return !!p._deal && p._deal.days.has(x.getDay()) && !(p._deal.until && p._deal.until < x); };
 // opening hours come from an "Hours" column in the sheet, e.g. "Tue-Sun 18:00-02:00"
@@ -827,8 +904,12 @@ const hm = v => { const m = String(v || '').match(/(\d{1,2})(?:[:h.](\d{2}))?\s*
 // chronological key: date then 24h time; undated last, untimed last within their day
 const evKey = e => { const x = hm(e._time); return (evDay(e) || '9999-99-99') + ' ' + (x ? String(x.h).padStart(2, '0') + ':' + String(x.m).padStart(2, '0') : '99:99'); };
 const byTime = (a, b) => { const x = evKey(a), y = evKey(b); return x < y ? -1 : x > y ? 1 : 0; };
-events.sort(byTime); UNCONF.sort(byTime);   // every list built from events is earliest-first from here on
-const fmtT = v => { const x = hm(v); return x ? { t: `${x.h % 12 || 12}:${String(x.m).padStart(2, '0')}`, ap: x.h < 12 ? 'AM' : 'PM' } : { t: '—', ap: '' }; };
+/* times: Spanish 18:00, English 6:00 PM, everywhere */
+const clock = (h, m) => lang === 'es' ? `${String(h % 24).padStart(2, '0')}:${String(m).padStart(2, '0')}` : `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h % 24 < 12 ? 'AM' : 'PM'}`;
+const fmtT = v => { const x = hm(v); if (!x) return { t: '—', ap: '', s: '', ok: false };
+  return lang === 'es' ? { t: clock(x.h, x.m), ap: '', s: clock(x.h, x.m), ok: true } : { t: `${x.h % 12 || 12}:${String(x.m).padStart(2, '0')}`, ap: x.h < 12 ? 'AM' : 'PM', s: clock(x.h, x.m), ok: true }; };
+// every "18:00" / "18-20hs" inside free text (hours, deal times) in the reader's style
+const fmtTimes = s => String(s || '').replace(/\b(\d{1,2}):(\d{2})\b/g, (_, h, m) => +h <= 24 ? clock(+h, +m) : _);
 const liveNow = e => { const x = hm(e._time); if (!x || evDay(e) !== ymd(new Date())) return false;
   const s = new Date(); s.setHours(x.h, x.m, 0); const n = Date.now(); return n >= s && n < +s + 3 * 36e5; };
 const week = [...Array(7)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
@@ -853,23 +934,23 @@ const cbVeil = (cls = '') => { const v = document.createElement('div'); v.classN
 const cbDevice = () => { let d = store('cb_device'); if (!d) { d = 'd_' + Math.random().toString(36).slice(2) + Date.now().toString(36); store('cb_device', d); } return d; };
 function cbMenu() {
   const v = cbVeil();
-  v.innerHTML = `<div class="sheet cbsheet" role="dialog" aria-modal="true" aria-label="Menu"><button class="cbx" onclick="this.closest('.veil').remove()" aria-label="Close">${CB_X}</button>
-   <h2>${lang === 'es' ? 'Menú' : 'Menu'}</h2><div class="cbmenu">
-   <button onclick="this.closest('.veil').remove();cbVote()"><span aria-hidden="true">🏆</span>Vote: Best of the Week</button>
-   <button onclick="this.closest('.veil').remove();cbMissing()"><span aria-hidden="true">💬</span>¿Qué te falta en Asunción?</button></div></div>`;
+  v.innerHTML = `<div class="sheet cbsheet" role="dialog" aria-modal="true" aria-label="${t('menu')}"><button class="cbx" onclick="this.closest('.veil').remove()" aria-label="${t('close')}">${CB_X}</button>
+   <h2>${t('menu')}</h2><div class="cbmenu">
+   <button onclick="this.closest('.veil').remove();cbVote()"><span aria-hidden="true">🏆</span>${t('vote')}</button>
+   <button onclick="this.closest('.veil').remove();cbMissing()"><span aria-hidden="true">💬</span>${t('missQ')}</button></div></div>`;
 }
 function cbVote() {   // the iframe is created here, so vote/ only loads when the panel is opened
   const v = cbVeil('cbv');
-  v.innerHTML = `<div class="vpanel" role="dialog" aria-modal="true" aria-label="Best of the Week"><div class="vbar">Best of the Week</div><button class="cbx" onclick="this.closest('.veil').remove()" aria-label="Close">${CB_X}</button></div>`;
-  const f = document.createElement('iframe'); f.title = 'Best of the Week'; f.src = 'vote/';
+  v.innerHTML = `<div class="vpanel" role="dialog" aria-modal="true" aria-label="${t('voteT')}"><div class="vbar">${t('voteT')}</div><button class="cbx" onclick="this.closest('.veil').remove()" aria-label="${t('close')}">${CB_X}</button></div>`;
+  const f = document.createElement('iframe'); f.title = t('voteT'); f.src = 'vote/';
   f.onload = () => { try { f.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape') v.remove(); }); } catch (e) {} };  // Esc also works while the vote page has focus
   v.firstChild.appendChild(f);
 }
 function cbMissing() {
   const v = cbVeil();
-  v.innerHTML = `<form class="sheet cbsheet" role="dialog" aria-modal="true" aria-label="¿Qué te falta en Asunción?"><button type="button" class="cbx" onclick="this.closest('.veil').remove()" aria-label="Close">${CB_X}</button>
-   <h2>¿Qué te falta en Asunción?</h2><p class="cbsub">What are you missing in Asunción?</p>
-   <div class="cbrow"><input name="m" maxlength="200" autocomplete="off" placeholder="pagode, brunch barato, karaoke..." aria-label="¿Qué te falta en Asunción?"><button class="btn sm gold">Enviar</button></div>
+  v.innerHTML = `<form class="sheet cbsheet" role="dialog" aria-modal="true" aria-label="${t('missQ')}"><button type="button" class="cbx" onclick="this.closest('.veil').remove()" aria-label="${t('close')}">${CB_X}</button>
+   <h2>${t('missQ')}</h2><p class="cbsub">${t('missSub')}</p>
+   <div class="cbrow"><input name="m" maxlength="200" autocomplete="off" placeholder="${t('missPh')}" aria-label="${t('missQ')}"><button class="btn sm gold">${t('missSend')}</button></div>
    <small class="cbcount">0/200</small></form>`;
   const f = v.querySelector('form'), inp = f.m, cnt = f.querySelector('.cbcount');
   inp.oninput = () => { cnt.textContent = inp.value.length + '/200'; };
@@ -877,7 +958,7 @@ function cbMissing() {
     // same request as sendMissing() in vote/index.html
     fetch(CB_SB_URL + '/rest/v1/searches', { method: 'POST', headers: { apikey: CB_SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({ text: txt.slice(0, 200), matched_tags: [], results_count: 0, source: 'missing_box', device_id: cbDevice() }) }).catch(() => {});
-    f.innerHTML = '<p class="cbthanks">¡Gracias!</p>'; setTimeout(() => v.remove(), 1000); };
+    f.innerHTML = `<p class="cbthanks">${t('thanks')}</p>`; setTimeout(() => v.remove(), 1000); };
 }
 const head = (title, eyebrow, line, cover) => { const big = cover && !HOME_SEEN;
   return `<header class="mast dk${cover ? ' cover' : ''}${cover && !big ? ' compact' : ''}"><div class="mtools">
@@ -888,7 +969,7 @@ const sec = (n, txt) => `<h2 class="orn"><span>${n ? n + '. ' : ''}${esc(txt)}</
 const no = i => i === undefined || typeof i !== 'number' ? '' : `<span class="no">Nº ${String(i + 1).padStart(3, '0')}</span>`;
 const pill = (txt, cls = '') => `<span class="pill ${cls}">${esc(txt)}</span>`;
 const evPills = e => (e._unconf ? pill(t('unconfP'), 'out') : '') + (liveNow(e) ? pill(t('live'), 'live') : '') + (e._free ? pill(t('free'), 'free') : '') + (/^https?:/i.test(e._ticket) ? pill(t('tix'), 'tix') : '')
-  + (e._org ? pill(t('by')(e._org), 'org') : '') + (/sold out|agotad/i.test(e._status) ? pill(e._status, 'out') : has(e._status) && !/confirm/i.test(e._status) ? pill(e._status, 'new') : '');
+  + (e._org ? pill(t('by')(e._org), 'org') : '') + (/sold out|agotad/i.test(e._status) ? pill(statusName(e._status), 'out') : has(e._status) && !/confirm/i.test(e._status) ? pill(statusName(e._status), 'new') : '');
 const nActive = () => SEL.filter(k => (Array.isArray(F[k]) ? F[k].length : F[k])).length + (F.closed ? 1 : 0);
 const searchBox = () => `<div class="search">${ic('search')}<input id="q" type="search" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(F.q)}" oninput="F.q=this.value;draw(true)"></div>`;
 // Only offer filters this tab can actually satisfy
@@ -899,11 +980,11 @@ const filterBar = () => { const A = avail(), more = A.sel.length || A.closed;
  ${A.bool.map(k => `<button class="chip ${F[k] ? 'on' : ''}" onclick="F.${k}=!F.${k};draw()">${t(k)}</button>`).join('')}</div>`; };
 function eventCard(e, i) { const x = fmtT(e._time), p = placeFor(e);
   return `<button class="card" onclick="detail('${e._id}')"><div class="tb"><b>${x.t}</b><small>${x.ap}</small></div><div class="cb">
-  ${no(i)}<span class="ct">${esc(e._title)}</span><p>${esc(e._venue || p?.Name || '')}</p><div class="pills">${cap(evPills(e) + (e._more ? pill(t('more')(e._more), 'new') : ''))}</div></div></button>`; }
+  ${no(i)}<span class="ct">${esc(e._title)}</span><p>${esc(e._venue || p?.Name || t('venueTbc'))}</p><div class="pills">${cap(evPills(e) + (e._more ? pill(t('more')(e._more), 'new') : ''))}</div></div></button>`; }
 function dealCard(p, i) { const d = p._deal;
-  return `<button class="card" onclick="detail('${p._id}')"><div class="tb"><b class="${d.big.length > 3 ? 'sm' : ''}">${esc(d.big)}</b><small>${esc(d.small === 'DEAL' ? t('deal').toUpperCase() : d.small)}</small></div>
-  <div class="cb">${no(i)}<span class="ct">${esc(p.Name)}</span><p>${esc(d.snip)}</p><p class="when">${esc(dealWhen(d))}</p><div class="pills">${pill(p._hood)}${isFree(p['Price range']) ? pill(t('free'), 'free') : ''}</div></div></button>`; }
-let EVAT; const upcomingAt = p => { if (!EVAT) { EVAT = new Map(); const d0 = ymd(new Date());
+  return `<button class="card" onclick="detail('${p._id}')"><div class="tb"><b class="${dealBig(d).length > 3 ? 'sm' : ''}">${esc(dealBig(d))}</b><small>${esc(dealSmall(d))}</small></div>
+  <div class="cb">${no(i)}<span class="ct">${esc(p.Name)}</span><p>${esc(dealText(d))}</p><p class="when">${esc(dealWhen(d))}</p><div class="pills">${pill(p._hood)}${isFree(p['Price range']) ? pill(t('free'), 'free') : ''}</div></div></button>`; }
+const upcomingAt = p => { if (!EVAT) { EVAT = new Map(); const d0 = ymd(new Date());
   for (const e of events) { const v = placeFor(e); if (v && evDay(e) >= d0) (EVAT.get(v) || EVAT.set(v, []).get(v)).push(e); } } return uniq(EVAT.get(p) || []); };
 const feat = p => { const n = upcomingAt(p).length, parts = [n ? `${t('events')} (${n})` : '', p._deal ? t('promos') : ''].filter(Boolean);
   return parts.length ? `<span class="feat">${t('featuredIn')}: ${parts.join(' · ')}</span>` : ''; };
@@ -922,17 +1003,19 @@ function feed() {
   const deals = places.filter(p => dealToday(p, d) && match(p)), un = UNCONF.filter(e => evDay(e) === key && match(e));
   return head(t('feedTitle'), t('chap')('I'), issue()) + `<div class="days">${week.map((w, i) => `<button class="day ${i === day ? 'on' : ''}" onclick="day=${i};draw()" aria-pressed="${i === day}">
     <small>${w.toLocaleDateString(loc(), { weekday: 'short' }).replace('.', '')}</small><b>${w.getDate()}</b></button>`).join('')}</div>` + filterBar()
-   + sec('I', t('events')) + (evs.length ? '<div class="grid">' + evs.map(eventCard).join('') + '</div>' : `<div class="empty">${t('empty')}</div>`)
+   + holiBar(key) + sec('I', t('events')) + (evs.length ? '<div class="grid">' + evs.map(eventCard).join('') + '</div>' : F.q.trim() ? noMatch('noMatchEv') : `<div class="empty">${t('empty')}</div>`)
    + (deals.length ? sec('II', t('deals')) + `<div class="grid">` + deals.map(dealCard).join('') + '</div>' : '')
    + (un.length ? `<details class="unconf"><summary>${t('unconf')(un.length)}</summary><p class="hint">${t('unconfHint')}</p><div class="grid">${un.map(eventCard).join('')}</div></details>` : '')
    + `<p class="joke">${t('joke').feed}</p>`;
 }
+// zero results for a search: say what was searched and offer a way back
+const noMatch = k => `<div class="empty" role="status">${esc(t(k)(F.q.trim()))}<div class="addrow" style="margin-top:14px"><button class="btn sm gold" onclick="F.q='';draw()">${t('clearSearch')}</button></div></div>`;
 const PCATS = ['all', 'rest', 'bars', 'cafes', 'night'];
 function list() {
   const ps = places.filter(p => (placeCat === 'all' || p._cat === placeCat) && match(p));
   return head(t('places'), t('chap')('II'), `<b>${t('count')(ps.length)}</b>`)
    + `<div class="chips pcats">${PCATS.map(c => `<button class="chip ${placeCat === c ? 'on' : ''}" aria-pressed="${placeCat === c}" onclick="placeCat='${c}';draw()">${c === 'all' ? t('all') : ic(c) + t(c)}</button>`).join('')}</div>`
-   + filterBar() + (ps.length ? '<div class="grid" style="margin-top:8px">' + ps.map(placeCard).join('') + '</div>' : `<div class="empty">${t('none')}</div>`)
+   + filterBar() + (ps.length ? '<div class="grid" style="margin-top:8px">' + ps.map(placeCard).join('') + '</div>' : F.q.trim() ? noMatch('noMatchPl') : `<div class="empty">${t('none')}</div>`)
    + `<div class="addrow"><button class="chip" onclick="addPlace()">+ ${t('addPlace')}</button></div><p class="joke">${t('joke')[placeCat] || t('joke').places}</p>`;
 }
 const baseFor = () => tab === 'feed' ? events.filter(e => evDay(e) === ymd(week[day])).concat(places.filter(p => p._deal))
@@ -957,7 +1040,7 @@ function sheet() {
   const A = avail(), o = A.o, v = document.createElement('div');
   v.className = 'veil'; v.onclick = e => { if (e.target === v) v.remove(); };
   v.innerHTML = `<div class="sheet"><h2 style="margin-top:0">${t('filters')}</h2>${A.sel.map(k => k === 'hood' ? `<label>${t('hood')} <small class="multi">${t('pickMany')}</small></label><div class="hoods">${o.hood.map(h => `<button type="button" class="chip ${(F.hood || []).includes(h) ? 'on' : ''}" aria-pressed="${(F.hood || []).includes(h)}" onclick="pickHood(this)" data-h="${esc(h)}">${esc(h)}</button>`).join('')}</div>` : `<label for="f-${k}">${t(k)}</label>
-   <select id="f-${k}" onchange="F.${k}=this.value;draw()"><option value="">${t('any')}</option>${o[k].map(x => `<option value="${esc(x)}" ${F[k] === x ? 'selected' : ''}>${esc(k === 'langF' ? LANGN[x] || x : x)}</option>`).join('')}</select>`).join('')}
+   <select id="f-${k}" onchange="F.${k}=this.value;draw()"><option value="">${t('any')}</option>${o[k].map(x => `<option value="${esc(x)}" ${F[k] === x ? 'selected' : ''}>${esc(k === 'langF' ? LANGN[x] || x : k === 'cat' ? catName(x) : x)}</option>`).join('')}</select>`).join('')}
    ${A.closed ? `<label class="tog"><input id="f-closed" type="checkbox" ${F.closed ? 'checked' : ''} onchange="F.closed=this.checked;draw()">${t('showClosed')}</label>` : ''}
    <div class="row2"><button class="btn sm ghost" onclick="F={q:'',closed:false};draw();this.closest('.veil').remove()">${t('clear')}</button>
    <button class="btn sm gold" onclick="this.closest('.veil').remove();draw()">${t('done')}</button></div></div>`;
@@ -988,7 +1071,8 @@ function evPlate(x) {
   const el = document.createElement('div'), p = placeFor(x), tm = fmtT(x._time);
   const day = evDay(x), dd = day ? new Date(day + 'T12:00').toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long' }) : '';
   const no = D.events.indexOf(x) + 1, entry = x._free ? t('free') : x._entry || '';
-  const where = [x._venue, x._hood].filter(v => has(v) && !/^tbc/i.test(v)).join(', ');
+  const where = [x._venue, x._hood].filter(v => has(v) && !/^tbc/i.test(v)).join(', ') || t('venueTbc');
+  const tmS = tm.ok ? tm.s + (hm(x._end) ? '–' + fmtT(x._end).s : '') : '', multi = x._multi ? t('multiDay')(x._multi.day, x._multi.of) : '';
   const ig = (p && (has(p.Instagram) ? p.Instagram : (String(p.Evidence || '').match(/IG (@[\w.]+)/) || [])[1])) || '';
   const q = norm([x._title, x._cat, x._genre].join(' ')), figK = /\bdj|danc|baile|salsa|bachata/.test(q) ? 'gramophone' : /music|musica|concert|jazz|rock|band|live|vivo|orquesta/.test(q) ? 'guitar'
     : /beer|cerve/.test(q) ? 'beer' : /wine|vino/.test(q) ? 'wine' : /food|comida|gastro|feria|festival/.test(q) ? 'dining' : /coffee|cafe/.test(q) ? 'coffee' : p ? mainFig(p) : 'cocktail';
@@ -999,19 +1083,19 @@ function evPlate(x) {
   <article class="pg"><i class="cn tl">◆</i><i class="cn tr">◆</i><i class="cn bl">◆</i><i class="cn br">◆</i>
    <div class="runhead">City Banana <span>✦</span> ${t('runHead')} <span>✦</span> ${roman(new Date().getFullYear())}</div>
    <div class="plno">${t('evPlate')} Nº ${String(no).padStart(3, '0')} · ${t('chap')('I')} · ${esc(t('events'))}</div>
-   <div class="medal">${fig(figK, 'big')}</div>
+   ${x._img ? `<figure class="evimg"><img src="${esc(x._img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></figure>` : `<div class="medal">${fig(figK, 'big')}</div>`}
    <h1>${esc(x._title)}</h1>
    <div class="dv" aria-hidden="true">◆</div>
-   <p class="sub">${esc([dd + (tm.ap ? ', ' + tm.t + ' ' + tm.ap : ''), where].filter(has).join(' — '))}</p>
+   <p class="sub">${esc([dd + (tmS ? ', ' + tmS : ''), where].filter(has).join(' — '))}</p>
    <p class="drop">${esc(x._desc || t('seeYou'))}</p>
    <div class="pills">${evPills(x)}</div>
    <h2 class="orn"><span>${t('details')}</span></h2>
-   <div class="more">${row('', t('when'), [dd, tm.ap ? tm.t + ' ' + tm.ap : ''].filter(has).join(' · '))}
-     ${row('', t('where'), where || x._venue, p ? `<a href="#" onclick="event.preventDefault();plate(BY.get('${p._id}'))">${esc(where || p.Name)}</a>` : '')}
+   <div class="more">${row('', t('when'), [dd, tmS, multi].filter(has).join(' · '))}
+     ${row('', t('where'), where, p ? `<a href="#" onclick="event.preventDefault();plate(BY.get('${p._id}'))">${esc(where || p.Name)}</a>` : '')}${row('', t('address'), x._addr)}
      ${row('', t('entry'), entry)}${row('', t('artist'), x['Artist / Performer'])}
-     ${row('', t('cat'), [x._cat, x._genre].filter(has).join(' · '))}
+     ${row('', t('cat'), [catName(x._cat), x._genre].filter(has).join(' · '))}
      ${row('', t('language'), String(x._lang || '').split(/,\s*/).map(l => LANGN[l] || l).filter(has).join(' · '))}
-     ${row('', t('status'), [x._status, x.Recurring].filter(has).join(' · '))}
+     ${row('', t('status'), [statusName(x._status), statusName(x.Recurring)].filter(has).join(' · '))}
      ${x._tat ? row('', t('moreInfo'), '', `<a href="${esc(x._tat)}" target="_blank" rel="noopener">${t('readTat')}</a>`) : ''}
      ${ig ? row('', t('insta'), ig, `<a href="https://instagram.com/${esc(ig.replace('@', ''))}" target="_blank" rel="noopener">${esc(ig)}</a>`) : ''}</div>
    <div class="acts">${acts(x._id)}</div>
@@ -1053,8 +1137,8 @@ function plate(p) {
    <div class="featured"><div class="fh">${t('featuredIn')}</div>
     <h3 class="cath"><span>${t('events')}</span><small>${bill.length ? bill.length + ' ' + t('lots') : ''}</small></h3>
     ${bill.length ? bill.map((e, i) => { const d = new Date(evDay(e) + 'T12:00'), tm = fmtT(e._time);
-       return `<button class="lot" onclick="detail('${e._id}')"><span class="ln">No. ${i + 1}.</span><span class="lt">${esc(e._title)}${e._more ? ` <em>(${t('more')(e._more)})</em>` : ''}</span><i class="dots"></i><span class="lr">${d.toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', month: 'short' })}${tm.ap ? ', ' + tm.t + ' ' + tm.ap : ''}</span></button>`; }).join('') : `<p class="none">${t('noEv')}</p>`}
-    ${p._deal ? `<h3 class="cath"><span>${t('promos')}</span><small></small></h3><div class="lot"><span class="ln">No. 1.</span><span class="lt">${esc(p._deal.big)} ${esc(p._deal.small === 'DEAL' ? t('deal') : p._deal.small)} — ${esc(p._deal.snip)}</span><i class="dots"></i><span class="lr">${esc(dealWhen(p._deal))}</span></div>` : ''}
+       return `<button class="lot" onclick="detail('${e._id}')"><span class="ln">No. ${i + 1}.</span><span class="lt">${esc(e._title)}${e._more ? ` <em>(${t('more')(e._more)})</em>` : ''}</span><i class="dots"></i><span class="lr">${d.toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', month: 'short' })}${tm.ok ? ', ' + tm.s : ''}</span></button>`; }).join('') : `<p class="none">${t('noEv')}</p>`}
+    ${p._deal ? `<h3 class="cath"><span>${t('promos')}</span><small></small></h3><div class="lot"><span class="ln">No. 1.</span><span class="lt">${esc(dealText(p._deal))}</span><i class="dots"></i><span class="lr">${esc(dealWhen(p._deal))}</span></div>` : ''}
    </div>
    <h2 class="orn"><span>${t('style')}</span></h2>
    <div class="more">${row('', t('price'), a.price || (a.free ? t('free') : ''))}${row('', t('hood'), p._hood)}${liveOK(p['Live music']) ? row('', t('music'), [p['Live music'], p['Music genre / style']].filter(has).join(' · ')) : ''}
@@ -1086,7 +1170,7 @@ function home() {
     .sort((a, b) => b[1] - a[1] || byTime(a[0], b[0])).slice(0, 8).map(([e]) => e).sort(byTime) : [];
   const ripePl = L.length ? places.filter(p => !p._closed && !isBanana(p._id)).map(p => [p, ripeScore(p) + (events.some(e => placeFor(e) === p && evDay(e) >= today && evDay(e) <= soon7) ? .5 : 0)])
     .filter(([, n]) => n >= 1).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([p]) => p) : [];
-  return head(t('home'), t('weekly'), t('homeSub'), true) + reportCard()
+  return head(t('home'), t('weekly'), t('homeSub'), true) + holiBar(today) + reportCard()
    + sec('', t('tonight')) + (tonight.length ? `<div class="grid">${tonight.map(eventCard).join('')}</div>` : `<p class="hint center">${t('nothingTonight')}</p>`)
    + `<div class="addrow" style="margin-top:12px"><button class="chip" onclick="go('feed')">${ic('feed')}${t('seeWeek')}</button></div>`
    + (deals.length ? sec('', t('todayDeals')) + `<div class="grid">${deals.map(dealCard).join('')}</div>` : '')
@@ -1126,14 +1210,17 @@ async function loadReport() {
     if (o.en || o.es) REPORT = o;
   } catch (e) {}
 }
-const dealLabel = d => d.small === 'DEAL' ? d.big : d.small === '∞' ? (lang === 'es' ? 'corrida libre' : 'all-you-can-eat') : (d.big + ' ' + d.small).toLowerCase();
+const dealLabel = d => { const es = lang === 'es';
+  return { '2x1': '2x1', ladies: es ? 'noche de chicas' : 'ladies’ night', happy: es ? 'hora feliz' : 'happy hour', off: d.pct + (es ? ' de descuento' : ' off'),
+    libre: es ? 'corrida libre' : 'all-you-can-eat', promo: es ? 'promo' : 'a deal' }[d.kind]; };
 function autoReport() {
   const es = lang === 'es', today = ymd(new Date()), L = [], hear = () => L.length ? '' : t('hearYe') + ' ';
   uniq(events.filter(e => evDay(e) === today)).slice(0, 3).forEach(e => { const x = hm(e._time), tm = fmtT(e._time), v = placeFor(e)?.Name || e._venue, late = x && x.h >= 17;
-    const at = x ? (es ? ` a las ${String(x.h).padStart(2, '0')}:${String(x.m).padStart(2, '0')}` : ` at ${tm.t} ${tm.ap}`) : '';
-    L.push(hear() + (es ? `${late ? 'Esta noche' : 'Hoy'} en ${v}: ${e._title}${e._free ? ', entrada libre' : ''}. La Corte se reúne${at || ' allí'}.`
-      : `${late ? 'Tonight' : 'Today'} at ${v}: ${e._title}${e._free ? ', free entry' : ''}. The Court gathers${at || ' there'}.`)); });
-  places.filter(p => !p._closed && dealToday(p)).slice(0, 2).forEach(p => { const h = p._deal.hours ? ' (' + (p._deal.hours[0] === '+' ? t('from') + ' ' + p._deal.hours.slice(1) : p._deal.hours) + ')' : '';
+    const at = x ? (es ? ` a las ${tm.s}` : ` at ${tm.s}`) : '';
+    const lead = v ? (es ? `${late ? 'Esta noche' : 'Hoy'} en ${v}` : `${late ? 'Tonight' : 'Today'} at ${v}`) : t(late ? 'tonightTbc' : 'todayTbc');
+    L.push(hear() + (es ? `${lead}: ${e._title}${e._free ? ', entrada libre' : ''}. La Corte se reúne${at || (v ? ' allí' : '')}.`
+      : `${lead}: ${e._title}${e._free ? ', free entry' : ''}. The Court gathers${at || (v ? ' there' : '')}.`)); });
+  places.filter(p => !p._closed && dealToday(p)).slice(0, 2).forEach(p => { const h = p._deal.hours ? ' (' + dealHrs(p._deal.hours) + ')' : '';
     L.push(hear() + (es ? `Por decreto real: ${dealLabel(p._deal)} en ${p.Name}${h}.` : `By royal decree: ${dealLabel(p._deal)} at ${p.Name}${h}.`)); });
   if (!L.length) L.push(es ? '¡Oíd, oíd! Hoy el reino descansa. La Reina recomienda un buen café y planear el fin de semana.' : 'Hear ye! The realm rests today. The Queen recommends a fine coffee and plotting the weekend.');
   if (L.length < 3) L.push(es ? 'Que tu banana esté siempre en su punto.' : 'May your banana ever be ripe.');
@@ -1234,7 +1321,7 @@ function regionCard(k) {
   const list = uniq(regionGroups().get(k) || []);
   return `<div class="mc"><div class="mi">${ic('feed')}</div><div class="mt"><b>${esc(regionName(k))}</b><span>${t('inRegion')(list.length)}</span></div></div>
    <div class="mlist">${list.map(e => { const tm = fmtT(e._time), d = new Date(evDay(e) + 'T12:00');
-     return `<button onclick="detail('${e._id}')"><span class="md">${d.toLocaleDateString(loc(), { weekday: 'short', day: 'numeric' })}<br><small>${tm.t} ${tm.ap}</small></span><span class="mx"><b>${esc(e._title)}</b><small>${esc(e._venue || '')}</small></span></button>`; }).join('')}</div>`;
+     return `<button onclick="detail('${e._id}')"><span class="md">${d.toLocaleDateString(loc(), { weekday: 'short', day: 'numeric' })}<br><small>${tm.s}</small></span><span class="mx"><b>${esc(e._title)}</b><small>${esc(e._venue || t('venueTbc'))}</small></span></button>`; }).join('')}</div>`;
 }
 function regionPins() {
   const g = regionGroups();
@@ -1307,8 +1394,43 @@ function pins() {   // group pins closer than 56px into a gold cluster; the sele
 }
 function pick(id) { const p = BY.get(id); sel = id; F.q = ''; draw(); if (p._lat) map?.setView([p._lat, p._lon], 17); }
 
+/* ---------- The Asunción Times, imported daily by a Netlify scheduled function (netlify/functions/cb-tat-sync.mjs) ----------
+   GET /api/cb-events returns the last good import. Matching events from the sheet are kept (their ids are what people saved)
+   and only filled in; new ones are added. The last good copy is kept on the device, so a failed fetch never empties the list. */
+const LIVE_URL = '/api/cb-events', TATSRC = 'The Asunción Times What’s On';
+const titleWords = s => new Set(norm(s).replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(w => w.length > 2 && !/^(the|and|with|del|las|los|asuncion|meetup|live|night|show)$/.test(w)));
+const sameTitle = (a, b) => { const x = titleWords(a._title), y = titleWords(b._title); let n = 0; x.forEach(w => y.has(w) && n++); return n >= Math.max(2, Math.min(x.size, y.size) * .6); };
+function mergeLive(list) {
+  if (!Array.isArray(list) || !list.length) return 0; let n = 0;
+  for (const raw of list) {
+    if (!raw || !raw._id || !raw._title || !raw._date) continue;
+    const e = { ...raw }, day = evDay(e);
+    const twin = BY.get(e._id) || D.events.find(x => evDay(x) === day && ((x._tat && x._tat === e._tat) || sameTitle(x, e)));
+    if (twin) {   // the sheet row (or an earlier import) stays; the import only fills what it lacks, or refreshes its own earlier copy
+      const own = twin._src === 'tat-live' || twin._sheet === TATSRC;
+      for (const k of ['_time', '_end', '_venue', '_addr', '_entry', '_desc', '_img', '_org', '_multi', '_free']) if (e[k] && (own || !twin[k] || (k === '_venue' && noVenueTxt(twin[k])))) twin[k] = pyMoney(e[k]);
+      if (own && !e._venue && noVenueTxt(twin._venue)) twin._venue = '';
+      if (!twin._tat) twin._tat = e._tat; if (!/^https?:/i.test(twin._ticket || '')) twin._ticket = e._ticket;
+      if (own && e._org !== undefined) twin._org = e._org;   // the badge follows the listing's own organiser
+      twin._prepped = 0; continue; }
+    D.events.push(e); n++;
+  }
+  sortEvents(); return n;
+}
+function liveCached() { try { const c = JSON.parse(localStorage['cb.tat'] || 'null'); if (c?.events) mergeLive(c.events); } catch (e) {} }
+async function liveFetch() {
+  try { const r = await fetch(LIVE_URL, { cache: 'no-cache' }); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json(); if (!j.events?.length) return;
+    store('cb.tat', JSON.stringify({ fetchedAt: j.fetchedAt, events: j.events }));
+    mergeLive(j.events);
+    if (!document.querySelector('.detail,.veil,.ripe,.royal') && document.activeElement?.id !== 'q') draw();
+  } catch (e) { console.info('City Banana: Asunción Times import not reachable, using the last good copy', e.message || e); }
+}
+
 /* ---------- boot ---------- */
+sortEvents(); liveCached();
 draw();
+liveFetch();
 // first visit in this browser: a small see-through card explaining the Golden Banana and "ripe" picks
 function intro() {
   const v = document.createElement('div'); v.className = 'intro dk'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', t('introT'));
